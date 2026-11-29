@@ -1,93 +1,68 @@
-# Owner confirmations before the final AWS release
+# Essential owner confirmations and minimal release sequence
 
-November30,2026 IST. Current committed readiness:`5fc0b25`. Application scope remains frozen. No new builds, application changes, deployments, image pushes, change sets, table data calls, paid Cost Explorer queries, IAM changes or billing changes were performed in this prerequisite pass. Submission deadline remains December1,2026 02:30IST; reserve the final four hours for submission.
+November30,2026 IST. Owner infrastructure confirmations accepted; application feature scope remains frozen. **No image publication, change set, deployment, IAM/billing change, new resource or live benchmark is authorized.** Deadline: December1,2026 02:30IST.
 
-## What is already established
+## Accepted evidence — do not repeat these checks
 
-- Existing images and target-runtime tests remain valid; no rebuild/rebenchmark is needed just to collect owner evidence.
-- `drystock-deploy` is the verified deployment identity. Its related source role also authenticates to the expected project. The deployment identity is not thereby a verified table-data identity.
-- Earlier direct table/API-policy/plan reads were denied. New read-only inspection of drystock-source also denied IAM simulation and inline/attached-policy listing, plus Free Tier plan state. No data-plane permission probes were attempted and no IAM changes were made.
-- Existing ECR repository metadata is verified: immutable tags, AES256 encryption and repository scanOnPush=true. Registry scanning type and lifecycle-policy reads are denied. Those settings affect cost and compatible-image retention and need owner confirmation.
-- Current project charges, credits and spend-limit headroom remain **UNVERIFIED**. No actual ReturnConsumedCapacity measurements exist yet.
+The [owner confirmation](evidence/release-prerequisites/owner-confirmation-20261130.json) records regular AWS Management Console observations, not agent API verification. AWS Settings shows zero projects; use the **existing regular AWS account**. Do not create a project, switch accounts or alter billing to accommodate the earlier AWS Settings instructions.
 
-## 1. Select the correct project and record billing evidence
+| Area | Owner-confirmed state |
+|---|---|
+| Region/CloudFormation | Mumbai/ap-south-1; application UPDATE_COMPLETE, bootstrap CREATE_COMPLETE; original9application resources registered |
+| Table | ACTIVE; pk/sk String; PROVISIONED5RCU/5WCU; autoscaling off; warm throughput5/5 |
+| Expiry/security/recovery | TTL enabled on expiresAt; AWS-owned encryption; no active table resource policy; PITR/deletion protection off, preserved |
+| Table count/class | Reported item count0; table class not explicitly verified. Count0does not prove no sessions/quota usage. |
+| Runtime | Existing DryStockRuntime policy permits scoped GetItem/PutItem/UpdateItem/Query and application-log writes; Lambda service trust; boundary unverified |
+| Invocation | API Gateway invoke policy restricted to the existing API and /api/* |
+| ECR | Basic scanning; Enhanced disabled; registry all-repository scan-on-push unchecked; immutable tags/AES256 previously verified; keep5images, any tag status |
+| Billing | Owner paid the outstanding amount; settlement/current charges/credits/headroom remain unverified |
 
-1. Sign in to [AWS Settings](https://settings.aws.com/) with the existing project owner access. Choose **View all projects**, select DryStock, then **Overview > Additional Info > Region**. Confirm **ap-south-1 (Mumbai)**.
-2. Open **Billing** in the main navigation. Under **Cost by project**, find DryStock. Record the displayed billing period, month-to-date charges, currency, forecast, credit balance and refresh/as-of time. Do not include other projects' billing information.
-3. Record whether this project is on the **Paid Plan or Free Plan**. If Free, also record remaining credits and expiry. Do not upgrade or change the plan.
-4. Record the existing monthly spend limit and current spend against it, or explicitly say that no spend limit is configured. Record any paused/limit-warning state. Do not create, raise, disable or edit a limit.
-5. If a service breakdown is needed, choose **Inspect costs > View** for this project. View only; do not enable Cost Explorer features, hourly data, budgets, exports or paid reports. If the view is unavailable, record that limitation.
+Earlier repository-level scanOnPush=true and the owner's unchecked registry-wide scan checkbox are separate observations; do not change either setting. Basic scanning does not imply Inspector Enhanced charges. [AWS scanning comparison](https://docs.aws.amazon.com/securityhub/latest/userguide/inspector-controls.html).
 
-AWS documents these [billing paths](https://docs.aws.amazon.com/accounts/latest/reference/view-billing-information.html) and notes that billing views refresh at least daily, so reported headroom is not real-time. [Spend limits](https://docs.aws.amazon.com/cost-management/latest/userguide/bcm-lite-use-budget.html) are distinct from budget alerts and can pause project resources. Confirm enough headroom for existing activity plus any separately approved release/benchmark; no limit change is part of this task.
+## Essential remaining owner actions
 
-## 2. Read the table configuration without accessing items
+1. **Payment and cost headroom:** open regular **AWS Billing and Cost Management > Payments**. Record the exact payment/transaction status, whether the past-due invoice has cleared, and any account restriction. Then **Bills > current month**: record charges, currency and refresh time. Check **Credits** or **Bills > Savings** for applicable credit balance/expiry. Report any existing budget/limit, or none. Do not change payment settings, limits, plan or enable new billing features. Paying an invoice is not evidence that settlement is complete or that new spending is unlimited. [Payments](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/view-payment-info.html), [Bills](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/getting-viewing-bill.html).
+2. **One runtime permission detail:** IAM > Roles > drystock-demo-runtime > Permissions > Permissions boundary. Report None, or whether the existing boundary allows the four already-confirmed table actions. Do not edit it or repeat the full policy export. Alternatively, explicitly approved bounded API smoke can verify the existing runtime's effective access; failure stops the release.
+3. **Explicit cloud authorization:** provide incremental cost ceilings and approval for the named phase below. Infrastructure inspection and this checklist do not authorize any push, change set or API session write.
 
-1. In the AWS Management Console, select **Asia Pacific (Mumbai), ap-south-1**.
-2. Search for **DynamoDB**, open **Tables**, and select **drystock-demo-sessions**.
-3. On the table's **Overview/general information**, record: status, partition key/type, sort key/type, table class and capacity mode. Expected baseline: **ACTIVE; pk String; sk String; Standard; PROVISIONED**. An unexpected value is a stop gate, not permission to fix it.
-4. View the read/write capacity summary or **Capacity** section available in your console version. Record current RCU/WCU and whether autoscaling is enabled, including min/max/target values if shown. Expected template baseline is **5RCU/5WCU**. Do not choose Edit, Update table, change mode or enable autoscaling.
-5. Open **Additional settings > Time to Live (TTL)**. Record **status ENABLED** and the exact, case-sensitive attribute **expiresAt**. If the UI offers Turn on, report it as disabled; do not click it. Do not run TTL preview or Explore items.
-6. Record existing encryption type and recovery/PITR status from the settings/Backups view if available. Do not enable encryption changes, backups or PITR.
+Table class can be recorded with a quick Overview glance if convenient; it is not a reason to repeat the architecture review or block an image-only update that preserves the table. Public-evidence curation remains a submission/publication decision, not a new infrastructure-change requirement. Keep new raw identifiers and policy evidence private.
 
-TTL location and case sensitivity are documented in [AWS's TTL guide](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/time-to-live-ttl-how-to.html). We only need configuration evidence, not rows, tokens, scans or sample customer data.
+## ECR rollback retention — essential read-only check completed
 
-## 3. Inspect the Lambda runtime and invocation policies
+Fresh DescribeImages through drystock-deploy returned **3images**, with complete pagination. The latest matches the last verified live image digest. Exactly2new unique release images produce **5total**. Under the owner's sole keep-five/any-tag count rule, the original images remain ranks3/4/5; new candidate/compatibility remain ranks1/2. No image becomes expiration-eligible in this projection.
 
-1. Open **Lambda > Functions > drystock-demo-api > Configuration > Permissions**.
-2. Under **Execution role**, follow the existing role link (expected role name **drystock-demo-runtime**). Do not edit or replace it.
-3. In IAM, open its **Permissions** tab. Expand each inline/managed policy and view **JSON**; record the active/default managed-policy version where applicable. Inspect all relevant statements, conditions, explicit denies and any permissions boundary.
-4. Confirm that the existing role permits **dynamodb:GetItem, PutItem, UpdateItem and Query** on the exact existing session table in this project/Region. The final store's transactions use underlying PutItem/UpdateItem permissions; no extra IAM action named TransactWriteItems is required. Source/reference policies are not proof of today's grants.
-5. Open **Trust relationships** and record the existing trusted service/principals. A role trusted only by lambda.amazonaws.com is a Lambda identity, not a role to borrow for a human/CLI benchmark. Do not add a principal or change trust.
-6. Back in Lambda **Configuration > Permissions**, inspect the **resource-based policy statements**. Confirm API Gateway may invoke this function from the existing DryStock API. If needed, open **API Gateway > the existing HTTP API > Integrations/Routes/Stages** and record the Lambda integration target, payload format2.0 and current route/stage limits. Do not edit routes, permissions or stages.
+This assumes no competing pushes, additional manifest/attestation images or other rules. Use the existing single-architecture images built without provenance attestations. Freeze unrelated pushes; inventory again at the actual approved push boundary. Verify the count/digests after publishing. Stop on unexpected inventory or retention; do not delete images or edit lifecycle policy. Immutable tags do not exempt an image from lifecycle expiration. [AWS count-rule ordering](https://docs.aws.amazon.com/AmazonECR/latest/userguide/LifecyclePolicies.html), [inventory](evidence/release-prerequisites/ecr-retention-inventory.json).
 
-Read-only policy navigation is described in [AWS policy summaries](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_view-policy-summary.html). Keep raw policy documents/ARNs privately outside the repository; share only the relevant redacted action/resource/condition evidence or its private local path. Never share credentials, bearer tokens or signed URLs.
+## Minimal-cost deployment and API correctness route
 
-## 4. Identify an existing authorized human/CLI data identity
+1. **Approval A, publication/preparation only:** after payment/headroom and runtime access are confirmed, approve the existing drystock-deploy identity to publish exactly2tested images into the existing repository and prepare one compatibility UPDATE change set. State the incremental cost ceiling. No new repository, project or other resource; no rebuild or frontend release. Pin returned ECR digests and verify unchanged9resource identities and the image-only processed-template diff with sam/verify_image_changeset.py. Execution is not included.
+2. **Approval B, compatibility execution:** approve the exact reviewed change-set name/digest and bounded smoke writes. Execute, verify status/digest, preserve the compatibility image as the post-v2 rollback target, and allow40seconds for old invocations/leases to drain. Create fresh sessionA under compatibility, generate/approve/complete, and read state/history. Keep its capability token private for the next stage.
+3. **Candidate preparation and Approval C:** prepare/review an image-only candidate UPDATE change set with no extra image push. Obtain execution approval for the exact change set and compatible rollback authority. Execute and verify digest/status/unchanged resources. Reload sessionA, then create sessionB and generate/approve/complete under v2; read state/history for both to verify isolation and legacy compatibility. Creation modes are established by verified image configuration/factory and absence of a Lambda override; API responses intentionally do not expose storage schema markers.
+4. **Smoke ceiling proposed for explicit approval:** at most2fresh sessions,2computations and30API requests across both stages, serial and paced at least2seconds apart, with at most10minutes of active smoke time excluding CloudFormation waits. Count health/read requests too. One intended sequence fits25requests; no automatic replay/warm-up loops. Stop on any failed correctness, permission, cold-init, latency/cost or infrastructure gate. Existing quotas still apply.
+5. **Rollback:** only under explicit rollback authority, prepare/review/execute the compatibility digest again if a candidate gate fails. It continues to understand existing v2 sessions while creating v1. Never revert to the pre-v2 binary after v2 issuance. No session/table deletion, quota reset, IAM update or billing-mode change.
 
-1. Identify the **existing** owner-approved federated/SSO/role identity you already use to access this project's DynamoDB data. The Console identity shown in the top-right menu is a starting point; viewing the table alone does not prove write permission.
-2. In IAM, inspect that identity's existing policies/boundary/role trust and applicable resource-policy or organization restrictions. Confirm the same four table actions above, including QUOTA and SESSION keys if conditions constrain partition keys. Do not attach a policy, create a role/key or alter trust.
-3. If already allowed to use the IAM Policy Simulator, simulate those four actions against this one table resource and record each decision/missing context. This does not write table data. Simulation is supporting evidence, not a guarantee against every session, resource-policy or organization restriction.
-4. Provide the **existing local profile alias** and role name, or an approved existing federation login route. Keep session material local in the normal credential provider. We will verify project/role identity before the first approved table call.
-5. If no already-authorized human/CLI identity exists, explicitly report **none available**. The direct-adapter benchmark is blocked under the no-IAM-change constraint. Do not change runtime trust, obtain the Lambda role's credentials, use an unrelated project, or create broader permissions to satisfy it.
+See the detailed [release runbook](compatibility-release-runbook.md). The old Deploy-Cloud.ps1 PrepareOnly path pushes/builds, and its execute path also releases the frontend; do not run it unchanged for this backend-only route.
 
-Currently verified outcome: deployment access exists; **no human/CLI table-data identity has yet been verified**. Authentication success and inability to read IAM policies establish neither a data grant nor a data denial. We will stop on any actual access denial once a separately approved probe begins.
+Existing Mumbai ECR storage pricing supports the previously calculated roughlyUSD0.057/full-month two-image storage planning proxy, not a total-cost cap or actual bill. Basic scanning is owner-confirmed. Lambda/API/logging smoke, stored test data, transfer, taxes and current account activity remain separate. Provisioned capacity-hours stay unchanged. Owner must approve a release/smoke ceiling; no free credits or unlimited spending are assumed.
 
-## 5. Check ECR cost and rollback-retention settings
+## Actual capacity measurement is a separate gate
 
-1. Open **ECR > Private registry > Settings > Scanning** (or the registry scanning configuration shown by your console version). Record whether the existing registry uses **Basic** or **Enhanced** scanning and the rule covering drystock-demo. Do not change it. Enhanced scanning can add Amazon Inspector charges; repository scanOnPush alone does not establish the registry scan type.
-2. Open **Private repositories > drystock-demo > Lifecycle policy**. Record its existing rules and whether they would expire either newly tagged compatibility/candidate image during the release/rollback period. Do not create/edit/delete lifecycle rules or images.
-3. Confirm the already-verified **immutable** tags and **AES256** encryption. The release uses distinct new tags and registry-returned manifest digests; no mutable rollback tag or new repository is needed.
+**Deployment/API smoke does not require a human DynamoDB data identity.** The deployed application uses its existing Lambda execution role; no credentials are borrowed. API smoke establishes behavior and validity, not actual ReturnConsumedCapacity units.
 
-The [Mumbai public AWS price list](https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonECR/20261127152812/ap-south-1/index.json), published November27, confirms standard private image storage at **USD0.10/GB-month**. The existing local images report285,934,140 and285,934,312bytes. Counting both logical image sizes independently gives a planning proxy of **USD0.05719/full month** before compression/shared-layer reuse. This is a conservative proxy, not an invoice, strict upper bound or total release budget. Existing registry layers, scanning, logs, smoke execution, transfer, tax and credits affect actual cost. ECR inbound transfer and ECR-to-Lambda transfer in the same Region are free according to [AWS ECR pricing](https://aws.amazon.com/ecr/pricing/).
+The prepared direct-adapter harness is optional relative to deployment. Running it still requires an existing owner-approved human/CLI identity with the four table actions, separate write/cost approval, and the private approval file. None is confirmed. Existing proposed ceiling remains4sessions/8generations/88handler-shaped requests/400DynamoDB attempts/15minutes/2seconds between attempts and a proposedUSD0.25incremental budget, subject to confirmation. [Procedure](live-benchmark-procedure.md).
 
-If the table remains fixed provisioned capacity without scaling, reducing consumed units does not reduce its capacity-hour charge; the benchmark does not change provisioned settings. See [AWS DynamoDB pricing](https://aws.amazon.com/dynamodb/pricing/). Incremental test data storage/network traffic can still have charges. No free-tier/credit coverage is assumed.
+If real ReturnConsumedCapacity is mandatory without such a data identity, a separately approved measurement-only Lambda image wrapper could collect numeric capacity using the existing service role. The currently tested images do not contain that instrumentation. That alternative requires a new limited build/test approval and a revised release plan **before publishing**; do not add extra images after using all5retention slots or silently add telemetry/features. It is not implemented or authorized. No exact per-workflow capacity claim may be inferred from API success or shared CloudWatch table aggregates.
 
-## 6. Return one compact confirmation
-
-Send these factual fields with their observation time; keep raw identifiers/policies in a private local folder such as `%LOCALAPPDATA%/DryStock/owner-evidence`:
+## Compact reply needed
 
 ```text
-Region:
-Plan; credit balance/expiry:
-Billing period; currency; current charges; forecast; refresh time:
-Spend limit (or none); reported remaining headroom; paused/warning state:
-Table status; pk/type; sk/type; table class; capacity mode; RCU/WCU; autoscaling:
-TTL status and attribute; encryption; PITR:
-Runtime role four table actions + conditions/boundary/trust verified:
-Existing benchmark data profile/role (or none available):
-API integration/invoke-policy check:
-ECR scanning type/rule; lifecycle compatibility retention:
-Confidential public-evidence curation decision:
-Private evidence folder/path, if used:
+Past-due payment status/account restrictions:
+Current-month charges + currency; credit balance/expiry; refresh time:
+Available incremental spending headroom; existing limit/budget or none:
+Runtime permissions boundary: None / permits existing four table actions / unknown:
+Release image publication/change-set preparation ceiling and Approval A:
+Later smoke ceiling/rollback authority: pending or explicitly approved:
+Capacity route: direct-adapter identity available / unavailable / request telemetry-plan review:
 ```
 
-## 7. Approvals remain separate from factual confirmation
-
-- **A — image publication/preparation:** approve publishing the two tested images to the existing repository and preparing the compatibility UPDATE change set, with an explicit incremental cost ceiling. No deployment execution yet. Even PrepareOnly is a cloud mutation and remains unapproved.
-- **B — compatibility release:** after the exact processed-template/change-set review, approve its execution, bounded smoke traffic and candidate change-set preparation. Preserve the verified compatibility digest as rollback.
-- **C — candidate/rollback:** approve the exact candidate change set after compatibility succeeds, plus bounded v1/v2 smoke and explicit compatible rollback authority. No old-image rollback after v2 issuance.
-- **D — actual capacity experiment:** independently approve the existing data identity, private approval file and cost ceiling. Proposed existing bounds remain4fresh sessions/8generations/88handler requests/400DynamoDB attempts/15minutes/at least2seconds per attempt/6,000reported combined units; proposed incremental spend limit USD0.25 requires owner cost confirmation. This direct-adapter experiment measures actual DynamoDB capacity, not Lambda/API latency.
-
-Smoke traffic needs its own explicit allowance beyond the4benchmark sessions. Suggested allowance for review is at most2fresh smoke sessions,4computations and60API requests across both releases; count it separately and stop on first failure. This is a proposal, not authorization. Current project headroom and total incremental release/smoke/benchmark cost ceilings must be approved before any write/publication.
-
-The [compatibility runbook](compatibility-release-runbook.md) and [live capacity procedure](live-benchmark-procedure.md) remain authoritative for execution. No image push/change set/deployment/table write will occur while a prerequisite or approval remains unresolved. No live capacity benefit will be claimed until server-reported results are collected.
+No approval is inferred from supplying factual values. Exact compatibility/candidate execution approvals follow their concrete change-set inspections. Keep actual AWS capacity results unclaimed until measured.

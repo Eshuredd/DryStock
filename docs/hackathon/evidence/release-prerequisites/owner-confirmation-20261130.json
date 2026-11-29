@@ -1,0 +1,84 @@
+{
+  "evidence_class": "Owner-reported regular AWS Management Console inspection, supplied November30,2026 IST; not an agent API verification",
+  "observation_timestamp": "Not supplied",
+  "region": "ap-south-1",
+  "account_context": {
+    "regular_account_resources_accessible": true,
+    "aws_settings_project_count": 0,
+    "create_project_authorized": false
+  },
+  "cloudformation": {
+    "application_status": "UPDATE_COMPLETE",
+    "bootstrap_status": "CREATE_COMPLETE",
+    "application_resource_count": 9
+  },
+  "dynamodb": {
+    "table": "drystock-demo-sessions",
+    "status": "ACTIVE",
+    "partition_key": [
+      "pk",
+      "S"
+    ],
+    "sort_key": [
+      "sk",
+      "S"
+    ],
+    "capacity_mode": "PROVISIONED",
+    "rcu": 5,
+    "wcu": 5,
+    "read_autoscaling": false,
+    "write_autoscaling": false,
+    "warm_read_units_per_second": 5,
+    "warm_write_units_per_second": 5,
+    "ttl_enabled": true,
+    "ttl_attribute": "expiresAt",
+    "encryption": "AWS-owned key",
+    "pitr_enabled": false,
+    "deletion_protection": false,
+    "resource_policy_active": false,
+    "reported_item_count": 0,
+    "table_class": null,
+    "item_count_limit": "Console item count is not a strongly consistent session/quota census"
+  },
+  "runtime": {
+    "role": "drystock-demo-runtime",
+    "inline_policy": "DryStockRuntime",
+    "allowed_table_actions": [
+      "dynamodb:GetItem",
+      "dynamodb:PutItem",
+      "dynamodb:UpdateItem",
+      "dynamodb:Query"
+    ],
+    "table_scope": "existing DryStock session table",
+    "logging_scoped_to_application_group": true,
+    "trusted_service": "lambda.amazonaws.com",
+    "permissions_boundary": null
+  },
+  "invocation_policy": {
+    "principal": "apigateway.amazonaws.com",
+    "action": "lambda:InvokeFunction",
+    "source_restriction": "existing DryStock API and /api/* routes"
+  },
+  "ecr": {
+    "keep_image_count": 5,
+    "tag_status": "any",
+    "excess_action": "expire",
+    "scan_type": "BASIC",
+    "enhanced_scanning": false,
+    "registry_scan_on_push_all_repositories": false,
+    "immutable_tags_previously_verified": true,
+    "encryption_previously_verified": "AES256"
+  },
+  "billing": {
+    "payment_made_owner_report": true,
+    "settlement_confirmed": null,
+    "current_charges": null,
+    "credits": null,
+    "spending_headroom": null,
+    "unlimited_spending_authorized": false
+  },
+  "human_cli_data_identity": null,
+  "runtime_credential_borrowing_authorized": false,
+  "cloud_mutations_approved": false,
+  "new_resources_approved": false
+}

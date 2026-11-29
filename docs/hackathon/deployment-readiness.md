@@ -4,7 +4,22 @@ November 29, 2026. **LOCAL VALIDATION COMPLETE; CLOUD RELEASE BLOCKED AND NOT AU
 
 ## Current readiness checkpoint — supersedes the earlier snapshot below
 
-November30 owner handoff: readiness work is now committed as `5fc0b25`. [Exact owner Console steps and approval checklist](owner-release-checklist.md) cover table/TTL/runtime-policy, existing data identity, billing and ECR scan/retention evidence. Related source-role authentication succeeds, but policy listing/simulation is denied; no human/CLI data identity is yet verified. Existing ECR immutable tags/AES256/scanOnPush are verified; registry scanning type and lifecycle reads are denied. Mumbai ECR standard storage pricing is verified, but actual project spend/headroom still requires owner Console confirmation. No release or live benchmark has begun.
+### Owner confirmations accepted — November30,2026 IST
+
+Use the existing **regular AWS account**; AWS Settings shows zero projects. No project creation or billing migration is needed or authorized. [Sanitized owner evidence](evidence/release-prerequisites/owner-confirmation-20261130.json) is owner-attested, separate from direct agent reads.
+
+- Owner confirms Mumbai; application/ bootstrap stacks stable and all9original application resources registered. Table ACTIVE, pk/sk String, PROVISIONED5RCU/5WCU, autoscaling off, warm5/5; expiresAtTTL enabled; AWS-owned encryption; table resource policy inactive. PITR/deletion protection remain off and unchanged. Reported item count0is not a session/quota census. Table class is unverified, not a standalone blocker to preserving the table in an image-only release.
+- Owner confirms scoped runtime GetItem/PutItem/UpdateItem/Query plus log-write permissions, Lambda service trust, and API Gateway invoke policy restricted to the existing API/routes. Runtime boundary still needs a quick check or approved runtime smoke; no repeat full policy export is needed.
+- Owner confirms Basic scanning, Enhanced disabled and keep-five/any-tag lifecycle. Fresh read-only ECR inventory is3images; exactly2new unique image pushes give5, with no existing image expiration-eligible under that rule and no competing pushes. Compatibility retention is viable; freeze additional pushes and check at the approved push boundary. [Inventory](evidence/release-prerequisites/ecr-retention-inventory.json).
+- Owner reports outstanding payment made. Settlement, current-month charges/credits/headroom and explicit cost ceilings remain mandatory. Use regular **Billing and Cost Management > Payments/Bills/Credits**, not AWS Settings. Do not enable services, change billing, limits or plan.
+
+**Deployment gates now:** payment/account usability and spending headroom; runtime boundary/effective access; explicit approvals for exactly2image pushes and change-set preparation, each concrete compatibility/candidate execution, bounded API smoke and compatible rollback. No human/CLI DynamoDB identity is required to deploy or exercise the API through its existing service role.
+
+**Optional direct-adapter benchmark gate:** an existing authorized human/CLI data identity plus separate cost/write approval remains unavailable. This does not block an image-only release. Current images do not expose ReturnConsumedCapacity; API smoke alone is not capacity measurement. Any measurement-only Lambda wrapper would require separate approval and validation before publication, not unapproved extra image pushes.
+
+The concise [essential owner checklist and minimal sequence](owner-release-checklist.md) supersedes the earlier owner-action lists below. Proposed reduced API smoke:2fresh sessions/2computations/30requests across both releases, subject to explicit approval. No cloud mutations or new live measurements have occurred.
+
+Provenance: prior readiness work was committed as `5fc0b25`; latest committed handoff is `68bd555`. Agent API denials remain recorded, but owner Console evidence above now supplies the table/runtime/invocation/scanning/lifecycle facts. Mumbai ECR standard storage pricing is verified; actual account spend/headroom is not. No release or live benchmark has begun.
 
 The owner committed/pushed the frozen implementation/evidence as `618b3e2f8aebc71840aaa6feb2dc0376ba66f6d7`. Application source, frontend, SAM template and production Dockerfiles remain unchanged during readiness work. New files are measurement/release tools, tests, sanitized evidence and documentation only; they have not been committed or pushed by the agent.
 
@@ -16,10 +31,10 @@ The owner committed/pushed the frozen implementation/evidence as `618b3e2f8aebc7
 | Current AWS access | Verified existing drystock-deploy assumed role through its configured chain. Function, stack/template and logs reads succeed. MCP remains the restricted operator connection; no IAM changes or unrelated credentials used. |
 | Live health | Fresh GET /api/health returned200OK at2026-11-29 18:05:31UTC (23:35:31IST), about1.57seconds. No sessions/computes created. FunctionActive/last updateSuccessful. |
 | Health investigation | Recent log tail contains INIT_REPORT timeout after10000.08ms and a later15221.37ms invocation report. Initialization delay is verified; causal correlation with the earlier HTTP error is incomplete. Current healthy response does not establish cold-start reliability. |
-| Live configuration | Current Processed stack template declares5RCU/5WCU and enabled expiresAtTTL. Function is2048MB/30seconds/x86_64, no DRYSTOCK_SESSION_SCHEMA override, last code updateOctober11. Direct table drift, API integration/invoke policy and actual runtime grants remain unverified. |
+| Live configuration | Owner confirms current table5RCU/5WCU, TTL/key schema/encryption, runtime scoped Allow policy and API invoke restrictions. Prior direct function read verified2048MB/30seconds/x86_64/no schema override. Boundary unverified; no configuration change requested. |
 | Release/capacity tools | Offline image-only change-set verifier and gated ReturnConsumedCapacity probe prepared;15local tool tests pass. Defaults/self-tests make no AWS calls. No live capacity benchmark has run. |
 
-**Remaining blockers:** owner decision on public confidential evidence; owner-provided current table/TTL/API/invoke/runtime-policy evidence where direct reads remain denied; AWS Settings Region/paid-plan/spend confirmation; explicit authorization and cost ceiling for image publication/change-set preparation and subsequent compatibility/candidate execution/rollback. A direct live capacity probe additionally requires an approved existing table-data identity and separate write/cost approval.
+**Remaining deployment gates:** regular-account payment settlement/usability, current spending headroom/cost ceilings, runtime boundary/effective-access confirmation, and explicit phase-specific publication/deployment/smoke/rollback approvals. Public-evidence curation remains a submission decision. Human table-data identity and separate experiment approval apply only to the optional direct-adapter benchmark.
 
 Exact denied reads under the verified deployment role: `dynamodb:DescribeTable`, `lambda:GetPolicy`, `apigateway:GET` on HTTP integrations, `freetier:GetAccountPlanState`. Do not broaden IAM automatically; the owner may supply recent console exports. Deployment mutations were not tested as permission probes.
 

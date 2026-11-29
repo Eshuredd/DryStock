@@ -1,0 +1,42 @@
+{
+  "evidence_class": "read-only current ECR inventory plus owner-reported keep-five rule",
+  "captured_utc": "2026-11-29T19:05:58.531158+00:00",
+  "exit_code": 0,
+  "image_count": 3,
+  "pagination_complete": true,
+  "images": [
+    {
+      "pushed_at": "2026-10-11T21:31:05.190000+05:30",
+      "bytes": 284176990,
+      "tag_count": 1,
+      "digest_prefix": "sha256:90df6d2f32a6",
+      "matches_last_verified_deployed_digest": true,
+      "current_newest_rank": 1,
+      "rank_after_two_new_unique_pushes": 3,
+      "within_keep_five_after_two_pushes": true
+    },
+    {
+      "pushed_at": "2026-10-11T10:34:24.010000+05:30",
+      "bytes": 284165732,
+      "tag_count": 1,
+      "digest_prefix": "sha256:da5eafc605d0",
+      "matches_last_verified_deployed_digest": false,
+      "current_newest_rank": 2,
+      "rank_after_two_new_unique_pushes": 4,
+      "within_keep_five_after_two_pushes": true
+    },
+    {
+      "pushed_at": "2026-10-10T19:00:31.444000+05:30",
+      "bytes": 284165317,
+      "tag_count": 1,
+      "digest_prefix": "sha256:2d8c7cac7f23",
+      "matches_last_verified_deployed_digest": false,
+      "current_newest_rank": 3,
+      "rank_after_two_new_unique_pushes": 5,
+      "within_keep_five_after_two_pushes": true
+    }
+  ],
+  "count_after_two_unique_pushes": 5,
+  "existing_images_expiration_eligible_after_two_pushes": 0,
+  "limits": "Rank projection assumes exactly two new unique standard images, no competing pushes and the sole owner-described count-five/any-tag rule. No rule mutation or preview executed."
+}

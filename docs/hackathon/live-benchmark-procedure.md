@@ -2,6 +2,8 @@
 
 November 29, 2026. **No live benchmark has run. No DynamoDB data-plane calls were made during this readiness phase.** Previous local results remain modeled evidence. The new harness defaults to plan-only and makes no AWS calls without explicit execution and a private approval file.
 
+November30 clarification: this direct-adapter experiment is **optional relative to deployment/API correctness smoke**. Owner Console evidence now confirms table/TTL/runtime Allow/invoke policy and Basic scanning; payment settlement/current headroom and approvals remain pending. No separate human/CLI data identity is confirmed, so this harness remains blocked without affecting the image-only release route. Application API calls use its existing Lambda service role and do not borrow credentials. Current release images have no ReturnConsumedCapacity logging; API correctness alone is not measured capacity. A measurement-only Lambda wrapper would need a separate approved build/test/release plan before image publication, respecting keep-five retention; it is not implemented or authorized.
+
 ## Measurement scope
 
 `sam/live_persistence_probe.py` compares the preserved original store against the frozen candidate using the same existing table, sample fixture, SDK configuration and 22-request API-shaped workflow used in the local comparison. It runs the handlers/adapters in a local process with an approved AWS data-access identity. It does **not** send traffic through API Gateway or execute Lambda, and cannot establish Lambda/API latency or cold-start improvements. Saved, independently valid real solver results are reused; save/approval validation remains enabled.

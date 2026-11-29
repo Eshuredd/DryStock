@@ -1,6 +1,6 @@
 # DynamoDB persistence implementation results
 
-November 29, 2026. Local implementation and tests are complete. **Nothing was deployed, committed or pushed. No IAM, infrastructure, billing mode or capacity was changed.**
+November 29, 2026. Local implementation and tests are complete. The owner subsequently committed and pushed the implementation/evidence as `618b3e2`; the readiness agent has made no further commit/push or deployment. **No IAM, infrastructure, billing mode or capacity was changed.** Current image/runtime/health verification is in [deployment readiness](deployment-readiness.md), and public-evidence exposure is documented in [the artifact audit](public-artifact-review.md).
 
 ## Delivered behavior
 
@@ -67,4 +67,4 @@ Baseline commit: `fbdaa3825426b9a8ce4b941c8a0ea4e66dff1adc`; tracked application
 
 The original official review is preserved in `evidence/implementation-baseline/official-review.zip`, with per-file SHA-256 values in manifest.json. Its 261 BP evaluations and root ledger remain unchanged. [Official skill invocation provenance](evidence/official-skill-use.md) remains available. Review line references describe the frozen pre-edit source unless explicitly marked as candidate findings.
 
-The ignore rules now allow `docs/hackathon/` reports and supporting evidence, including the preserved review archive; unrelated local documentation remains ignored. These files are visible to Git but have not been staged or committed. A later explicitly approved commit/publication must curate and include the required files; private review evidence must be redacted before publication.
+The ignore rules allow `docs/hackathon/` reports and supporting evidence, including the preserved review archive; unrelated local documentation remains ignored. The owner has now pushed the implementation evidence publicly. Confidential/security/deployment details need an explicit owner curation/history decision. New readiness documentation/tools remain local and uncommitted; no publication remediation was performed automatically.

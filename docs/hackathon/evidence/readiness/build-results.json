@@ -1,0 +1,38 @@
+[
+  {
+    "name": "candidate",
+    "command": [
+      "docker",
+      "build",
+      "--platform",
+      "linux/amd64",
+      "--provenance=false",
+      "-f",
+      "sam/Cloud.Dockerfile",
+      "-t",
+      "drystock-persistence:candidate",
+      "."
+    ],
+    "exit_code": 0,
+    "seconds": 32.41217830000096
+  },
+  {
+    "name": "compatibility",
+    "command": [
+      "docker",
+      "build",
+      "--platform",
+      "linux/amd64",
+      "--provenance=false",
+      "-f",
+      "sam/Compatibility.Cloud.Dockerfile",
+      "--build-arg",
+      "CANDIDATE_IMAGE=drystock-persistence:candidate",
+      "-t",
+      "drystock-persistence:compat",
+      "."
+    ],
+    "exit_code": 0,
+    "seconds": 0.9689700000017183
+  }
+]

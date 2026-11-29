@@ -1,0 +1,18 @@
+[
+  {
+    "image": "drystock-persistence:candidate",
+    "exit_code": 0,
+    "result": {
+      "lambda_runtime_health_status": 200,
+      "passed": true
+    }
+  },
+  {
+    "image": "drystock-persistence:compat",
+    "exit_code": 0,
+    "result": {
+      "lambda_runtime_health_status": 200,
+      "passed": true
+    }
+  }
+]

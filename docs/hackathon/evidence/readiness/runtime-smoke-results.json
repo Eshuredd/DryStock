@@ -1,0 +1,50 @@
+[
+  {
+    "image": "drystock-persistence:candidate",
+    "exit_code": 0,
+    "result": {
+      "python": "3.12.15",
+      "architecture": "x86_64",
+      "health_status": 200,
+      "schema_creation_default": "2",
+      "health_accessed_storage": false,
+      "packages": {
+        "boto3": "1.43.111",
+        "pydantic": "2.14.0",
+        "ortools": "9.15.6755"
+      },
+      "application_sha256": {
+        "dynamo.py": "14ef85dc9a8dc6c1065a3a7a4ef5600ec351b43277afa66345c3d0dd90429b95",
+        "cloud_handler.py": "ddbcc03e2ad13fe037ee623b6b420bc16fdc665fca5277ba95e9705b40427e77",
+        "engine.py": "81830f1ed2647e4c637811769577496be9d20ddd1c1999190960bd8cae6e2f07"
+      }
+    },
+    "image_id": "sha256:841e73ea3325b0dde292590d7cf6b3510c58a6d6436c543c14c83ab66fdeedaf",
+    "architecture": "amd64",
+    "os": "linux"
+  },
+  {
+    "image": "drystock-persistence:compat",
+    "exit_code": 0,
+    "result": {
+      "python": "3.12.15",
+      "architecture": "x86_64",
+      "health_status": 200,
+      "schema_creation_default": "1",
+      "health_accessed_storage": false,
+      "packages": {
+        "boto3": "1.43.111",
+        "pydantic": "2.14.0",
+        "ortools": "9.15.6755"
+      },
+      "application_sha256": {
+        "dynamo.py": "14ef85dc9a8dc6c1065a3a7a4ef5600ec351b43277afa66345c3d0dd90429b95",
+        "cloud_handler.py": "ddbcc03e2ad13fe037ee623b6b420bc16fdc665fca5277ba95e9705b40427e77",
+        "engine.py": "81830f1ed2647e4c637811769577496be9d20ddd1c1999190960bd8cae6e2f07"
+      }
+    },
+    "image_id": "sha256:db2936899d8aabfb9666d9fd4ad54ceb47f9fac7733793698c6139d5dc1be4c1",
+    "architecture": "amd64",
+    "os": "linux"
+  }
+]

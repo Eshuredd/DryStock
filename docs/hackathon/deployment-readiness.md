@@ -2,6 +2,31 @@
 
 November 29, 2026. **LOCAL VALIDATION COMPLETE; CLOUD RELEASE BLOCKED AND NOT AUTHORIZED.** Conservative submission deadline: **December 1, 2026, 02:30 IST**. Preserve at least four hours for the video, write-up, public links and submission.
 
+## Current readiness checkpoint — supersedes the earlier snapshot below
+
+The owner committed/pushed the frozen implementation/evidence as `618b3e2f8aebc71840aaa6feb2dc0376ba66f6d7`. Application source, frontend, SAM template and production Dockerfiles remain unchanged during readiness work. New files are measurement/release tools, tests, sanitized evidence and documentation only; they have not been committed or pushed by the agent.
+
+| Gate | Current result |
+|---|---|
+| Public artifact audit | Public repository confirmed. No credential-pattern matches detected in tracked/reachable text/ZIP history; confidential reviews/archive, infrastructure identifiers and local paths are exposed. Owner curation/history decision required. [Audit](public-artifact-review.md) |
+| Docker | Restored with docker desktop start. Candidate and compatibility Linux/amd64 images built locally; nothing pushed. |
+| Python3.12 | Both use3.12.15 and pass imports/compile/stateless health, actual Lambda emulator health,184backend tests/13schema-specific skips each. Explicit image-factory tests verify defaultv2/defaultv1 and complete workflows over both stored formats. |
+| Current AWS access | Verified existing drystock-deploy assumed role through its configured chain. Function, stack/template and logs reads succeed. MCP remains the restricted operator connection; no IAM changes or unrelated credentials used. |
+| Live health | Fresh GET /api/health returned200OK at2026-11-29 18:05:31UTC (23:35:31IST), about1.57seconds. No sessions/computes created. FunctionActive/last updateSuccessful. |
+| Health investigation | Recent log tail contains INIT_REPORT timeout after10000.08ms and a later15221.37ms invocation report. Initialization delay is verified; causal correlation with the earlier HTTP error is incomplete. Current healthy response does not establish cold-start reliability. |
+| Live configuration | Current Processed stack template declares5RCU/5WCU and enabled expiresAtTTL. Function is2048MB/30seconds/x86_64, no DRYSTOCK_SESSION_SCHEMA override, last code updateOctober11. Direct table drift, API integration/invoke policy and actual runtime grants remain unverified. |
+| Release/capacity tools | Offline image-only change-set verifier and gated ReturnConsumedCapacity probe prepared;15local tool tests pass. Defaults/self-tests make no AWS calls. No live capacity benchmark has run. |
+
+**Remaining blockers:** owner decision on public confidential evidence; owner-provided current table/TTL/API/invoke/runtime-policy evidence where direct reads remain denied; AWS Settings Region/paid-plan/spend confirmation; explicit authorization and cost ceiling for image publication/change-set preparation and subsequent compatibility/candidate execution/rollback. A direct live capacity probe additionally requires an approved existing table-data identity and separate write/cost approval.
+
+Exact denied reads under the verified deployment role: `dynamodb:DescribeTable`, `lambda:GetPolicy`, `apigateway:GET` on HTTP integrations, `freetier:GetAccountPlanState`. Do not broaden IAM automatically; the owner may supply recent console exports. Deployment mutations were not tested as permission probes.
+
+Follow the [compatibility-first release/rollback runbook](compatibility-release-runbook.md), [bounded live capacity procedure](live-benchmark-procedure.md) and [sanitized readiness evidence](evidence/readiness/manifest.json). The old deployment script's PrepareOnly pushes images/creates change sets and does not select the compatibility image; its execution also releases the frontend. It must not be run unchanged for this backend-only staged release.
+
+## Earlier readiness snapshot — retained for provenance
+
+The sections below describe the earlier operator-only inspection and unavailable Docker engine. They are historical where contradicted by the current checkpoint above; the original evidence remains preserved.
+
 ## Verified versus unknown
 
 | Evidence class | Established | Limits |

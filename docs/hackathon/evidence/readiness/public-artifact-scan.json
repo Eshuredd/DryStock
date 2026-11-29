@@ -1,0 +1,1904 @@
+{
+  "head": "618b3e2f8aebc71840aaa6feb2dc0376ba66f6d7",
+  "public_repository_confirmed": true,
+  "tracked_files": 310,
+  "head_findings": [
+    {
+      "file": "AGENTS.md",
+      "line": 3,
+      "category": "Windows local user path"
+    },
+    {
+      "file": "AWS_ARCHITECTURE.md",
+      "line": 3,
+      "category": "AWS service endpoint"
+    },
+    {
+      "file": "AWS_ARCHITECTURE.md",
+      "line": 3,
+      "category": "AWS service endpoint"
+    },
+    {
+      "file": "DEPLOYMENT.md",
+      "line": 5,
+      "category": "AWS project identifier"
+    },
+    {
+      "file": "DEPLOYMENT.md",
+      "line": 22,
+      "category": "AWS project identifier"
+    },
+    {
+      "file": "DEPLOYMENT.md",
+      "line": 7,
+      "category": "AWS service endpoint"
+    },
+    {
+      "file": "DEPLOYMENT.md",
+      "line": 8,
+      "category": "AWS service endpoint"
+    },
+    {
+      "file": "DEPLOYMENT.md",
+      "line": 54,
+      "category": "AWS service endpoint"
+    },
+    {
+      "file": "DEPLOYMENT.md",
+      "line": 54,
+      "category": "AWS service endpoint"
+    },
+    {
+      "file": "DEPLOYMENT.md",
+      "line": 55,
+      "category": "AWS service endpoint"
+    },
+    {
+      "file": "DEPLOYMENT.md",
+      "line": 55,
+      "category": "AWS service endpoint"
+    },
+    {
+      "file": "README.md",
+      "line": 3,
+      "category": "AWS service endpoint"
+    },
+    {
+      "file": "README.md",
+      "line": 84,
+      "category": "Windows local user path"
+    },
+    {
+      "file": "VERIFICATION.md",
+      "line": 5,
+      "category": "AWS service endpoint"
+    },
+    {
+      "file": "artifacts/cloud-update/REPORT.md",
+      "line": 5,
+      "category": "AWS project identifier"
+    },
+    {
+      "file": "artifacts/cloud-update/REPORT.md",
+      "line": 7,
+      "category": "AWS service endpoint"
+    },
+    {
+      "file": "artifacts/cloud-update/REPORT.md",
+      "line": 7,
+      "category": "AWS service endpoint"
+    },
+    {
+      "file": "artifacts/cloud-update/THROTTLING.md",
+      "line": 63,
+      "category": "AWS service endpoint"
+    },
+    {
+      "file": "artifacts/cloud-update/THROTTLING.md",
+      "line": 85,
+      "category": "AWS service endpoint"
+    },
+    {
+      "file": "artifacts/cloud-update/account-limits.json",
+      "line": 3,
+      "category": "AWS project identifier"
+    },
+    {
+      "file": "artifacts/cloud-update/benchmark-smoke.json",
+      "line": 2,
+      "category": "AWS service endpoint"
+    },
+    {
+      "file": "artifacts/cloud-update/benchmark-smoke.json",
+      "line": 3,
+      "category": "AWS service endpoint"
+    },
+    {
+      "file": "artifacts/cloud-update/browser-checks.json",
+      "line": 2,
+      "category": "AWS service endpoint"
+    },
+    {
+      "file": "artifacts/cloud-update/change-set.json",
+      "line": 54,
+      "category": "AWS project identifier"
+    },
+    {
+      "file": "artifacts/cloud-update/change-set.json",
+      "line": 55,
+      "category": "AWS project identifier"
+    },
+    {
+      "file": "artifacts/cloud-update/change-set.json",
+      "line": 65,
+      "category": "AWS project identifier"
+    },
+    {
+      "file": "artifacts/cloud-update/change-set.json",
+      "line": 54,
+      "category": "AWS resource ARN"
+    },
+    {
+      "file": "artifacts/cloud-update/change-set.json",
+      "line": 55,
+      "category": "AWS resource ARN"
+    },
+    {
+      "file": "artifacts/cloud-update/change-set.json",
+      "line": 65,
+      "category": "AWS resource ARN"
+    },
+    {
+      "file": "artifacts/cloud-update/deployment.json",
+      "line": 3,
+      "category": "AWS project identifier"
+    },
+    {
+      "file": "artifacts/cloud-update/deployment.json",
+      "line": 2,
+      "category": "AWS service endpoint"
+    },
+    {
+      "file": "artifacts/cloud-update/deployment.json",
+      "line": 5,
+      "category": "AWS service endpoint"
+    },
+    {
+      "file": "artifacts/cloud-update/dynamodb-mumbai-pricing.json",
+      "line": 2,
+      "category": "AWS service endpoint"
+    },
+    {
+      "file": "artifacts/cloud-update/lambda.json",
+      "line": 4,
+      "category": "AWS project identifier"
+    },
+    {
+      "file": "artifacts/cloud-update/lambda.json",
+      "line": 5,
+      "category": "AWS project identifier"
+    },
+    {
+      "file": "artifacts/cloud-update/lambda.json",
+      "line": 43,
+      "category": "AWS project identifier"
+    },
+    {
+      "file": "artifacts/cloud-update/lambda.json",
+      "line": 44,
+      "category": "AWS project identifier"
+    },
+    {
+      "file": "artifacts/cloud-update/lambda.json",
+      "line": 4,
+      "category": "AWS resource ARN"
+    },
+    {
+      "file": "artifacts/cloud-update/lambda.json",
+      "line": 5,
+      "category": "AWS resource ARN"
+    },
+    {
+      "file": "artifacts/cloud-update/lambda.json",
+      "line": 16,
+      "category": "AWS service endpoint"
+    },
+    {
+      "file": "artifacts/cloud-update/resources-after.json",
+      "line": 74,
+      "category": "AWS project identifier"
+    },
+    {
+      "file": "artifacts/cloud-update/resources-after.json",
+      "line": 84,
+      "category": "AWS project identifier"
+    },
+    {
+      "file": "artifacts/cloud-update/resources-before.json",
+      "line": 74,
+      "category": "AWS project identifier"
+    },
+    {
+      "file": "artifacts/cloud-update/resources-before.json",
+      "line": 84,
+      "category": "AWS project identifier"
+    },
+    {
+      "file": "artifacts/cloud-update/stack-after.json",
+      "line": 22,
+      "category": "AWS project identifier"
+    },
+    {
+      "file": "artifacts/cloud-update/stack-after.json",
+      "line": 36,
+      "category": "AWS project identifier"
+    },
+    {
+      "file": "artifacts/cloud-update/stack-after.json",
+      "line": 43,
+      "category": "AWS project identifier"
+    },
+    {
+      "file": "artifacts/cloud-update/stack-after.json",
+      "line": 36,
+      "category": "AWS resource ARN"
+    },
+    {
+      "file": "artifacts/cloud-update/stack-after.json",
+      "line": 43,
+      "category": "AWS resource ARN"
+    },
+    {
+      "file": "artifacts/cloud-update/stack-after.json",
+      "line": 14,
+      "category": "AWS service endpoint"
+    },
+    {
+      "file": "artifacts/cloud-update/stack-after.json",
+      "line": 18,
+      "category": "AWS service endpoint"
+    },
+    {
+      "file": "artifacts/cloud-update/template-review.json",
+      "line": 3,
+      "category": "AWS project identifier"
+    },
+    {
+      "file": "artifacts/cloud-update/template-review.json",
+      "line": 4,
+      "category": "AWS project identifier"
+    },
+    {
+      "file": "artifacts/cloud-update/throttling-browser-check.json",
+      "line": 3,
+      "category": "AWS service endpoint"
+    },
+    {
+      "file": "artifacts/cloud-update/throttling-readonly-review.json",
+      "line": 16,
+      "category": "AWS project identifier"
+    },
+    {
+      "file": "artifacts/cloud-update/throttling-readonly-review.json",
+      "line": 66,
+      "category": "AWS project identifier"
+    },
+    {
+      "file": "artifacts/cloud-update/throttling-readonly-review.json",
+      "line": 71,
+      "category": "AWS project identifier"
+    },
+    {
+      "file": "artifacts/cloud-update/throttling-readonly-review.json",
+      "line": 205,
+      "category": "AWS project identifier"
+    },
+    {
+      "file": "artifacts/cloud-update/throttling-readonly-review.json",
+      "line": 205,
+      "category": "AWS project identifier"
+    },
+    {
+      "file": "artifacts/cloud-update/throttling-readonly-review.json",
+      "line": 210,
+      "category": "AWS project identifier"
+    },
+    {
+      "file": "artifacts/cloud-update/throttling-readonly-review.json",
+      "line": 16,
+      "category": "AWS resource ARN"
+    },
+    {
+      "file": "artifacts/cloud-update/throttling-readonly-review.json",
+      "line": 205,
+      "category": "AWS resource ARN"
+    },
+    {
+      "file": "artifacts/cloud-update/throttling-readonly-review.json",
+      "line": 205,
+      "category": "AWS resource ARN"
+    },
+    {
+      "file": "artifacts/cloud-update/throttling-readonly-review.json",
+      "line": 210,
+      "category": "AWS resource ARN"
+    },
+    {
+      "file": "artifacts/cloud-update/usability-capacity-failure.json",
+      "line": 3,
+      "category": "AWS service endpoint"
+    },
+    {
+      "file": "artifacts/cloud-update/usability-capacity-failure.json",
+      "line": 4,
+      "category": "AWS service endpoint"
+    },
+    {
+      "file": "artifacts/cloud-update/usability-first-attempt.json",
+      "line": 3,
+      "category": "AWS service endpoint"
+    },
+    {
+      "file": "artifacts/cloud-update/usability-first-attempt.json",
+      "line": 4,
+      "category": "AWS service endpoint"
+    },
+    {
+      "file": "artifacts/cloud-update/usability-second-attempt.json",
+      "line": 3,
+      "category": "AWS service endpoint"
+    },
+    {
+      "file": "artifacts/cloud-update/usability-second-attempt.json",
+      "line": 4,
+      "category": "AWS service endpoint"
+    },
+    {
+      "file": "artifacts/cloud-update/usability-sequential.json",
+      "line": 3,
+      "category": "AWS service endpoint"
+    },
+    {
+      "file": "artifacts/cloud-update/usability-sequential.json",
+      "line": 4,
+      "category": "AWS service endpoint"
+    },
+    {
+      "file": "artifacts/cloud-update/usability-smoke.json",
+      "line": 3,
+      "category": "AWS service endpoint"
+    },
+    {
+      "file": "artifacts/cloud-update/usability-smoke.json",
+      "line": 4,
+      "category": "AWS service endpoint"
+    },
+    {
+      "file": "artifacts/local-usability-report.json",
+      "line": 5,
+      "category": "Windows local user path"
+    },
+    {
+      "file": "artifacts/phase2/benchmarks.json",
+      "line": 18,
+      "category": "AWS project identifier"
+    },
+    {
+      "file": "artifacts/phase3/benchmarks.json",
+      "line": 18,
+      "category": "AWS project identifier"
+    },
+    {
+      "file": "artifacts/phase3/deployment.json",
+      "line": 3,
+      "category": "AWS project identifier"
+    },
+    {
+      "file": "artifacts/phase3/deployment.json",
+      "line": 2,
+      "category": "AWS service endpoint"
+    },
+    {
+      "file": "artifacts/phase3/deployment.json",
+      "line": 5,
+      "category": "AWS service endpoint"
+    },
+    {
+      "file": "aws-well-architected-review-ledger/S01.md",
+      "line": 1,
+      "category": "Confidential label"
+    },
+    {
+      "file": "aws-well-architected-review-ledger/S02.md",
+      "line": 1,
+      "category": "Confidential label"
+    },
+    {
+      "file": "aws-well-architected-review-ledger/S03.md",
+      "line": 2,
+      "category": "Confidential label"
+    },
+    {
+      "file": "aws-well-architected-review-ledger/S04.md",
+      "line": 2,
+      "category": "Confidential label"
+    },
+    {
+      "file": "aws-well-architected-review-ledger/S05.md",
+      "line": 1,
+      "category": "Confidential label"
+    },
+    {
+      "file": "aws-well-architected-review-ledger/S06.md",
+      "line": 1,
+      "category": "Confidential label"
+    },
+    {
+      "file": "aws-well-architected-review-ledger/S07.md",
+      "line": 2,
+      "category": "Confidential label"
+    },
+    {
+      "file": "aws-well-architected-review-ledger/S08.md",
+      "line": 2,
+      "category": "Confidential label"
+    },
+    {
+      "file": "aws-well-architected-review-ledger/S09.md",
+      "line": 2,
+      "category": "Confidential label"
+    },
+    {
+      "file": "aws-well-architected-review-ledger/S10.md",
+      "line": 2,
+      "category": "Confidential label"
+    },
+    {
+      "file": "aws-well-architected-review-ledger/S11.md",
+      "line": 2,
+      "category": "Confidential label"
+    },
+    {
+      "file": "aws-well-architected-review-ledger/S12.md",
+      "line": 2,
+      "category": "Confidential label"
+    },
+    {
+      "file": "aws-well-architected-review-ledger/S13.md",
+      "line": 2,
+      "category": "Confidential label"
+    },
+    {
+      "file": "aws-well-architected-review-ledger/S14.md",
+      "line": 2,
+      "category": "Confidential label"
+    },
+    {
+      "file": "aws-well-architected-review-ledger/S15.md",
+      "line": 2,
+      "category": "Confidential label"
+    },
+    {
+      "file": "aws-well-architected-review-ledger/S16.md",
+      "line": 2,
+      "category": "Confidential label"
+    },
+    {
+      "file": "aws-well-architected-review-ledger/S17.md",
+      "line": 2,
+      "category": "Confidential label"
+    },
+    {
+      "file": "aws-well-architected-review-ledger/S18.md",
+      "line": 2,
+      "category": "Confidential label"
+    },
+    {
+      "file": "aws-well-architected-review-ledger/S19.md",
+      "line": 2,
+      "category": "Confidential label"
+    },
+    {
+      "file": "aws-well-architected-review-ledger/S20.md",
+      "line": 2,
+      "category": "Confidential label"
+    },
+    {
+      "file": "aws-well-architected-review-ledger/S21.md",
+      "line": 2,
+      "category": "Confidential label"
+    },
+    {
+      "file": "aws-well-architected-review-ledger/S22.md",
+      "line": 2,
+      "category": "Confidential label"
+    },
+    {
+      "file": "aws-well-architected-review-ledger/S23.md",
+      "line": 2,
+      "category": "Confidential label"
+    },
+    {
+      "file": "aws-well-architected-review-ledger/S24.md",
+      "line": 2,
+      "category": "Confidential label"
+    },
+    {
+      "file": "aws-well-architected-review-ledger/S25.md",
+      "line": 2,
+      "category": "Confidential label"
+    },
+    {
+      "file": "aws-well-architected-review-ledger/S26.md",
+      "line": 1,
+      "category": "Confidential label"
+    },
+    {
+      "file": "aws-well-architected-review-ledger/S27.md",
+      "line": 1,
+      "category": "Confidential label"
+    },
+    {
+      "file": "aws-well-architected-review-ledger/S28.md",
+      "line": 1,
+      "category": "Confidential label"
+    },
+    {
+      "file": "aws-well-architected-review-ledger/S29.md",
+      "line": 1,
+      "category": "Confidential label"
+    },
+    {
+      "file": "aws-well-architected-review-ledger/S30.md",
+      "line": 1,
+      "category": "Confidential label"
+    },
+    {
+      "file": "aws-well-architected-review-ledger/S31.md",
+      "line": 1,
+      "category": "Confidential label"
+    },
+    {
+      "file": "aws-well-architected-review-ledger/S32.md",
+      "line": 1,
+      "category": "Confidential label"
+    },
+    {
+      "file": "aws-well-architected-review-ledger/S33.md",
+      "line": 1,
+      "category": "Confidential label"
+    },
+    {
+      "file": "aws-well-architected-review-ledger/S34.md",
+      "line": 1,
+      "category": "Confidential label"
+    },
+    {
+      "file": "aws-well-architected-review-ledger/S35.md",
+      "line": 1,
+      "category": "Confidential label"
+    },
+    {
+      "file": "aws-well-architected-review-ledger/S36.md",
+      "line": 1,
+      "category": "Confidential label"
+    },
+    {
+      "file": "aws-well-architected-review-ledger/S37.md",
+      "line": 1,
+      "category": "Confidential label"
+    },
+    {
+      "file": "aws-well-architected-review-ledger/S38.md",
+      "line": 1,
+      "category": "Confidential label"
+    },
+    {
+      "file": "aws-well-architected-review-ledger/S39.md",
+      "line": 1,
+      "category": "Confidential label"
+    },
+    {
+      "file": "aws-well-architected-review-ledger/S40.md",
+      "line": 1,
+      "category": "Confidential label"
+    },
+    {
+      "file": "aws-well-architected-review-ledger/S41.md",
+      "line": 1,
+      "category": "Confidential label"
+    },
+    {
+      "file": "aws-well-architected-review-ledger/S42.md",
+      "line": 1,
+      "category": "Confidential label"
+    },
+    {
+      "file": "aws-well-architected-review-ledger/S43.md",
+      "line": 1,
+      "category": "Confidential label"
+    },
+    {
+      "file": "aws-well-architected-review-ledger/S44.md",
+      "line": 1,
+      "category": "Confidential label"
+    },
+    {
+      "file": "aws-well-architected-review-ledger/S45.md",
+      "line": 1,
+      "category": "Confidential label"
+    },
+    {
+      "file": "aws-well-architected-review-ledger/S46.md",
+      "line": 1,
+      "category": "Confidential label"
+    },
+    {
+      "file": "aws-well-architected-review-ledger/S47.md",
+      "line": 1,
+      "category": "Confidential label"
+    },
+    {
+      "file": "aws-well-architected-review-ledger/S48.md",
+      "line": 1,
+      "category": "Confidential label"
+    },
+    {
+      "file": "aws-well-architected-review-ledger/S49.md",
+      "line": 1,
+      "category": "Confidential label"
+    },
+    {
+      "file": "aws-well-architected-review-ledger/S50.md",
+      "line": 1,
+      "category": "Confidential label"
+    },
+    {
+      "file": "aws-well-architected-review-ledger/S51.md",
+      "line": 1,
+      "category": "Confidential label"
+    },
+    {
+      "file": "aws-well-architected-review-ledger/S52.md",
+      "line": 1,
+      "category": "Confidential label"
+    },
+    {
+      "file": "aws-well-architected-review-ledger/S53.md",
+      "line": 1,
+      "category": "Confidential label"
+    },
+    {
+      "file": "aws-well-architected-review-ledger/S54.md",
+      "line": 1,
+      "category": "Confidential label"
+    },
+    {
+      "file": "aws-well-architected-review-ledger/S55.md",
+      "line": 1,
+      "category": "Confidential label"
+    },
+    {
+      "file": "aws-well-architected-review-ledger/S56.md",
+      "line": 1,
+      "category": "Confidential label"
+    },
+    {
+      "file": "aws-well-architected-review-ledger/S57.md",
+      "line": 1,
+      "category": "Confidential label"
+    },
+    {
+      "file": "aws-well-architected-review-ledger/S58.md",
+      "line": 1,
+      "category": "Confidential label"
+    },
+    {
+      "file": "aws-well-architected-review-ledger/S59.md",
+      "line": 1,
+      "category": "Confidential label"
+    },
+    {
+      "file": "aws-well-architected-review-ledger/S60.md",
+      "line": 1,
+      "category": "Confidential label"
+    },
+    {
+      "file": "aws-well-architected-review-ledger/S61.md",
+      "line": 1,
+      "category": "Confidential label"
+    },
+    {
+      "file": "aws-well-architected-review-ledger/S62.md",
+      "line": 1,
+      "category": "Confidential label"
+    },
+    {
+      "file": "aws-well-architected-review-ledger/S63.md",
+      "line": 1,
+      "category": "Confidential label"
+    },
+    {
+      "file": "aws-well-architected-review-ledger/S64.md",
+      "line": 1,
+      "category": "Confidential label"
+    },
+    {
+      "file": "aws-well-architected-review-ledger/S65.md",
+      "line": 1,
+      "category": "Confidential label"
+    },
+    {
+      "file": "aws-well-architected-review-ledger/S66.md",
+      "line": 1,
+      "category": "Confidential label"
+    },
+    {
+      "file": "aws-well-architected-review-ledger/S67.md",
+      "line": 1,
+      "category": "Confidential label"
+    },
+    {
+      "file": "aws-well-architected-review-ledger/S68.md",
+      "line": 1,
+      "category": "Confidential label"
+    },
+    {
+      "file": "aws-well-architected-review-ledger/S69.md",
+      "line": 1,
+      "category": "Confidential label"
+    },
+    {
+      "file": "aws-well-architected-review-ledger/index.md",
+      "line": 2,
+      "category": "Confidential label"
+    },
+    {
+      "file": "aws-well-architected-review-ledger/spot-check.md",
+      "line": 2,
+      "category": "Confidential label"
+    },
+    {
+      "file": "aws-well-architected-review-report.md",
+      "line": 184,
+      "category": "Windows local user path"
+    },
+    {
+      "file": "aws-well-architected-review-report.md",
+      "line": 3,
+      "category": "Confidential label"
+    },
+    {
+      "file": "backend/tests/test_cloud.py",
+      "line": 29,
+      "category": "AWS service endpoint"
+    },
+    {
+      "file": "backend/tests/test_cloud.py",
+      "line": 203,
+      "category": "AWS service endpoint"
+    },
+    {
+      "file": "backend/tests/test_cloud.py",
+      "line": 212,
+      "category": "AWS service endpoint"
+    },
+    {
+      "file": "backend/tests/test_cloud.py",
+      "line": 234,
+      "category": "AWS service endpoint"
+    },
+    {
+      "file": "docs/hackathon/benchmark-plan.md",
+      "line": 2,
+      "category": "Confidential label"
+    },
+    {
+      "file": "docs/hackathon/deployment-readiness.md",
+      "line": 69,
+      "category": "Confidential label"
+    },
+    {
+      "file": "docs/hackathon/evidence/engine-analysis.md",
+      "line": 58,
+      "category": "AWS project identifier"
+    },
+    {
+      "file": "docs/hackathon/evidence/engine-analysis.md",
+      "line": 3,
+      "category": "Confidential label"
+    },
+    {
+      "file": "docs/hackathon/evidence/engine-framework-summary.md",
+      "line": 3,
+      "category": "Confidential label"
+    },
+    {
+      "file": "docs/hackathon/evidence/implementation-baseline/backend-check.json",
+      "line": 3,
+      "category": "Windows local user path"
+    },
+    {
+      "file": "docs/hackathon/evidence/implementation-baseline/backend-tests.txt",
+      "line": 5,
+      "category": "Windows local user path"
+    },
+    {
+      "file": "docs/hackathon/evidence/implementation-baseline/official-review.zip::aws-well-architected-review-ledger/index.md",
+      "line": 2,
+      "category": "Confidential label"
+    },
+    {
+      "file": "docs/hackathon/evidence/implementation-baseline/official-review.zip::aws-well-architected-review-ledger/S01.md",
+      "line": 1,
+      "category": "Confidential label"
+    },
+    {
+      "file": "docs/hackathon/evidence/implementation-baseline/official-review.zip::aws-well-architected-review-ledger/S02.md",
+      "line": 1,
+      "category": "Confidential label"
+    },
+    {
+      "file": "docs/hackathon/evidence/implementation-baseline/official-review.zip::aws-well-architected-review-ledger/S03.md",
+      "line": 2,
+      "category": "Confidential label"
+    },
+    {
+      "file": "docs/hackathon/evidence/implementation-baseline/official-review.zip::aws-well-architected-review-ledger/S04.md",
+      "line": 2,
+      "category": "Confidential label"
+    },
+    {
+      "file": "docs/hackathon/evidence/implementation-baseline/official-review.zip::aws-well-architected-review-ledger/S05.md",
+      "line": 1,
+      "category": "Confidential label"
+    },
+    {
+      "file": "docs/hackathon/evidence/implementation-baseline/official-review.zip::aws-well-architected-review-ledger/S06.md",
+      "line": 1,
+      "category": "Confidential label"
+    },
+    {
+      "file": "docs/hackathon/evidence/implementation-baseline/official-review.zip::aws-well-architected-review-ledger/S07.md",
+      "line": 2,
+      "category": "Confidential label"
+    },
+    {
+      "file": "docs/hackathon/evidence/implementation-baseline/official-review.zip::aws-well-architected-review-ledger/S08.md",
+      "line": 2,
+      "category": "Confidential label"
+    },
+    {
+      "file": "docs/hackathon/evidence/implementation-baseline/official-review.zip::aws-well-architected-review-ledger/S09.md",
+      "line": 2,
+      "category": "Confidential label"
+    },
+    {
+      "file": "docs/hackathon/evidence/implementation-baseline/official-review.zip::aws-well-architected-review-ledger/S10.md",
+      "line": 2,
+      "category": "Confidential label"
+    },
+    {
+      "file": "docs/hackathon/evidence/implementation-baseline/official-review.zip::aws-well-architected-review-ledger/S11.md",
+      "line": 2,
+      "category": "Confidential label"
+    },
+    {
+      "file": "docs/hackathon/evidence/implementation-baseline/official-review.zip::aws-well-architected-review-ledger/S12.md",
+      "line": 2,
+      "category": "Confidential label"
+    },
+    {
+      "file": "docs/hackathon/evidence/implementation-baseline/official-review.zip::aws-well-architected-review-ledger/S13.md",
+      "line": 2,
+      "category": "Confidential label"
+    },
+    {
+      "file": "docs/hackathon/evidence/implementation-baseline/official-review.zip::aws-well-architected-review-ledger/S14.md",
+      "line": 2,
+      "category": "Confidential label"
+    },
+    {
+      "file": "docs/hackathon/evidence/implementation-baseline/official-review.zip::aws-well-architected-review-ledger/S15.md",
+      "line": 2,
+      "category": "Confidential label"
+    },
+    {
+      "file": "docs/hackathon/evidence/implementation-baseline/official-review.zip::aws-well-architected-review-ledger/S16.md",
+      "line": 2,
+      "category": "Confidential label"
+    },
+    {
+      "file": "docs/hackathon/evidence/implementation-baseline/official-review.zip::aws-well-architected-review-ledger/S17.md",
+      "line": 2,
+      "category": "Confidential label"
+    },
+    {
+      "file": "docs/hackathon/evidence/implementation-baseline/official-review.zip::aws-well-architected-review-ledger/S18.md",
+      "line": 2,
+      "category": "Confidential label"
+    },
+    {
+      "file": "docs/hackathon/evidence/implementation-baseline/official-review.zip::aws-well-architected-review-ledger/S19.md",
+      "line": 2,
+      "category": "Confidential label"
+    },
+    {
+      "file": "docs/hackathon/evidence/implementation-baseline/official-review.zip::aws-well-architected-review-ledger/S20.md",
+      "line": 2,
+      "category": "Confidential label"
+    },
+    {
+      "file": "docs/hackathon/evidence/implementation-baseline/official-review.zip::aws-well-architected-review-ledger/S21.md",
+      "line": 2,
+      "category": "Confidential label"
+    },
+    {
+      "file": "docs/hackathon/evidence/implementation-baseline/official-review.zip::aws-well-architected-review-ledger/S22.md",
+      "line": 2,
+      "category": "Confidential label"
+    },
+    {
+      "file": "docs/hackathon/evidence/implementation-baseline/official-review.zip::aws-well-architected-review-ledger/S23.md",
+      "line": 2,
+      "category": "Confidential label"
+    },
+    {
+      "file": "docs/hackathon/evidence/implementation-baseline/official-review.zip::aws-well-architected-review-ledger/S24.md",
+      "line": 2,
+      "category": "Confidential label"
+    },
+    {
+      "file": "docs/hackathon/evidence/implementation-baseline/official-review.zip::aws-well-architected-review-ledger/S25.md",
+      "line": 2,
+      "category": "Confidential label"
+    },
+    {
+      "file": "docs/hackathon/evidence/implementation-baseline/official-review.zip::aws-well-architected-review-ledger/S26.md",
+      "line": 1,
+      "category": "Confidential label"
+    },
+    {
+      "file": "docs/hackathon/evidence/implementation-baseline/official-review.zip::aws-well-architected-review-ledger/S27.md",
+      "line": 1,
+      "category": "Confidential label"
+    },
+    {
+      "file": "docs/hackathon/evidence/implementation-baseline/official-review.zip::aws-well-architected-review-ledger/S28.md",
+      "line": 1,
+      "category": "Confidential label"
+    },
+    {
+      "file": "docs/hackathon/evidence/implementation-baseline/official-review.zip::aws-well-architected-review-ledger/S29.md",
+      "line": 1,
+      "category": "Confidential label"
+    },
+    {
+      "file": "docs/hackathon/evidence/implementation-baseline/official-review.zip::aws-well-architected-review-ledger/S30.md",
+      "line": 1,
+      "category": "Confidential label"
+    },
+    {
+      "file": "docs/hackathon/evidence/implementation-baseline/official-review.zip::aws-well-architected-review-ledger/S31.md",
+      "line": 1,
+      "category": "Confidential label"
+    },
+    {
+      "file": "docs/hackathon/evidence/implementation-baseline/official-review.zip::aws-well-architected-review-ledger/S32.md",
+      "line": 1,
+      "category": "Confidential label"
+    },
+    {
+      "file": "docs/hackathon/evidence/implementation-baseline/official-review.zip::aws-well-architected-review-ledger/S33.md",
+      "line": 1,
+      "category": "Confidential label"
+    },
+    {
+      "file": "docs/hackathon/evidence/implementation-baseline/official-review.zip::aws-well-architected-review-ledger/S34.md",
+      "line": 1,
+      "category": "Confidential label"
+    },
+    {
+      "file": "docs/hackathon/evidence/implementation-baseline/official-review.zip::aws-well-architected-review-ledger/S35.md",
+      "line": 1,
+      "category": "Confidential label"
+    },
+    {
+      "file": "docs/hackathon/evidence/implementation-baseline/official-review.zip::aws-well-architected-review-ledger/S36.md",
+      "line": 1,
+      "category": "Confidential label"
+    },
+    {
+      "file": "docs/hackathon/evidence/implementation-baseline/official-review.zip::aws-well-architected-review-ledger/S37.md",
+      "line": 1,
+      "category": "Confidential label"
+    },
+    {
+      "file": "docs/hackathon/evidence/implementation-baseline/official-review.zip::aws-well-architected-review-ledger/S38.md",
+      "line": 1,
+      "category": "Confidential label"
+    },
+    {
+      "file": "docs/hackathon/evidence/implementation-baseline/official-review.zip::aws-well-architected-review-ledger/S39.md",
+      "line": 1,
+      "category": "Confidential label"
+    },
+    {
+      "file": "docs/hackathon/evidence/implementation-baseline/official-review.zip::aws-well-architected-review-ledger/S40.md",
+      "line": 1,
+      "category": "Confidential label"
+    },
+    {
+      "file": "docs/hackathon/evidence/implementation-baseline/official-review.zip::aws-well-architected-review-ledger/S41.md",
+      "line": 1,
+      "category": "Confidential label"
+    },
+    {
+      "file": "docs/hackathon/evidence/implementation-baseline/official-review.zip::aws-well-architected-review-ledger/S42.md",
+      "line": 1,
+      "category": "Confidential label"
+    },
+    {
+      "file": "docs/hackathon/evidence/implementation-baseline/official-review.zip::aws-well-architected-review-ledger/S43.md",
+      "line": 1,
+      "category": "Confidential label"
+    },
+    {
+      "file": "docs/hackathon/evidence/implementation-baseline/official-review.zip::aws-well-architected-review-ledger/S44.md",
+      "line": 1,
+      "category": "Confidential label"
+    },
+    {
+      "file": "docs/hackathon/evidence/implementation-baseline/official-review.zip::aws-well-architected-review-ledger/S45.md",
+      "line": 1,
+      "category": "Confidential label"
+    },
+    {
+      "file": "docs/hackathon/evidence/implementation-baseline/official-review.zip::aws-well-architected-review-ledger/S46.md",
+      "line": 1,
+      "category": "Confidential label"
+    },
+    {
+      "file": "docs/hackathon/evidence/implementation-baseline/official-review.zip::aws-well-architected-review-ledger/S47.md",
+      "line": 1,
+      "category": "Confidential label"
+    },
+    {
+      "file": "docs/hackathon/evidence/implementation-baseline/official-review.zip::aws-well-architected-review-ledger/S48.md",
+      "line": 1,
+      "category": "Confidential label"
+    },
+    {
+      "file": "docs/hackathon/evidence/implementation-baseline/official-review.zip::aws-well-architected-review-ledger/S49.md",
+      "line": 1,
+      "category": "Confidential label"
+    },
+    {
+      "file": "docs/hackathon/evidence/implementation-baseline/official-review.zip::aws-well-architected-review-ledger/S50.md",
+      "line": 1,
+      "category": "Confidential label"
+    },
+    {
+      "file": "docs/hackathon/evidence/implementation-baseline/official-review.zip::aws-well-architected-review-ledger/S51.md",
+      "line": 1,
+      "category": "Confidential label"
+    },
+    {
+      "file": "docs/hackathon/evidence/implementation-baseline/official-review.zip::aws-well-architected-review-ledger/S52.md",
+      "line": 1,
+      "category": "Confidential label"
+    },
+    {
+      "file": "docs/hackathon/evidence/implementation-baseline/official-review.zip::aws-well-architected-review-ledger/S53.md",
+      "line": 1,
+      "category": "Confidential label"
+    },
+    {
+      "file": "docs/hackathon/evidence/implementation-baseline/official-review.zip::aws-well-architected-review-ledger/S54.md",
+      "line": 1,
+      "category": "Confidential label"
+    },
+    {
+      "file": "docs/hackathon/evidence/implementation-baseline/official-review.zip::aws-well-architected-review-ledger/S55.md",
+      "line": 1,
+      "category": "Confidential label"
+    },
+    {
+      "file": "docs/hackathon/evidence/implementation-baseline/official-review.zip::aws-well-architected-review-ledger/S56.md",
+      "line": 1,
+      "category": "Confidential label"
+    },
+    {
+      "file": "docs/hackathon/evidence/implementation-baseline/official-review.zip::aws-well-architected-review-ledger/S57.md",
+      "line": 1,
+      "category": "Confidential label"
+    },
+    {
+      "file": "docs/hackathon/evidence/implementation-baseline/official-review.zip::aws-well-architected-review-ledger/S58.md",
+      "line": 1,
+      "category": "Confidential label"
+    },
+    {
+      "file": "docs/hackathon/evidence/implementation-baseline/official-review.zip::aws-well-architected-review-ledger/S59.md",
+      "line": 1,
+      "category": "Confidential label"
+    },
+    {
+      "file": "docs/hackathon/evidence/implementation-baseline/official-review.zip::aws-well-architected-review-ledger/S60.md",
+      "line": 1,
+      "category": "Confidential label"
+    },
+    {
+      "file": "docs/hackathon/evidence/implementation-baseline/official-review.zip::aws-well-architected-review-ledger/S61.md",
+      "line": 1,
+      "category": "Confidential label"
+    },
+    {
+      "file": "docs/hackathon/evidence/implementation-baseline/official-review.zip::aws-well-architected-review-ledger/S62.md",
+      "line": 1,
+      "category": "Confidential label"
+    },
+    {
+      "file": "docs/hackathon/evidence/implementation-baseline/official-review.zip::aws-well-architected-review-ledger/S63.md",
+      "line": 1,
+      "category": "Confidential label"
+    },
+    {
+      "file": "docs/hackathon/evidence/implementation-baseline/official-review.zip::aws-well-architected-review-ledger/S64.md",
+      "line": 1,
+      "category": "Confidential label"
+    },
+    {
+      "file": "docs/hackathon/evidence/implementation-baseline/official-review.zip::aws-well-architected-review-ledger/S65.md",
+      "line": 1,
+      "category": "Confidential label"
+    },
+    {
+      "file": "docs/hackathon/evidence/implementation-baseline/official-review.zip::aws-well-architected-review-ledger/S66.md",
+      "line": 1,
+      "category": "Confidential label"
+    },
+    {
+      "file": "docs/hackathon/evidence/implementation-baseline/official-review.zip::aws-well-architected-review-ledger/S67.md",
+      "line": 1,
+      "category": "Confidential label"
+    },
+    {
+      "file": "docs/hackathon/evidence/implementation-baseline/official-review.zip::aws-well-architected-review-ledger/S68.md",
+      "line": 1,
+      "category": "Confidential label"
+    },
+    {
+      "file": "docs/hackathon/evidence/implementation-baseline/official-review.zip::aws-well-architected-review-ledger/S69.md",
+      "line": 1,
+      "category": "Confidential label"
+    },
+    {
+      "file": "docs/hackathon/evidence/implementation-baseline/official-review.zip::aws-well-architected-review-ledger/spot-check.md",
+      "line": 2,
+      "category": "Confidential label"
+    },
+    {
+      "file": "docs/hackathon/evidence/implementation-baseline/official-review.zip::aws-well-architected-review-report.md",
+      "line": 184,
+      "category": "Windows local user path"
+    },
+    {
+      "file": "docs/hackathon/evidence/implementation-baseline/official-review.zip::aws-well-architected-review-report.md",
+      "line": 3,
+      "category": "Confidential label"
+    },
+    {
+      "file": "docs/hackathon/evidence/implementation-baseline/official-review.zip::docs/hackathon/benchmark-plan.md",
+      "line": 2,
+      "category": "Confidential label"
+    },
+    {
+      "file": "docs/hackathon/evidence/implementation-baseline/official-review.zip::docs/hackathon/evidence/engine-analysis.md",
+      "line": 58,
+      "category": "AWS project identifier"
+    },
+    {
+      "file": "docs/hackathon/evidence/implementation-baseline/official-review.zip::docs/hackathon/evidence/engine-analysis.md",
+      "line": 3,
+      "category": "Confidential label"
+    },
+    {
+      "file": "docs/hackathon/evidence/implementation-baseline/official-review.zip::docs/hackathon/evidence/engine-framework-summary.md",
+      "line": 3,
+      "category": "Confidential label"
+    },
+    {
+      "file": "docs/hackathon/evidence/implementation-baseline/official-review.zip::docs/hackathon/evidence/interface-framework-summary.md",
+      "line": 3,
+      "category": "Confidential label"
+    },
+    {
+      "file": "docs/hackathon/evidence/implementation-baseline/official-review.zip::docs/hackathon/evidence/interface-infrastructure-analysis.md",
+      "line": 3,
+      "category": "Confidential label"
+    },
+    {
+      "file": "docs/hackathon/evidence/implementation-baseline/official-review.zip::docs/hackathon/evidence/live-inspection.md",
+      "line": 2,
+      "category": "Confidential label"
+    },
+    {
+      "file": "docs/hackathon/evidence/implementation-baseline/official-review.zip::docs/hackathon/evidence/official-skill-use.md",
+      "line": 3,
+      "category": "Windows local user path"
+    },
+    {
+      "file": "docs/hackathon/evidence/implementation-baseline/official-review.zip::docs/hackathon/evidence/official-skill-use.md",
+      "line": 2,
+      "category": "Confidential label"
+    },
+    {
+      "file": "docs/hackathon/evidence/implementation-baseline/official-review.zip::docs/hackathon/evidence/persistence-analysis.md",
+      "line": 3,
+      "category": "Confidential label"
+    },
+    {
+      "file": "docs/hackathon/evidence/implementation-baseline/official-review.zip::docs/hackathon/evidence/persistence-framework-summary.md",
+      "line": 3,
+      "category": "Confidential label"
+    },
+    {
+      "file": "docs/hackathon/evidence/implementation-baseline/official-review.zip::docs/hackathon/findings.md",
+      "line": 2,
+      "category": "Confidential label"
+    },
+    {
+      "file": "docs/hackathon/evidence/implementation-baseline/official-review.zip::docs/hackathon/implementation-plan.md",
+      "line": 2,
+      "category": "Confidential label"
+    },
+    {
+      "file": "docs/hackathon/evidence/implementation-baseline/official-review.zip::docs/hackathon/improvement-ranking.md",
+      "line": 2,
+      "category": "Confidential label"
+    },
+    {
+      "file": "docs/hackathon/evidence/implementation-baseline/official-review.zip::docs/hackathon/well-architected-review.md",
+      "line": 184,
+      "category": "Windows local user path"
+    },
+    {
+      "file": "docs/hackathon/evidence/implementation-baseline/official-review.zip::docs/hackathon/well-architected-review.md",
+      "line": 3,
+      "category": "Confidential label"
+    },
+    {
+      "file": "docs/hackathon/evidence/implementation-candidate/backend-check.json",
+      "line": 3,
+      "category": "Windows local user path"
+    },
+    {
+      "file": "docs/hackathon/evidence/implementation-candidate/backend-tests.txt",
+      "line": 6,
+      "category": "Windows local user path"
+    },
+    {
+      "file": "docs/hackathon/evidence/implementation-candidate/control-slice-check.json",
+      "line": 3,
+      "category": "Windows local user path"
+    },
+    {
+      "file": "docs/hackathon/evidence/implementation-candidate/control-slice-tests.txt",
+      "line": 5,
+      "category": "Windows local user path"
+    },
+    {
+      "file": "docs/hackathon/evidence/interface-framework-summary.md",
+      "line": 3,
+      "category": "Confidential label"
+    },
+    {
+      "file": "docs/hackathon/evidence/interface-infrastructure-analysis.md",
+      "line": 3,
+      "category": "Confidential label"
+    },
+    {
+      "file": "docs/hackathon/evidence/live-inspection.md",
+      "line": 2,
+      "category": "Confidential label"
+    },
+    {
+      "file": "docs/hackathon/evidence/official-skill-use.md",
+      "line": 3,
+      "category": "Windows local user path"
+    },
+    {
+      "file": "docs/hackathon/evidence/official-skill-use.md",
+      "line": 2,
+      "category": "Confidential label"
+    },
+    {
+      "file": "docs/hackathon/evidence/persistence-analysis.md",
+      "line": 3,
+      "category": "Confidential label"
+    },
+    {
+      "file": "docs/hackathon/evidence/persistence-framework-summary.md",
+      "line": 3,
+      "category": "Confidential label"
+    },
+    {
+      "file": "docs/hackathon/findings.md",
+      "line": 4,
+      "category": "Confidential label"
+    },
+    {
+      "file": "docs/hackathon/implementation-plan.md",
+      "line": 2,
+      "category": "Confidential label"
+    },
+    {
+      "file": "docs/hackathon/improvement-ranking.md",
+      "line": 2,
+      "category": "Confidential label"
+    },
+    {
+      "file": "docs/hackathon/limitations.md",
+      "line": 16,
+      "category": "Confidential label"
+    },
+    {
+      "file": "docs/hackathon/well-architected-review.md",
+      "line": 187,
+      "category": "Windows local user path"
+    },
+    {
+      "file": "docs/hackathon/well-architected-review.md",
+      "line": 3,
+      "category": "Confidential label"
+    },
+    {
+      "file": "sam/Deploy-Cloud.ps1",
+      "line": 6,
+      "category": "AWS project identifier"
+    },
+    {
+      "file": "sam/Deploy-Cloud.ps1",
+      "line": 23,
+      "category": "AWS project identifier"
+    },
+    {
+      "file": "sam/Deploy-Cloud.ps1",
+      "line": 93,
+      "category": "AWS resource ARN"
+    },
+    {
+      "file": "sam/Deploy-Cloud.ps1",
+      "line": 94,
+      "category": "AWS resource ARN"
+    },
+    {
+      "file": "sam/IAM_ACCESS.md",
+      "line": 3,
+      "category": "AWS project identifier"
+    },
+    {
+      "file": "sam/IAM_ACCESS.md",
+      "line": 21,
+      "category": "AWS project identifier"
+    },
+    {
+      "file": "sam/IAM_ACCESS.md",
+      "line": 44,
+      "category": "AWS project identifier"
+    },
+    {
+      "file": "sam/IAM_ACCESS.md",
+      "line": 44,
+      "category": "AWS project identifier"
+    },
+    {
+      "file": "sam/IAM_ACCESS.md",
+      "line": 59,
+      "category": "AWS project identifier"
+    },
+    {
+      "file": "sam/IAM_ACCESS.md",
+      "line": 69,
+      "category": "AWS project identifier"
+    },
+    {
+      "file": "sam/IAM_ACCESS.md",
+      "line": 76,
+      "category": "AWS project identifier"
+    },
+    {
+      "file": "sam/IAM_ACCESS.md",
+      "line": 59,
+      "category": "AWS resource ARN"
+    },
+    {
+      "file": "sam/IAM_ACCESS.md",
+      "line": 69,
+      "category": "AWS resource ARN"
+    },
+    {
+      "file": "sam/IAM_ACCESS.md",
+      "line": 76,
+      "category": "AWS resource ARN"
+    },
+    {
+      "file": "sam/bootstrap-template.yaml",
+      "line": 7,
+      "category": "AWS resource ARN"
+    },
+    {
+      "file": "sam/bootstrap-template.yaml",
+      "line": 41,
+      "category": "AWS resource ARN"
+    },
+    {
+      "file": "sam/bootstrap-template.yaml",
+      "line": 57,
+      "category": "AWS resource ARN"
+    },
+    {
+      "file": "sam/bootstrap-template.yaml",
+      "line": 60,
+      "category": "AWS resource ARN"
+    },
+    {
+      "file": "sam/bootstrap-template.yaml",
+      "line": 83,
+      "category": "AWS resource ARN"
+    },
+    {
+      "file": "sam/bootstrap-template.yaml",
+      "line": 86,
+      "category": "AWS resource ARN"
+    },
+    {
+      "file": "sam/bootstrap-template.yaml",
+      "line": 89,
+      "category": "AWS resource ARN"
+    },
+    {
+      "file": "sam/bootstrap-template.yaml",
+      "line": 95,
+      "category": "AWS resource ARN"
+    },
+    {
+      "file": "sam/bootstrap-template.yaml",
+      "line": 104,
+      "category": "AWS resource ARN"
+    },
+    {
+      "file": "sam/bootstrap-template.yaml",
+      "line": 108,
+      "category": "AWS resource ARN"
+    },
+    {
+      "file": "sam/bootstrap-template.yaml",
+      "line": 108,
+      "category": "AWS resource ARN"
+    },
+    {
+      "file": "sam/bootstrap-template.yaml",
+      "line": 116,
+      "category": "AWS resource ARN"
+    },
+    {
+      "file": "sam/bootstrap-template.yaml",
+      "line": 120,
+      "category": "AWS resource ARN"
+    },
+    {
+      "file": "sam/bootstrap-template.yaml",
+      "line": 126,
+      "category": "AWS resource ARN"
+    },
+    {
+      "file": "sam/bootstrap-template.yaml",
+      "line": 145,
+      "category": "AWS resource ARN"
+    },
+    {
+      "file": "sam/bootstrap-template.yaml",
+      "line": 145,
+      "category": "AWS resource ARN"
+    },
+    {
+      "file": "sam/bootstrap-template.yaml",
+      "line": 155,
+      "category": "AWS resource ARN"
+    },
+    {
+      "file": "sam/bootstrap-template.yaml",
+      "line": 158,
+      "category": "AWS resource ARN"
+    },
+    {
+      "file": "sam/bootstrap-template.yaml",
+      "line": 167,
+      "category": "AWS resource ARN"
+    },
+    {
+      "file": "sam/bootstrap-template.yaml",
+      "line": 171,
+      "category": "AWS resource ARN"
+    },
+    {
+      "file": "sam/bootstrap-template.yaml",
+      "line": 174,
+      "category": "AWS resource ARN"
+    },
+    {
+      "file": "sam/cloud-template.yaml",
+      "line": 7,
+      "category": "AWS resource ARN"
+    },
+    {
+      "file": "sam/cloud_usability_smoke.py",
+      "line": 58,
+      "category": "AWS service endpoint"
+    },
+    {
+      "file": "sam/cloud_usability_smoke.py",
+      "line": 58,
+      "category": "AWS service endpoint"
+    },
+    {
+      "file": "sam/dynamo_capacity_audit.py",
+      "line": 31,
+      "category": "AWS service endpoint"
+    },
+    {
+      "file": "sam/hackathon_benchmark.py",
+      "line": 83,
+      "category": "AWS service endpoint"
+    },
+    {
+      "file": "sam/iam-review/cloudformation-policy.json",
+      "line": 9,
+      "category": "AWS project identifier"
+    },
+    {
+      "file": "sam/iam-review/cloudformation-policy.json",
+      "line": 21,
+      "category": "AWS project identifier"
+    },
+    {
+      "file": "sam/iam-review/cloudformation-policy.json",
+      "line": 42,
+      "category": "AWS project identifier"
+    },
+    {
+      "file": "sam/iam-review/cloudformation-policy.json",
+      "line": 57,
+      "category": "AWS project identifier"
+    },
+    {
+      "file": "sam/iam-review/cloudformation-policy.json",
+      "line": 70,
+      "category": "AWS project identifier"
+    },
+    {
+      "file": "sam/iam-review/cloudformation-policy.json",
+      "line": 98,
+      "category": "AWS project identifier"
+    },
+    {
+      "file": "sam/iam-review/cloudformation-policy.json",
+      "line": 105,
+      "category": "AWS project identifier"
+    },
+    {
+      "file": "sam/iam-review/cloudformation-policy.json",
+      "line": 115,
+      "category": "AWS project identifier"
+    },
+    {
+      "file": "sam/iam-review/cloudformation-policy.json",
+      "line": 171,
+      "category": "AWS project identifier"
+    },
+    {
+      "file": "sam/iam-review/cloudformation-policy.json",
+      "line": 183,
+      "category": "AWS project identifier"
+    },
+    {
+      "file": "sam/iam-review/cloudformation-policy.json",
+      "line": 199,
+      "category": "AWS project identifier"
+    },
+    {
+      "file": "sam/iam-review/cloudformation-policy.json",
+      "line": 9,
+      "category": "AWS resource ARN"
+    },
+    {
+      "file": "sam/iam-review/cloudformation-policy.json",
+      "line": 21,
+      "category": "AWS resource ARN"
+    },
+    {
+      "file": "sam/iam-review/cloudformation-policy.json",
+      "line": 42,
+      "category": "AWS resource ARN"
+    },
+    {
+      "file": "sam/iam-review/cloudformation-policy.json",
+      "line": 57,
+      "category": "AWS resource ARN"
+    },
+    {
+      "file": "sam/iam-review/cloudformation-policy.json",
+      "line": 70,
+      "category": "AWS resource ARN"
+    },
+    {
+      "file": "sam/iam-review/cloudformation-policy.json",
+      "line": 98,
+      "category": "AWS resource ARN"
+    },
+    {
+      "file": "sam/iam-review/cloudformation-policy.json",
+      "line": 105,
+      "category": "AWS resource ARN"
+    },
+    {
+      "file": "sam/iam-review/cloudformation-policy.json",
+      "line": 115,
+      "category": "AWS resource ARN"
+    },
+    {
+      "file": "sam/iam-review/cloudformation-policy.json",
+      "line": 122,
+      "category": "AWS resource ARN"
+    },
+    {
+      "file": "sam/iam-review/cloudformation-policy.json",
+      "line": 140,
+      "category": "AWS resource ARN"
+    },
+    {
+      "file": "sam/iam-review/cloudformation-policy.json",
+      "line": 141,
+      "category": "AWS resource ARN"
+    },
+    {
+      "file": "sam/iam-review/cloudformation-policy.json",
+      "line": 171,
+      "category": "AWS resource ARN"
+    },
+    {
+      "file": "sam/iam-review/cloudformation-policy.json",
+      "line": 183,
+      "category": "AWS resource ARN"
+    },
+    {
+      "file": "sam/iam-review/cloudformation-policy.json",
+      "line": 199,
+      "category": "AWS resource ARN"
+    },
+    {
+      "file": "sam/iam-review/deployment-policy.json",
+      "line": 22,
+      "category": "AWS project identifier"
+    },
+    {
+      "file": "sam/iam-review/deployment-policy.json",
+      "line": 23,
+      "category": "AWS project identifier"
+    },
+    {
+      "file": "sam/iam-review/deployment-policy.json",
+      "line": 38,
+      "category": "AWS project identifier"
+    },
+    {
+      "file": "sam/iam-review/deployment-policy.json",
+      "line": 52,
+      "category": "AWS project identifier"
+    },
+    {
+      "file": "sam/iam-review/deployment-policy.json",
+      "line": 53,
+      "category": "AWS project identifier"
+    },
+    {
+      "file": "sam/iam-review/deployment-policy.json",
+      "line": 64,
+      "category": "AWS project identifier"
+    },
+    {
+      "file": "sam/iam-review/deployment-policy.json",
+      "line": 65,
+      "category": "AWS project identifier"
+    },
+    {
+      "file": "sam/iam-review/deployment-policy.json",
+      "line": 88,
+      "category": "AWS project identifier"
+    },
+    {
+      "file": "sam/iam-review/deployment-policy.json",
+      "line": 97,
+      "category": "AWS project identifier"
+    },
+    {
+      "file": "sam/iam-review/deployment-policy.json",
+      "line": 111,
+      "category": "AWS project identifier"
+    },
+    {
+      "file": "sam/iam-review/deployment-policy.json",
+      "line": 120,
+      "category": "AWS project identifier"
+    },
+    {
+      "file": "sam/iam-review/deployment-policy.json",
+      "line": 22,
+      "category": "AWS resource ARN"
+    },
+    {
+      "file": "sam/iam-review/deployment-policy.json",
+      "line": 23,
+      "category": "AWS resource ARN"
+    },
+    {
+      "file": "sam/iam-review/deployment-policy.json",
+      "line": 38,
+      "category": "AWS resource ARN"
+    },
+    {
+      "file": "sam/iam-review/deployment-policy.json",
+      "line": 52,
+      "category": "AWS resource ARN"
+    },
+    {
+      "file": "sam/iam-review/deployment-policy.json",
+      "line": 53,
+      "category": "AWS resource ARN"
+    },
+    {
+      "file": "sam/iam-review/deployment-policy.json",
+      "line": 64,
+      "category": "AWS resource ARN"
+    },
+    {
+      "file": "sam/iam-review/deployment-policy.json",
+      "line": 65,
+      "category": "AWS resource ARN"
+    },
+    {
+      "file": "sam/iam-review/deployment-policy.json",
+      "line": 88,
+      "category": "AWS resource ARN"
+    },
+    {
+      "file": "sam/iam-review/deployment-policy.json",
+      "line": 97,
+      "category": "AWS resource ARN"
+    },
+    {
+      "file": "sam/iam-review/deployment-policy.json",
+      "line": 111,
+      "category": "AWS resource ARN"
+    },
+    {
+      "file": "sam/iam-review/deployment-policy.json",
+      "line": 120,
+      "category": "AWS resource ARN"
+    },
+    {
+      "file": "sam/iam-review/deployment-trust.json",
+      "line": 7,
+      "category": "AWS project identifier"
+    },
+    {
+      "file": "sam/iam-review/deployment-trust.json",
+      "line": 7,
+      "category": "AWS resource ARN"
+    },
+    {
+      "file": "sam/iam-review/runtime-policy.json",
+      "line": 12,
+      "category": "AWS project identifier"
+    },
+    {
+      "file": "sam/iam-review/runtime-policy.json",
+      "line": 20,
+      "category": "AWS project identifier"
+    },
+    {
+      "file": "sam/iam-review/runtime-policy.json",
+      "line": 12,
+      "category": "AWS resource ARN"
+    },
+    {
+      "file": "sam/iam-review/runtime-policy.json",
+      "line": 20,
+      "category": "AWS resource ARN"
+    },
+    {
+      "file": "sam/iam-review/source-assume-role-policy.json",
+      "line": 7,
+      "category": "AWS project identifier"
+    },
+    {
+      "file": "sam/iam-review/source-assume-role-policy.json",
+      "line": 7,
+      "category": "AWS resource ARN"
+    },
+    {
+      "file": "sam/render_iam_review.py",
+      "line": 24,
+      "category": "AWS resource ARN"
+    },
+    {
+      "file": "sam/render_iam_review.py",
+      "line": 32,
+      "category": "AWS resource ARN"
+    },
+    {
+      "file": "sam/render_iam_review.py",
+      "line": 33,
+      "category": "AWS resource ARN"
+    },
+    {
+      "file": "sam/render_iam_review.py",
+      "line": 34,
+      "category": "AWS resource ARN"
+    },
+    {
+      "file": "sam/render_iam_review.py",
+      "line": 35,
+      "category": "AWS resource ARN"
+    },
+    {
+      "file": "sam/render_iam_review.py",
+      "line": 59,
+      "category": "AWS resource ARN"
+    },
+    {
+      "file": "sam/tests/Deploy-Cloud.Tests.ps1",
+      "line": 14,
+      "category": "AWS project identifier"
+    },
+    {
+      "file": "sam/tests/Deploy-Cloud.Tests.ps1",
+      "line": 14,
+      "category": "AWS project identifier"
+    },
+    {
+      "file": "sam/tests/Deploy-Cloud.Tests.ps1",
+      "line": 22,
+      "category": "AWS project identifier"
+    },
+    {
+      "file": "sam/tests/Deploy-Cloud.Tests.ps1",
+      "line": 22,
+      "category": "AWS project identifier"
+    },
+    {
+      "file": "sam/tests/Deploy-Cloud.Tests.ps1",
+      "line": 22,
+      "category": "AWS project identifier"
+    },
+    {
+      "file": "sam/tests/Deploy-Cloud.Tests.ps1",
+      "line": 14,
+      "category": "AWS resource ARN"
+    },
+    {
+      "file": "sam/tests/Deploy-Cloud.Tests.ps1",
+      "line": 22,
+      "category": "AWS resource ARN"
+    },
+    {
+      "file": "sam/tests/Deploy-Cloud.Tests.ps1",
+      "line": 22,
+      "category": "AWS resource ARN"
+    }
+  ],
+  "reachable_history_secret_candidates": [],
+  "limitations": "Pattern-based text scan, not a guarantee. All reachable named blobs considered; non-ZIP text limited to10MB, ZIP members to2MB. Binary screenshots/media not OCR-scanned. Values never printed or stored."
+}

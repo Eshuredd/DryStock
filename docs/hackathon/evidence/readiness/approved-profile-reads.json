@@ -1,0 +1,96 @@
+[
+  {
+    "service": "lambda",
+    "operation": "get-function",
+    "exit_code": 0,
+    "metadata": {
+      "State": "Active",
+      "StateReasonCode": null,
+      "LastUpdateStatus": "Successful",
+      "LastUpdateStatusReasonCode": null,
+      "PackageType": "Image",
+      "Runtime": null,
+      "Architectures": [
+        "x86_64"
+      ],
+      "Timeout": 30,
+      "MemorySize": 2048,
+      "CodeSha256": "90df6d2f32a6c8c90d7ebc7315fba1dd81991b39f0a05940fb99b7ba2afee41d",
+      "LastModified": "2026-10-11T16:02:55.000+0000",
+      "schema_override": null,
+      "environment_names": [
+        "DRYSTOCK_TABLE",
+        "DRYSTOCK_ORIGIN"
+      ],
+      "image_digest": "sha256:90df6d2f32a6c8c90d7ebc7315fba1dd81991b39f0a05940fb99b7ba2afee41d"
+    }
+  },
+  {
+    "service": "cloudformation",
+    "operation": "describe-stacks",
+    "exit_code": 0,
+    "metadata": {
+      "StackStatus": "UPDATE_COMPLETE",
+      "LastUpdatedTime": "2026-10-11T16:02:50.397000+00:00"
+    }
+  },
+  {
+    "service": "cloudformation",
+    "operation": "get-template",
+    "exit_code": 0,
+    "metadata": {
+      "function_timeout": 30,
+      "function_memory": 2048,
+      "schema_override": null,
+      "table_billing_mode": "PROVISIONED",
+      "provisioned_capacity": {
+        "ReadCapacityUnits": 5,
+        "WriteCapacityUnits": 5
+      },
+      "ttl": {
+        "AttributeName": "expiresAt",
+        "Enabled": true
+      },
+      "code_image_digest": null
+    }
+  },
+  {
+    "service": "logs",
+    "operation": "describe-log-streams",
+    "exit_code": 0,
+    "metadata": {
+      "returned_stream_count": 2,
+      "last_event_times": [
+        1795965464315,
+        1792077800890
+      ]
+    }
+  },
+  {
+    "service": "logs",
+    "operation": "get-log-events",
+    "exit_code": 0,
+    "metadata": {
+      "selected_diagnostic_lines": [
+        {
+          "timestamp": 1795965448946,
+          "message": "INIT_REPORT Init Duration: 10000.08 ms\tPhase: init\tStatus: timeout\n"
+        },
+        {
+          "timestamp": 1795965464315,
+          "message": "REPORT RequestId: 0fcbe458-9710-43b2-912d-f801b0aa5085\tDuration: 15221.37 ms\tBilled Duration: 15222 ms\tMemory Size: 2048 MB\tMax Memory Used: 169 MB\t\n"
+        }
+      ],
+      "bounded_tail_not_complete_history": true
+    }
+  },
+  {
+    "service": "logs",
+    "operation": "get-log-events",
+    "exit_code": 0,
+    "metadata": {
+      "selected_diagnostic_lines": [],
+      "bounded_tail_not_complete_history": true
+    }
+  }
+]

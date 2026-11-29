@@ -1,0 +1,7 @@
+{
+  "profile": "drystock-deploy",
+  "region": "ap-south-1",
+  "exit_code": 0,
+  "expected_assumed_role": true,
+  "expected_project_matches_repository": true
+}

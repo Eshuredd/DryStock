@@ -1,0 +1,41 @@
+[
+  {
+    "service": "apigatewayv2",
+    "operation": "get-integrations",
+    "exit_code": 254,
+    "error": "aws: [ERROR]: An error occurred (AccessDeniedException) when calling the GetIntegrations operation: User: [REDACTED-ARN] is not authorized to perform: apigateway:GET on resource: [REDACTED-ARN] because no identity-based policy allows the apigateway:GET action"
+  },
+  {
+    "service": "lambda",
+    "operation": "get-policy",
+    "exit_code": 254,
+    "error": "aws: [ERROR]: An error occurred (AccessDeniedException) when calling the GetPolicy operation: User: [REDACTED-ARN] is not authorized to perform: lambda:GetPolicy on resource: [REDACTED-ARN] because no identity-based policy allows the lambda:GetPolicy action"
+  },
+  {
+    "service": "dynamodb",
+    "operation": "describe-table",
+    "exit_code": 254,
+    "error": "aws: [ERROR]: An error occurred (AccessDeniedException) when calling the DescribeTable operation: User: [REDACTED-ARN] is not authorized to perform: dynamodb:DescribeTable on resource: [REDACTED-ARN] because no identity-based policy allows the dynamodb:DescribeTable action"
+  },
+  {
+    "service": "freetier",
+    "operation": "get-account-plan-state",
+    "exit_code": 254,
+    "error": "aws: [ERROR]: An error occurred (AccessDeniedException) when calling the GetAccountPlanState operation: User: [REDACTED-ARN] is not authorized to perform: freetier:GetAccountPlanState on resource: [REDACTED-ARN] because no identity-based policy allows the freetier:GetAccountPlanState action"
+  },
+  {
+    "http_probe": {
+      "captured_utc": "2026-11-29T18:05:31.327259+00:00",
+      "path": "/api/health",
+      "method": "GET",
+      "status": 200,
+      "body": {
+        "status": "ok",
+        "mode": "simulated",
+        "compute_backend": "aws",
+        "persistence": "dynamodb"
+      },
+      "elapsed_ms": 1568.0739999952493
+    }
+  }
+]

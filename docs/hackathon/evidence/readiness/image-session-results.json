@@ -1,0 +1,40 @@
+[
+  {
+    "image": "candidate",
+    "exit_code": 0,
+    "result": {
+      "default_creation_schema": 2,
+      "sessions": [
+        {
+          "schema": 2,
+          "workflow_passed": true
+        },
+        {
+          "schema": 1,
+          "workflow_passed": true
+        }
+      ],
+      "application_module": "/var/task/app/cloud_handler.py",
+      "real_aws_calls": false
+    }
+  },
+  {
+    "image": "compat",
+    "exit_code": 0,
+    "result": {
+      "default_creation_schema": 1,
+      "sessions": [
+        {
+          "schema": 1,
+          "workflow_passed": true
+        },
+        {
+          "schema": 2,
+          "workflow_passed": true
+        }
+      ],
+      "application_module": "/var/task/app/cloud_handler.py",
+      "real_aws_calls": false
+    }
+  }
+]

@@ -1,0 +1,21 @@
+{
+  "source_commit": "618b3e2f8aebc71840aaa6feb2dc0376ba66f6d7",
+  "application_scope_unchanged": true,
+  "files": {
+    "approved-profile-reads.json": "9a61c86e835c814e578f42e8b7c6e0b1a82004b28bf6113951a4ad1175d9ff36",
+    "build-results.json": "2bb94217ea4d642b0ce2c29c91ccb48e76478b825fe2948531f0d6007b3da7ee",
+    "candidate-python312-tests.log": "9e2aae3db40005d871eebf469c3e38e92f4342ecccddceb696f19d92b9acc3e8",
+    "compat-python312-tests.log": "92f770bc516dcf5c8984a393828c80902709cf764ca3477222481e5421f4b3ff",
+    "deployment-profile-identity.json": "a84574ebd3382c68e70c1de988ab3ce3a244ea28ee69b169b74aaa5a4dd8879c",
+    "health-diagnosis.json": "516249185fbf3f52d5e3463223bda98e2a2e424220a90ebeb38599344ddd2f90",
+    "image-session-results.json": "c0313249794cfdf48897d40cbb90b0713e6414f9c13a954b58368735badb4767",
+    "image_session_smoke.py": "fb55b5b03760a7e4b5b4f15bdef02e00a73ec15c85a4d0b431507f670bf12b13",
+    "public-artifact-scan.json": "f443fde94f6fe6cf40489b367e20c0146f371244d558654e6578a2ea8bb9fab2",
+    "pytest-image.ini": "be03f18c50847c23f3a8b11ee44869450a0bf823e99b7ba6027a6c217d314454",
+    "python312-test-results.json": "e11784453b50c6a0b27955c317981dc4bebdc26adb2d6d29ef9359fc66bf68f4",
+    "release-tool-tests.txt": "ac56e5d41422f0cedfe56150d37c9d989e12ee13c69f146dfdd51e9fac6de01e",
+    "rie-smoke-results.json": "a496fea471a8debd51f1dc8c958ff9b8eb0ff1d8b180c1d7a328af32283367dc",
+    "runtime-smoke-results.json": "f422d9d96007a97b4136f51da0aac87e11876164a2282283e34f2be89e1047d6",
+    "runtime_smoke.py": "7da840f44954172ec5a2caf55e713108d4c8b0e047de753074576f89e8f12afc"
+  }
+}

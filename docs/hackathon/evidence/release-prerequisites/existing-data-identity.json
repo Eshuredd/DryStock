@@ -1,0 +1,42 @@
+{
+  "purpose": "existing identity discovery; no DynamoDB data-plane probes",
+  "calls": [
+    {
+      "service": "sts",
+      "operation": "get-caller-identity",
+      "exit_code": 0
+    },
+    {
+      "service": "iam",
+      "operation": "simulate-principal-policy",
+      "exit_code": 254,
+      "error_code": "AccessDenied",
+      "identity_allow_missing": true
+    },
+    {
+      "service": "iam",
+      "operation": "list-role-policies",
+      "exit_code": 254,
+      "error_code": "AccessDenied",
+      "identity_allow_missing": true
+    },
+    {
+      "service": "iam",
+      "operation": "list-attached-role-policies",
+      "exit_code": 254,
+      "error_code": "AccessDenied",
+      "identity_allow_missing": true
+    },
+    {
+      "service": "freetier",
+      "operation": "get-account-plan-state",
+      "exit_code": 254,
+      "error_code": "AccessDeniedException",
+      "identity_allow_missing": true
+    }
+  ],
+  "profile": "drystock-source",
+  "expected_project_and_role": true,
+  "source_policy_document_count": 0,
+  "matching_statements": []
+}

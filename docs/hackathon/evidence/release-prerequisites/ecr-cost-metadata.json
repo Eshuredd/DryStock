@@ -1,0 +1,21 @@
+[
+  {
+    "operation": "describe-repositories",
+    "exit_code": 0,
+    "metadata": {
+      "image_tag_mutability": "IMMUTABLE",
+      "repository_scan_on_push": true,
+      "encryption_type": "AES256"
+    }
+  },
+  {
+    "operation": "get-registry-scanning-configuration",
+    "exit_code": 254,
+    "error_code": "AccessDeniedException"
+  },
+  {
+    "operation": "get-lifecycle-policy",
+    "exit_code": 254,
+    "error_code": "AccessDeniedException"
+  }
+]

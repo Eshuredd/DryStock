@@ -4,6 +4,8 @@ November 29, 2026. **LOCAL VALIDATION COMPLETE; CLOUD RELEASE BLOCKED AND NOT AU
 
 ## Current readiness checkpoint — supersedes the earlier snapshot below
 
+November30 owner handoff: readiness work is now committed as `5fc0b25`. [Exact owner Console steps and approval checklist](owner-release-checklist.md) cover table/TTL/runtime-policy, existing data identity, billing and ECR scan/retention evidence. Related source-role authentication succeeds, but policy listing/simulation is denied; no human/CLI data identity is yet verified. Existing ECR immutable tags/AES256/scanOnPush are verified; registry scanning type and lifecycle reads are denied. Mumbai ECR standard storage pricing is verified, but actual project spend/headroom still requires owner Console confirmation. No release or live benchmark has begun.
+
 The owner committed/pushed the frozen implementation/evidence as `618b3e2f8aebc71840aaa6feb2dc0376ba66f6d7`. Application source, frontend, SAM template and production Dockerfiles remain unchanged during readiness work. New files are measurement/release tools, tests, sanitized evidence and documentation only; they have not been committed or pushed by the agent.
 
 | Gate | Current result |

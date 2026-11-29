@@ -1,0 +1,33 @@
+{
+  "evidence_class": "public AWS Mumbai pricing; not project billing",
+  "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonECR/20261127152812/ap-south-1/index.json",
+  "publication_date": "2026-11-27T15:28:12Z",
+  "entries": [
+    {
+      "product_family": "EC2 Container Registry",
+      "usage_type": "APS3-TimedStorage-ByteHrs",
+      "effective_date": "2026-11-01T00:00:00Z",
+      "unit": "GB-Mo",
+      "description": "$0.10 per GB-month of data storage",
+      "usd": "0.1000000000",
+      "begin_range": "0",
+      "end_range": "Inf"
+    },
+    {
+      "product_family": "EC2 Container Registry",
+      "usage_type": "APS3-TimedStorage-Archive-ByteHrs",
+      "effective_date": "2026-11-01T00:00:00Z",
+      "unit": "GB-Mo",
+      "description": "$0.04 per GB-Mo for TimedStorage-Archive-ByteHrs in Asia Pacific (Mumbai)",
+      "usd": "0.0400000000",
+      "begin_range": "0",
+      "end_range": "Inf"
+    }
+  ],
+  "local_uncompressed_bytes_per_image": [
+    285934140,
+    285934312
+  ],
+  "planning_proxy_usd_full_month": "0.0571868452000000000",
+  "proxy_limitations": "Uncompressed local bytes counted twice despite shared layers; standard repository storage only, not an invoice or all-service cost cap; excludes tax/credits/scanning/other services"
+}

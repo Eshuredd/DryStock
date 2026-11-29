@@ -29,8 +29,9 @@ def test_get_request_counter_charges_entire_generated_state(cloud):
     store.client = meter
     assert call('/api/state', token, method='GET')[0] == 200
     counter = next(r for r in meter.records if r['operation'] == 'UpdateItem')
-    assert counter['counter_or_lease'] and counter['wcu'] > 5
-    assert counter['wcu'] == write_units(meter.image(store.table, store.key(session_key(token))), {})
+    assert counter['counter_or_lease']
+    assert counter['wcu'] > 5 if store.new_session_schema == 1 else counter['wcu'] == 1
+    assert counter['wcu'] == write_units(meter.image(store.table, store.control_key(store.load(token, charge=False))), {})
     assert store.load(token, charge=False)['state'] == generated
 
 
@@ -48,12 +49,12 @@ def test_two_concurrent_visitors_exhaust_even_maximum_5wcu_burst(cloud):
         for _ in range(60):
             statuses.extend(visitors.map(lambda token: call('/api/state', token, method='GET')[0], (a, b)))
             clock[0] += 1
-    assert 200 in statuses and 503 in statuses
-    assert set(statuses) == {200, 503}, 'This is throughput failure, not the 300-request quota'
+    assert 200 in statuses
+    assert set(statuses) == ({200, 503} if store.new_session_schema == 1 else {200})
     assert store.load(a, charge=False)['state'] == state_a
     assert store.load(b, charge=False)['state'] == state_b
     for token in (a, b):
-        item = meter.image(store.table, store.key(session_key(token)))
+        item = meter.image(store.table, store.control_key(store.load(token, charge=False)))
         assert int(item['requests']['N']) < 300
     assert a not in json.dumps(meter.records) and b not in json.dumps(meter.records)
 

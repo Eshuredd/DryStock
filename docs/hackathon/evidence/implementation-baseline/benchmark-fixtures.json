@@ -1,0 +1,4094 @@
+{
+  "sample": {
+    "scenario": {
+      "id": "monsoon-yard",
+      "name": "Surat Paper Recovery Yard",
+      "weather_label": "SIMULATED \u00b7 heavy rain approaching",
+      "rain_arrival_minute": 70,
+      "safety_buffer_minutes": 10,
+      "deadline": 60,
+      "now_minute": 0,
+      "lots": [
+        {
+          "id": "L01",
+          "category": "cardboard",
+          "description": "Corrugated cardboard",
+          "weight_kg": 800,
+          "location": "East apron",
+          "exposure": "high",
+          "condition": "Dry, loose stack",
+          "value_inr": 14400,
+          "vulnerability": 4,
+          "exposed_loss_inr": 5760,
+          "restrictions": [],
+          "actions": [
+            {
+              "kind": "cover",
+              "duration": 16,
+              "workers": 2,
+              "forklift": false,
+              "required_skills": [],
+              "effectiveness_bps": 8000
+            },
+            {
+              "kind": "relocate",
+              "duration": 22,
+              "workers": 1,
+              "forklift": true,
+              "required_skills": [
+                "forklift"
+              ],
+              "effectiveness_bps": 10000
+            }
+          ],
+          "protection_status": "exposed"
+        },
+        {
+          "id": "L02",
+          "category": "newsprint",
+          "description": "Sorted newspapers",
+          "weight_kg": 500,
+          "location": "North fence",
+          "exposure": "high",
+          "condition": "Dry, bundled",
+          "value_inr": 10000,
+          "vulnerability": 5,
+          "exposed_loss_inr": 6500,
+          "restrictions": [],
+          "actions": [
+            {
+              "kind": "cover",
+              "duration": 12,
+              "workers": 2,
+              "forklift": false,
+              "required_skills": [],
+              "effectiveness_bps": 9000
+            },
+            {
+              "kind": "relocate",
+              "duration": 16,
+              "workers": 1,
+              "forklift": true,
+              "required_skills": [
+                "forklift"
+              ],
+              "effectiveness_bps": 10000
+            }
+          ],
+          "protection_status": "exposed"
+        },
+        {
+          "id": "L03",
+          "category": "paper",
+          "description": "Mixed paper",
+          "weight_kg": 600,
+          "location": "Sorting pad",
+          "exposure": "medium",
+          "condition": "Dry, bagged",
+          "value_inr": 7200,
+          "vulnerability": 3,
+          "exposed_loss_inr": 2160,
+          "restrictions": [],
+          "actions": [
+            {
+              "kind": "cover",
+              "duration": 14,
+              "workers": 1,
+              "forklift": false,
+              "required_skills": [],
+              "effectiveness_bps": 8500
+            },
+            {
+              "kind": "relocate",
+              "duration": 18,
+              "workers": 1,
+              "forklift": true,
+              "required_skills": [
+                "forklift"
+              ],
+              "effectiveness_bps": 10000
+            }
+          ],
+          "protection_status": "exposed"
+        },
+        {
+          "id": "L04",
+          "category": "paper",
+          "description": "White office paper",
+          "weight_kg": 300,
+          "location": "East apron",
+          "exposure": "high",
+          "condition": "Dry, loose bags",
+          "value_inr": 9000,
+          "vulnerability": 5,
+          "exposed_loss_inr": 6300,
+          "restrictions": [],
+          "actions": [
+            {
+              "kind": "cover",
+              "duration": 8,
+              "workers": 1,
+              "forklift": false,
+              "required_skills": [],
+              "effectiveness_bps": 9000
+            },
+            {
+              "kind": "relocate",
+              "duration": 10,
+              "workers": 2,
+              "forklift": false,
+              "required_skills": [],
+              "effectiveness_bps": 10000
+            }
+          ],
+          "protection_status": "exposed"
+        },
+        {
+          "id": "L05",
+          "category": "cardboard",
+          "description": "Dense cardboard bales",
+          "weight_kg": 1200,
+          "location": "Loading lane",
+          "exposure": "high",
+          "condition": "Dry, strapped",
+          "value_inr": 24000,
+          "vulnerability": 4,
+          "exposed_loss_inr": 9600,
+          "restrictions": [
+            "Only certified operator may relocate; heavy bales require forklift"
+          ],
+          "actions": [
+            {
+              "kind": "cover",
+              "duration": 42,
+              "workers": 3,
+              "forklift": false,
+              "required_skills": [
+                "bale_handling"
+              ],
+              "effectiveness_bps": 7500
+            },
+            {
+              "kind": "relocate",
+              "duration": 48,
+              "workers": 1,
+              "forklift": true,
+              "required_skills": [
+                "forklift"
+              ],
+              "effectiveness_bps": 10000
+            }
+          ],
+          "protection_status": "exposed"
+        },
+        {
+          "id": "L06",
+          "category": "paper",
+          "description": "Kraft paper rolls",
+          "weight_kg": 650,
+          "location": "West apron",
+          "exposure": "high",
+          "condition": "Dry, palletised",
+          "value_inr": 15600,
+          "vulnerability": 4,
+          "exposed_loss_inr": 7800,
+          "restrictions": [],
+          "actions": [
+            {
+              "kind": "cover",
+              "duration": 14,
+              "workers": 2,
+              "forklift": false,
+              "required_skills": [],
+              "effectiveness_bps": 9000
+            },
+            {
+              "kind": "relocate",
+              "duration": 18,
+              "workers": 1,
+              "forklift": true,
+              "required_skills": [
+                "forklift"
+              ],
+              "effectiveness_bps": 10000
+            }
+          ],
+          "protection_status": "exposed"
+        },
+        {
+          "id": "L07",
+          "category": "newsprint",
+          "description": "Magazine returns",
+          "weight_kg": 250,
+          "location": "Sorting pad",
+          "exposure": "medium",
+          "condition": "Coated, bundled",
+          "value_inr": 5000,
+          "vulnerability": 2,
+          "exposed_loss_inr": 1500,
+          "restrictions": [],
+          "actions": [
+            {
+              "kind": "cover",
+              "duration": 9,
+              "workers": 1,
+              "forklift": false,
+              "required_skills": [],
+              "effectiveness_bps": 8500
+            },
+            {
+              "kind": "relocate",
+              "duration": 12,
+              "workers": 2,
+              "forklift": false,
+              "required_skills": [],
+              "effectiveness_bps": 10000
+            }
+          ],
+          "protection_status": "exposed"
+        },
+        {
+          "id": "L08",
+          "category": "cardboard",
+          "description": "Flattened carton sheets",
+          "weight_kg": 450,
+          "location": "North fence",
+          "exposure": "high",
+          "condition": "Dry, stacked",
+          "value_inr": 8100,
+          "vulnerability": 4,
+          "exposed_loss_inr": 4050,
+          "restrictions": [],
+          "actions": [
+            {
+              "kind": "cover",
+              "duration": 10,
+              "workers": 2,
+              "forklift": false,
+              "required_skills": [],
+              "effectiveness_bps": 8500
+            },
+            {
+              "kind": "relocate",
+              "duration": 15,
+              "workers": 1,
+              "forklift": true,
+              "required_skills": [
+                "forklift"
+              ],
+              "effectiveness_bps": 10000
+            }
+          ],
+          "protection_status": "exposed"
+        },
+        {
+          "id": "L09",
+          "category": "paper",
+          "description": "Shredded office paper",
+          "weight_kg": 200,
+          "location": "Bagging area",
+          "exposure": "high",
+          "condition": "Dry, porous sacks",
+          "value_inr": 4000,
+          "vulnerability": 5,
+          "exposed_loss_inr": 2800,
+          "restrictions": [
+            "Move sacks by hand; no safe tarp attachment"
+          ],
+          "actions": [
+            {
+              "kind": "relocate",
+              "duration": 14,
+              "workers": 2,
+              "forklift": false,
+              "required_skills": [],
+              "effectiveness_bps": 10000
+            }
+          ],
+          "protection_status": "exposed"
+        },
+        {
+          "id": "L10",
+          "category": "cardboard",
+          "description": "Wax-coated packaging",
+          "weight_kg": 350,
+          "location": "West apron",
+          "exposure": "low",
+          "condition": "Coated, dry",
+          "value_inr": 3500,
+          "vulnerability": 1,
+          "exposed_loss_inr": 350,
+          "restrictions": [],
+          "actions": [
+            {
+              "kind": "cover",
+              "duration": 10,
+              "workers": 1,
+              "forklift": false,
+              "required_skills": [],
+              "effectiveness_bps": 8000
+            },
+            {
+              "kind": "relocate",
+              "duration": 12,
+              "workers": 2,
+              "forklift": false,
+              "required_skills": [],
+              "effectiveness_bps": 10000
+            }
+          ],
+          "protection_status": "exposed"
+        },
+        {
+          "id": "L11",
+          "category": "paper",
+          "description": "Print-shop offcuts",
+          "weight_kg": 380,
+          "location": "East apron",
+          "exposure": "high",
+          "condition": "Dry, boxed",
+          "value_inr": 11400,
+          "vulnerability": 5,
+          "exposed_loss_inr": 7410,
+          "restrictions": [],
+          "actions": [
+            {
+              "kind": "cover",
+              "duration": 11,
+              "workers": 1,
+              "forklift": false,
+              "required_skills": [],
+              "effectiveness_bps": 9500
+            },
+            {
+              "kind": "relocate",
+              "duration": 13,
+              "workers": 2,
+              "forklift": false,
+              "required_skills": [],
+              "effectiveness_bps": 10000
+            }
+          ],
+          "protection_status": "exposed"
+        },
+        {
+          "id": "L12",
+          "category": "cardboard",
+          "description": "Sheltered carton stock",
+          "weight_kg": 700,
+          "location": "Existing shed",
+          "exposure": "low",
+          "condition": "Dry, sheltered",
+          "value_inr": 12600,
+          "vulnerability": 2,
+          "exposed_loss_inr": 0,
+          "restrictions": [],
+          "actions": [],
+          "protection_status": "already_protected"
+        }
+      ],
+      "workers": [
+        {
+          "id": "W1",
+          "name": "Asha",
+          "skills": [
+            "forklift",
+            "bale_handling"
+          ],
+          "available_from": 0,
+          "available_until": 240,
+          "enabled": true
+        },
+        {
+          "id": "W2",
+          "name": "Imran",
+          "skills": [
+            "bale_handling"
+          ],
+          "available_from": 0,
+          "available_until": 240,
+          "enabled": true
+        },
+        {
+          "id": "W3",
+          "name": "Meera",
+          "skills": [
+            "bale_handling"
+          ],
+          "available_from": 0,
+          "available_until": 240,
+          "enabled": true
+        }
+      ],
+      "forklifts": [
+        {
+          "id": "F1",
+          "name": "Forklift 01",
+          "available_from": 0,
+          "available_until": 240,
+          "enabled": true
+        }
+      ],
+      "tarps": [
+        {
+          "id": "T1",
+          "name": "Large tarp",
+          "capacity_kg": 1500,
+          "categories": [
+            "cardboard",
+            "paper",
+            "newsprint"
+          ],
+          "enabled": true
+        },
+        {
+          "id": "T2",
+          "name": "Medium tarp",
+          "capacity_kg": 800,
+          "categories": [
+            "cardboard",
+            "paper",
+            "newsprint"
+          ],
+          "enabled": true
+        },
+        {
+          "id": "T3",
+          "name": "Small tarp",
+          "capacity_kg": 400,
+          "categories": [
+            "paper",
+            "newsprint"
+          ],
+          "enabled": true
+        }
+      ],
+      "storage": [
+        {
+          "id": "S1",
+          "name": "Covered bay A",
+          "capacity_kg": 1500,
+          "categories": [
+            "cardboard",
+            "paper",
+            "newsprint"
+          ],
+          "enabled": true
+        },
+        {
+          "id": "S2",
+          "name": "Covered bay B",
+          "capacity_kg": 700,
+          "categories": [
+            "cardboard",
+            "paper",
+            "newsprint"
+          ],
+          "enabled": true
+        }
+      ],
+      "completed": []
+    },
+    "first": {
+      "schema_version": "1",
+      "execution_backend": "aws",
+      "scenario_sha256": "41ffb9f5864da6d8fbc659fae145508447c7e1ad9f76acb7b0d21637deb40ed7",
+      "plan": {
+        "execution_backend": "aws",
+        "strategy": "CP-SAT",
+        "solver_status": "OPTIMAL",
+        "tasks": [
+          {
+            "lot_id": "L02",
+            "action": "cover",
+            "start": 0,
+            "end": 12,
+            "worker_ids": [
+              "W2",
+              "W3"
+            ],
+            "forklift_id": null,
+            "tarp_id": "T2",
+            "storage_id": null,
+            "saved_loss_inr": 5850
+          },
+          {
+            "lot_id": "L05",
+            "action": "relocate",
+            "start": 0,
+            "end": 48,
+            "worker_ids": [
+              "W1"
+            ],
+            "forklift_id": "F1",
+            "tarp_id": null,
+            "storage_id": "S1",
+            "saved_loss_inr": 9600
+          },
+          {
+            "lot_id": "L06",
+            "action": "cover",
+            "start": 12,
+            "end": 26,
+            "worker_ids": [
+              "W2",
+              "W3"
+            ],
+            "forklift_id": null,
+            "tarp_id": "T1",
+            "storage_id": null,
+            "saved_loss_inr": 7020
+          },
+          {
+            "lot_id": "L11",
+            "action": "cover",
+            "start": 26,
+            "end": 37,
+            "worker_ids": [
+              "W2"
+            ],
+            "forklift_id": null,
+            "tarp_id": "T3",
+            "storage_id": null,
+            "saved_loss_inr": 7039
+          },
+          {
+            "lot_id": "L04",
+            "action": "relocate",
+            "start": 48,
+            "end": 58,
+            "worker_ids": [
+              "W1",
+              "W2"
+            ],
+            "forklift_id": null,
+            "tarp_id": null,
+            "storage_id": "S2",
+            "saved_loss_inr": 6300
+          }
+        ],
+        "unprotected_lot_ids": [
+          "L01",
+          "L03",
+          "L07",
+          "L08",
+          "L09",
+          "L10"
+        ],
+        "initial_loss_inr": 54230,
+        "completed_saved_inr": 0,
+        "planned_saved_inr": 35809,
+        "residual_loss_inr": 18421,
+        "solve_seconds": 0.041,
+        "best_bound_inr": 35809,
+        "validation": {
+          "valid": true,
+          "errors": []
+        }
+      },
+      "comparisons": [
+        {
+          "execution_backend": "aws",
+          "strategy": "Highest value first",
+          "solver_status": "GREEDY",
+          "tasks": [
+            {
+              "lot_id": "L05",
+              "action": "relocate",
+              "start": 0,
+              "end": 48,
+              "worker_ids": [
+                "W1"
+              ],
+              "forklift_id": "F1",
+              "tarp_id": null,
+              "storage_id": "S1",
+              "saved_loss_inr": 9600
+            },
+            {
+              "lot_id": "L06",
+              "action": "cover",
+              "start": 0,
+              "end": 14,
+              "worker_ids": [
+                "W2",
+                "W3"
+              ],
+              "forklift_id": null,
+              "tarp_id": "T1",
+              "storage_id": null,
+              "saved_loss_inr": 7020
+            },
+            {
+              "lot_id": "L01",
+              "action": "cover",
+              "start": 14,
+              "end": 30,
+              "worker_ids": [
+                "W2",
+                "W3"
+              ],
+              "forklift_id": null,
+              "tarp_id": "T2",
+              "storage_id": null,
+              "saved_loss_inr": 4608
+            },
+            {
+              "lot_id": "L11",
+              "action": "relocate",
+              "start": 30,
+              "end": 43,
+              "worker_ids": [
+                "W2",
+                "W3"
+              ],
+              "forklift_id": null,
+              "tarp_id": null,
+              "storage_id": "S2",
+              "saved_loss_inr": 7410
+            },
+            {
+              "lot_id": "L04",
+              "action": "cover",
+              "start": 43,
+              "end": 51,
+              "worker_ids": [
+                "W2"
+              ],
+              "forklift_id": null,
+              "tarp_id": "T3",
+              "storage_id": null,
+              "saved_loss_inr": 5670
+            }
+          ],
+          "unprotected_lot_ids": [
+            "L02",
+            "L03",
+            "L07",
+            "L08",
+            "L09",
+            "L10"
+          ],
+          "initial_loss_inr": 54230,
+          "completed_saved_inr": 0,
+          "planned_saved_inr": 34308,
+          "residual_loss_inr": 19922,
+          "solve_seconds": 0,
+          "best_bound_inr": null,
+          "validation": {
+            "valid": true,
+            "errors": []
+          }
+        },
+        {
+          "execution_backend": "aws",
+          "strategy": "Highest loss first",
+          "solver_status": "GREEDY",
+          "tasks": [
+            {
+              "lot_id": "L05",
+              "action": "relocate",
+              "start": 0,
+              "end": 48,
+              "worker_ids": [
+                "W1"
+              ],
+              "forklift_id": "F1",
+              "tarp_id": null,
+              "storage_id": "S1",
+              "saved_loss_inr": 9600
+            },
+            {
+              "lot_id": "L06",
+              "action": "cover",
+              "start": 0,
+              "end": 14,
+              "worker_ids": [
+                "W2",
+                "W3"
+              ],
+              "forklift_id": null,
+              "tarp_id": "T1",
+              "storage_id": null,
+              "saved_loss_inr": 7020
+            },
+            {
+              "lot_id": "L11",
+              "action": "relocate",
+              "start": 14,
+              "end": 27,
+              "worker_ids": [
+                "W2",
+                "W3"
+              ],
+              "forklift_id": null,
+              "tarp_id": null,
+              "storage_id": "S2",
+              "saved_loss_inr": 7410
+            },
+            {
+              "lot_id": "L02",
+              "action": "cover",
+              "start": 27,
+              "end": 39,
+              "worker_ids": [
+                "W2",
+                "W3"
+              ],
+              "forklift_id": null,
+              "tarp_id": "T2",
+              "storage_id": null,
+              "saved_loss_inr": 5850
+            },
+            {
+              "lot_id": "L04",
+              "action": "cover",
+              "start": 39,
+              "end": 47,
+              "worker_ids": [
+                "W2"
+              ],
+              "forklift_id": null,
+              "tarp_id": "T3",
+              "storage_id": null,
+              "saved_loss_inr": 5670
+            }
+          ],
+          "unprotected_lot_ids": [
+            "L01",
+            "L03",
+            "L07",
+            "L08",
+            "L09",
+            "L10"
+          ],
+          "initial_loss_inr": 54230,
+          "completed_saved_inr": 0,
+          "planned_saved_inr": 35550,
+          "residual_loss_inr": 18680,
+          "solve_seconds": 0,
+          "best_bound_inr": null,
+          "validation": {
+            "valid": true,
+            "errors": []
+          }
+        },
+        {
+          "execution_backend": "aws",
+          "strategy": "Loss per worker-minute",
+          "solver_status": "GREEDY",
+          "tasks": [
+            {
+              "lot_id": "L04",
+              "action": "relocate",
+              "start": 0,
+              "end": 10,
+              "worker_ids": [
+                "W1",
+                "W2"
+              ],
+              "forklift_id": null,
+              "tarp_id": null,
+              "storage_id": "S1",
+              "saved_loss_inr": 6300
+            },
+            {
+              "lot_id": "L07",
+              "action": "cover",
+              "start": 0,
+              "end": 9,
+              "worker_ids": [
+                "W3"
+              ],
+              "forklift_id": null,
+              "tarp_id": "T3",
+              "storage_id": null,
+              "saved_loss_inr": 1275
+            },
+            {
+              "lot_id": "L11",
+              "action": "relocate",
+              "start": 10,
+              "end": 23,
+              "worker_ids": [
+                "W1",
+                "W2"
+              ],
+              "forklift_id": null,
+              "tarp_id": null,
+              "storage_id": "S2",
+              "saved_loss_inr": 7410
+            },
+            {
+              "lot_id": "L06",
+              "action": "cover",
+              "start": 23,
+              "end": 37,
+              "worker_ids": [
+                "W1",
+                "W2"
+              ],
+              "forklift_id": null,
+              "tarp_id": "T1",
+              "storage_id": null,
+              "saved_loss_inr": 7020
+            },
+            {
+              "lot_id": "L02",
+              "action": "cover",
+              "start": 37,
+              "end": 49,
+              "worker_ids": [
+                "W1",
+                "W2"
+              ],
+              "forklift_id": null,
+              "tarp_id": "T2",
+              "storage_id": null,
+              "saved_loss_inr": 5850
+            }
+          ],
+          "unprotected_lot_ids": [
+            "L01",
+            "L03",
+            "L05",
+            "L08",
+            "L09",
+            "L10"
+          ],
+          "initial_loss_inr": 54230,
+          "completed_saved_inr": 0,
+          "planned_saved_inr": 27855,
+          "residual_loss_inr": 26375,
+          "solve_seconds": 0,
+          "best_bound_inr": null,
+          "validation": {
+            "valid": true,
+            "errors": []
+          }
+        }
+      ],
+      "assumptions": [
+        "Fictional weather, prices, loss estimates and effectiveness; not measured savings.",
+        "Whole lots; one protection action per lot; tarps and bays remain occupied through rain.",
+        "Integer-minute handling durations; no travel/setup or partial/in-progress operations.",
+        "Completion is simulated operator attestation at scheduled times, not physical verification.",
+        "Kilograms scheduled are not kilograms of waste prevented."
+      ],
+      "runtime": {
+        "python": "3.14.6",
+        "ortools": "9.15.6755"
+      }
+    },
+    "second": {
+      "schema_version": "1",
+      "execution_backend": "aws",
+      "scenario_sha256": "1067fdce9ff9de362ad07bbf68f007a93dc3a981630b37857ab0ee5eadd55540",
+      "plan": {
+        "execution_backend": "aws",
+        "strategy": "CP-SAT",
+        "solver_status": "OPTIMAL",
+        "tasks": [
+          {
+            "lot_id": "L09",
+            "action": "relocate",
+            "start": 12,
+            "end": 26,
+            "worker_ids": [
+              "W1",
+              "W3"
+            ],
+            "forklift_id": null,
+            "tarp_id": null,
+            "storage_id": "S2",
+            "saved_loss_inr": 2800
+          },
+          {
+            "lot_id": "L06",
+            "action": "cover",
+            "start": 26,
+            "end": 40,
+            "worker_ids": [
+              "W1",
+              "W2"
+            ],
+            "forklift_id": null,
+            "tarp_id": "T1",
+            "storage_id": null,
+            "saved_loss_inr": 7020
+          },
+          {
+            "lot_id": "L04",
+            "action": "relocate",
+            "start": 40,
+            "end": 50,
+            "worker_ids": [
+              "W2",
+              "W3"
+            ],
+            "forklift_id": null,
+            "tarp_id": null,
+            "storage_id": "S1",
+            "saved_loss_inr": 6300
+          },
+          {
+            "lot_id": "L11",
+            "action": "cover",
+            "start": 40,
+            "end": 51,
+            "worker_ids": [
+              "W1"
+            ],
+            "forklift_id": null,
+            "tarp_id": "T3",
+            "storage_id": null,
+            "saved_loss_inr": 7039
+          }
+        ],
+        "unprotected_lot_ids": [
+          "L01",
+          "L03",
+          "L05",
+          "L07",
+          "L08",
+          "L10"
+        ],
+        "initial_loss_inr": 54230,
+        "completed_saved_inr": 5850,
+        "planned_saved_inr": 23159,
+        "residual_loss_inr": 25221,
+        "solve_seconds": 0.017,
+        "best_bound_inr": 23159,
+        "validation": {
+          "valid": true,
+          "errors": []
+        }
+      },
+      "comparisons": [
+        {
+          "execution_backend": "aws",
+          "strategy": "Highest value first",
+          "solver_status": "GREEDY",
+          "tasks": [
+            {
+              "lot_id": "L05",
+              "action": "cover",
+              "start": 12,
+              "end": 54,
+              "worker_ids": [
+                "W1",
+                "W2",
+                "W3"
+              ],
+              "forklift_id": null,
+              "tarp_id": "T1",
+              "storage_id": null,
+              "saved_loss_inr": 7200
+            }
+          ],
+          "unprotected_lot_ids": [
+            "L01",
+            "L03",
+            "L04",
+            "L06",
+            "L07",
+            "L08",
+            "L09",
+            "L10",
+            "L11"
+          ],
+          "initial_loss_inr": 54230,
+          "completed_saved_inr": 5850,
+          "planned_saved_inr": 7200,
+          "residual_loss_inr": 41180,
+          "solve_seconds": 0,
+          "best_bound_inr": null,
+          "validation": {
+            "valid": true,
+            "errors": []
+          }
+        },
+        {
+          "execution_backend": "aws",
+          "strategy": "Highest loss first",
+          "solver_status": "GREEDY",
+          "tasks": [
+            {
+              "lot_id": "L05",
+              "action": "cover",
+              "start": 12,
+              "end": 54,
+              "worker_ids": [
+                "W1",
+                "W2",
+                "W3"
+              ],
+              "forklift_id": null,
+              "tarp_id": "T1",
+              "storage_id": null,
+              "saved_loss_inr": 7200
+            }
+          ],
+          "unprotected_lot_ids": [
+            "L01",
+            "L03",
+            "L04",
+            "L06",
+            "L07",
+            "L08",
+            "L09",
+            "L10",
+            "L11"
+          ],
+          "initial_loss_inr": 54230,
+          "completed_saved_inr": 5850,
+          "planned_saved_inr": 7200,
+          "residual_loss_inr": 41180,
+          "solve_seconds": 0,
+          "best_bound_inr": null,
+          "validation": {
+            "valid": true,
+            "errors": []
+          }
+        },
+        {
+          "execution_backend": "aws",
+          "strategy": "Loss per worker-minute",
+          "solver_status": "GREEDY",
+          "tasks": [
+            {
+              "lot_id": "L04",
+              "action": "relocate",
+              "start": 12,
+              "end": 22,
+              "worker_ids": [
+                "W1",
+                "W2"
+              ],
+              "forklift_id": null,
+              "tarp_id": null,
+              "storage_id": "S1",
+              "saved_loss_inr": 6300
+            },
+            {
+              "lot_id": "L07",
+              "action": "cover",
+              "start": 12,
+              "end": 21,
+              "worker_ids": [
+                "W3"
+              ],
+              "forklift_id": null,
+              "tarp_id": "T3",
+              "storage_id": null,
+              "saved_loss_inr": 1275
+            },
+            {
+              "lot_id": "L11",
+              "action": "relocate",
+              "start": 22,
+              "end": 35,
+              "worker_ids": [
+                "W1",
+                "W2"
+              ],
+              "forklift_id": null,
+              "tarp_id": null,
+              "storage_id": "S2",
+              "saved_loss_inr": 7410
+            },
+            {
+              "lot_id": "L06",
+              "action": "cover",
+              "start": 35,
+              "end": 49,
+              "worker_ids": [
+                "W1",
+                "W2"
+              ],
+              "forklift_id": null,
+              "tarp_id": "T1",
+              "storage_id": null,
+              "saved_loss_inr": 7020
+            }
+          ],
+          "unprotected_lot_ids": [
+            "L01",
+            "L03",
+            "L05",
+            "L08",
+            "L09",
+            "L10"
+          ],
+          "initial_loss_inr": 54230,
+          "completed_saved_inr": 5850,
+          "planned_saved_inr": 22005,
+          "residual_loss_inr": 26375,
+          "solve_seconds": 0,
+          "best_bound_inr": null,
+          "validation": {
+            "valid": true,
+            "errors": []
+          }
+        }
+      ],
+      "assumptions": [
+        "Fictional weather, prices, loss estimates and effectiveness; not measured savings.",
+        "Whole lots; one protection action per lot; tarps and bays remain occupied through rain.",
+        "Integer-minute handling durations; no travel/setup or partial/in-progress operations.",
+        "Completion is simulated operator attestation at scheduled times, not physical verification.",
+        "Kilograms scheduled are not kilograms of waste prevented."
+      ],
+      "runtime": {
+        "python": "3.14.6",
+        "ortools": "9.15.6755"
+      }
+    },
+    "lot": "L02"
+  },
+  "small-custom": {
+    "scenario": {
+      "id": "monsoon-yard",
+      "name": "Surat Paper Recovery Yard",
+      "weather_label": "SIMULATED \u00b7 heavy rain approaching",
+      "rain_arrival_minute": 70,
+      "safety_buffer_minutes": 10,
+      "deadline": 60,
+      "now_minute": 0,
+      "lots": [
+        {
+          "id": "L01",
+          "category": "cardboard",
+          "description": "Corrugated cardboard",
+          "weight_kg": 800,
+          "location": "East apron",
+          "exposure": "high",
+          "condition": "Dry, loose stack",
+          "value_inr": 14400,
+          "vulnerability": 4,
+          "exposed_loss_inr": 5760,
+          "restrictions": [],
+          "actions": [
+            {
+              "kind": "cover",
+              "duration": 16,
+              "workers": 2,
+              "forklift": false,
+              "required_skills": [],
+              "effectiveness_bps": 8000
+            },
+            {
+              "kind": "relocate",
+              "duration": 22,
+              "workers": 1,
+              "forklift": true,
+              "required_skills": [
+                "forklift"
+              ],
+              "effectiveness_bps": 10000
+            }
+          ],
+          "protection_status": "exposed"
+        }
+      ],
+      "workers": [
+        {
+          "id": "W1",
+          "name": "Asha",
+          "skills": [
+            "forklift",
+            "bale_handling"
+          ],
+          "available_from": 0,
+          "available_until": 240,
+          "enabled": true
+        },
+        {
+          "id": "W2",
+          "name": "Imran",
+          "skills": [
+            "bale_handling"
+          ],
+          "available_from": 0,
+          "available_until": 240,
+          "enabled": true
+        },
+        {
+          "id": "W3",
+          "name": "Meera",
+          "skills": [
+            "bale_handling"
+          ],
+          "available_from": 0,
+          "available_until": 240,
+          "enabled": true
+        }
+      ],
+      "forklifts": [
+        {
+          "id": "F1",
+          "name": "Forklift 01",
+          "available_from": 0,
+          "available_until": 240,
+          "enabled": true
+        }
+      ],
+      "tarps": [
+        {
+          "id": "T1",
+          "name": "Large tarp",
+          "capacity_kg": 1500,
+          "categories": [
+            "cardboard"
+          ],
+          "enabled": true
+        },
+        {
+          "id": "T2",
+          "name": "Medium tarp",
+          "capacity_kg": 800,
+          "categories": [
+            "cardboard"
+          ],
+          "enabled": true
+        },
+        {
+          "id": "T3",
+          "name": "Small tarp",
+          "capacity_kg": 400,
+          "categories": [
+            "cardboard"
+          ],
+          "enabled": true
+        }
+      ],
+      "storage": [
+        {
+          "id": "S1",
+          "name": "Covered bay A",
+          "capacity_kg": 1500,
+          "categories": [
+            "cardboard"
+          ],
+          "enabled": true
+        },
+        {
+          "id": "S2",
+          "name": "Covered bay B",
+          "capacity_kg": 700,
+          "categories": [
+            "cardboard"
+          ],
+          "enabled": true
+        }
+      ],
+      "completed": []
+    },
+    "first": {
+      "schema_version": "1",
+      "execution_backend": "aws",
+      "scenario_sha256": "d9032837efa96b89826b161823d7b4bc577d885570ed27f2521184ca8e105474",
+      "plan": {
+        "execution_backend": "aws",
+        "strategy": "CP-SAT",
+        "solver_status": "OPTIMAL",
+        "tasks": [
+          {
+            "lot_id": "L01",
+            "action": "relocate",
+            "start": 0,
+            "end": 22,
+            "worker_ids": [
+              "W1"
+            ],
+            "forklift_id": "F1",
+            "tarp_id": null,
+            "storage_id": "S1",
+            "saved_loss_inr": 5760
+          }
+        ],
+        "unprotected_lot_ids": [],
+        "initial_loss_inr": 5760,
+        "completed_saved_inr": 0,
+        "planned_saved_inr": 5760,
+        "residual_loss_inr": 0,
+        "solve_seconds": 0.002,
+        "best_bound_inr": 5760,
+        "validation": {
+          "valid": true,
+          "errors": []
+        }
+      },
+      "comparisons": [
+        {
+          "execution_backend": "aws",
+          "strategy": "Highest value first",
+          "solver_status": "GREEDY",
+          "tasks": [
+            {
+              "lot_id": "L01",
+              "action": "relocate",
+              "start": 0,
+              "end": 22,
+              "worker_ids": [
+                "W1"
+              ],
+              "forklift_id": "F1",
+              "tarp_id": null,
+              "storage_id": "S1",
+              "saved_loss_inr": 5760
+            }
+          ],
+          "unprotected_lot_ids": [],
+          "initial_loss_inr": 5760,
+          "completed_saved_inr": 0,
+          "planned_saved_inr": 5760,
+          "residual_loss_inr": 0,
+          "solve_seconds": 0,
+          "best_bound_inr": null,
+          "validation": {
+            "valid": true,
+            "errors": []
+          }
+        },
+        {
+          "execution_backend": "aws",
+          "strategy": "Highest loss first",
+          "solver_status": "GREEDY",
+          "tasks": [
+            {
+              "lot_id": "L01",
+              "action": "relocate",
+              "start": 0,
+              "end": 22,
+              "worker_ids": [
+                "W1"
+              ],
+              "forklift_id": "F1",
+              "tarp_id": null,
+              "storage_id": "S1",
+              "saved_loss_inr": 5760
+            }
+          ],
+          "unprotected_lot_ids": [],
+          "initial_loss_inr": 5760,
+          "completed_saved_inr": 0,
+          "planned_saved_inr": 5760,
+          "residual_loss_inr": 0,
+          "solve_seconds": 0,
+          "best_bound_inr": null,
+          "validation": {
+            "valid": true,
+            "errors": []
+          }
+        },
+        {
+          "execution_backend": "aws",
+          "strategy": "Loss per worker-minute",
+          "solver_status": "GREEDY",
+          "tasks": [
+            {
+              "lot_id": "L01",
+              "action": "relocate",
+              "start": 0,
+              "end": 22,
+              "worker_ids": [
+                "W1"
+              ],
+              "forklift_id": "F1",
+              "tarp_id": null,
+              "storage_id": "S1",
+              "saved_loss_inr": 5760
+            }
+          ],
+          "unprotected_lot_ids": [],
+          "initial_loss_inr": 5760,
+          "completed_saved_inr": 0,
+          "planned_saved_inr": 5760,
+          "residual_loss_inr": 0,
+          "solve_seconds": 0,
+          "best_bound_inr": null,
+          "validation": {
+            "valid": true,
+            "errors": []
+          }
+        }
+      ],
+      "assumptions": [
+        "Fictional weather, prices, loss estimates and effectiveness; not measured savings.",
+        "Whole lots; one protection action per lot; tarps and bays remain occupied through rain.",
+        "Integer-minute handling durations; no travel/setup or partial/in-progress operations.",
+        "Completion is simulated operator attestation at scheduled times, not physical verification.",
+        "Kilograms scheduled are not kilograms of waste prevented."
+      ],
+      "runtime": {
+        "python": "3.14.6",
+        "ortools": "9.15.6755"
+      }
+    },
+    "second": {
+      "schema_version": "1",
+      "execution_backend": "aws",
+      "scenario_sha256": "9e0a0d59762a046e4aa5b6b74891e8ae37ea5a4673e90a71df7e1569554eefa3",
+      "plan": {
+        "execution_backend": "aws",
+        "strategy": "CP-SAT",
+        "solver_status": "OPTIMAL",
+        "tasks": [],
+        "unprotected_lot_ids": [],
+        "initial_loss_inr": 5760,
+        "completed_saved_inr": 5760,
+        "planned_saved_inr": 0,
+        "residual_loss_inr": 0,
+        "solve_seconds": 0.0,
+        "best_bound_inr": 0,
+        "validation": {
+          "valid": true,
+          "errors": []
+        }
+      },
+      "comparisons": [
+        {
+          "execution_backend": "aws",
+          "strategy": "Highest value first",
+          "solver_status": "GREEDY",
+          "tasks": [],
+          "unprotected_lot_ids": [],
+          "initial_loss_inr": 5760,
+          "completed_saved_inr": 5760,
+          "planned_saved_inr": 0,
+          "residual_loss_inr": 0,
+          "solve_seconds": 0,
+          "best_bound_inr": null,
+          "validation": {
+            "valid": true,
+            "errors": []
+          }
+        },
+        {
+          "execution_backend": "aws",
+          "strategy": "Highest loss first",
+          "solver_status": "GREEDY",
+          "tasks": [],
+          "unprotected_lot_ids": [],
+          "initial_loss_inr": 5760,
+          "completed_saved_inr": 5760,
+          "planned_saved_inr": 0,
+          "residual_loss_inr": 0,
+          "solve_seconds": 0,
+          "best_bound_inr": null,
+          "validation": {
+            "valid": true,
+            "errors": []
+          }
+        },
+        {
+          "execution_backend": "aws",
+          "strategy": "Loss per worker-minute",
+          "solver_status": "GREEDY",
+          "tasks": [],
+          "unprotected_lot_ids": [],
+          "initial_loss_inr": 5760,
+          "completed_saved_inr": 5760,
+          "planned_saved_inr": 0,
+          "residual_loss_inr": 0,
+          "solve_seconds": 0,
+          "best_bound_inr": null,
+          "validation": {
+            "valid": true,
+            "errors": []
+          }
+        }
+      ],
+      "assumptions": [
+        "Fictional weather, prices, loss estimates and effectiveness; not measured savings.",
+        "Whole lots; one protection action per lot; tarps and bays remain occupied through rain.",
+        "Integer-minute handling durations; no travel/setup or partial/in-progress operations.",
+        "Completion is simulated operator attestation at scheduled times, not physical verification.",
+        "Kilograms scheduled are not kilograms of waste prevented."
+      ],
+      "runtime": {
+        "python": "3.14.6",
+        "ortools": "9.15.6755"
+      }
+    },
+    "lot": "L01"
+  },
+  "maximum-cardinality": {
+    "scenario": {
+      "id": "monsoon-yard",
+      "name": "Surat Paper Recovery Yard",
+      "weather_label": "SIMULATED \u00b7 heavy rain approaching",
+      "rain_arrival_minute": 70,
+      "safety_buffer_minutes": 10,
+      "deadline": 60,
+      "now_minute": 0,
+      "lots": [
+        {
+          "id": "M00",
+          "category": "cardboard",
+          "description": "Corrugated cardboard",
+          "weight_kg": 800,
+          "location": "East apron",
+          "exposure": "high",
+          "condition": "Dry, loose stack",
+          "value_inr": 14400,
+          "vulnerability": 4,
+          "exposed_loss_inr": 5760,
+          "restrictions": [],
+          "actions": [
+            {
+              "kind": "cover",
+              "duration": 16,
+              "workers": 2,
+              "forklift": false,
+              "required_skills": [],
+              "effectiveness_bps": 8000
+            },
+            {
+              "kind": "relocate",
+              "duration": 22,
+              "workers": 1,
+              "forklift": true,
+              "required_skills": [
+                "forklift"
+              ],
+              "effectiveness_bps": 10000
+            }
+          ],
+          "protection_status": "exposed"
+        },
+        {
+          "id": "M01",
+          "category": "newsprint",
+          "description": "Sorted newspapers",
+          "weight_kg": 500,
+          "location": "North fence",
+          "exposure": "high",
+          "condition": "Dry, bundled",
+          "value_inr": 10000,
+          "vulnerability": 5,
+          "exposed_loss_inr": 6500,
+          "restrictions": [],
+          "actions": [
+            {
+              "kind": "cover",
+              "duration": 12,
+              "workers": 2,
+              "forklift": false,
+              "required_skills": [],
+              "effectiveness_bps": 9000
+            },
+            {
+              "kind": "relocate",
+              "duration": 16,
+              "workers": 1,
+              "forklift": true,
+              "required_skills": [
+                "forklift"
+              ],
+              "effectiveness_bps": 10000
+            }
+          ],
+          "protection_status": "exposed"
+        },
+        {
+          "id": "M02",
+          "category": "paper",
+          "description": "Mixed paper",
+          "weight_kg": 600,
+          "location": "Sorting pad",
+          "exposure": "medium",
+          "condition": "Dry, bagged",
+          "value_inr": 7200,
+          "vulnerability": 3,
+          "exposed_loss_inr": 2160,
+          "restrictions": [],
+          "actions": [
+            {
+              "kind": "cover",
+              "duration": 14,
+              "workers": 1,
+              "forklift": false,
+              "required_skills": [],
+              "effectiveness_bps": 8500
+            },
+            {
+              "kind": "relocate",
+              "duration": 18,
+              "workers": 1,
+              "forklift": true,
+              "required_skills": [
+                "forklift"
+              ],
+              "effectiveness_bps": 10000
+            }
+          ],
+          "protection_status": "already_protected"
+        },
+        {
+          "id": "M03",
+          "category": "paper",
+          "description": "White office paper",
+          "weight_kg": 300,
+          "location": "East apron",
+          "exposure": "high",
+          "condition": "Dry, loose bags",
+          "value_inr": 9000,
+          "vulnerability": 5,
+          "exposed_loss_inr": 6300,
+          "restrictions": [],
+          "actions": [
+            {
+              "kind": "cover",
+              "duration": 8,
+              "workers": 1,
+              "forklift": false,
+              "required_skills": [],
+              "effectiveness_bps": 9000
+            },
+            {
+              "kind": "relocate",
+              "duration": 10,
+              "workers": 2,
+              "forklift": false,
+              "required_skills": [],
+              "effectiveness_bps": 10000
+            }
+          ],
+          "protection_status": "already_protected"
+        },
+        {
+          "id": "M04",
+          "category": "cardboard",
+          "description": "Dense cardboard bales",
+          "weight_kg": 1200,
+          "location": "Loading lane",
+          "exposure": "high",
+          "condition": "Dry, strapped",
+          "value_inr": 24000,
+          "vulnerability": 4,
+          "exposed_loss_inr": 9600,
+          "restrictions": [
+            "Only certified operator may relocate; heavy bales require forklift"
+          ],
+          "actions": [
+            {
+              "kind": "cover",
+              "duration": 42,
+              "workers": 3,
+              "forklift": false,
+              "required_skills": [
+                "bale_handling"
+              ],
+              "effectiveness_bps": 7500
+            },
+            {
+              "kind": "relocate",
+              "duration": 48,
+              "workers": 1,
+              "forklift": true,
+              "required_skills": [
+                "forklift"
+              ],
+              "effectiveness_bps": 10000
+            }
+          ],
+          "protection_status": "already_protected"
+        },
+        {
+          "id": "M05",
+          "category": "paper",
+          "description": "Kraft paper rolls",
+          "weight_kg": 650,
+          "location": "West apron",
+          "exposure": "high",
+          "condition": "Dry, palletised",
+          "value_inr": 15600,
+          "vulnerability": 4,
+          "exposed_loss_inr": 7800,
+          "restrictions": [],
+          "actions": [
+            {
+              "kind": "cover",
+              "duration": 14,
+              "workers": 2,
+              "forklift": false,
+              "required_skills": [],
+              "effectiveness_bps": 9000
+            },
+            {
+              "kind": "relocate",
+              "duration": 18,
+              "workers": 1,
+              "forklift": true,
+              "required_skills": [
+                "forklift"
+              ],
+              "effectiveness_bps": 10000
+            }
+          ],
+          "protection_status": "already_protected"
+        },
+        {
+          "id": "M06",
+          "category": "newsprint",
+          "description": "Magazine returns",
+          "weight_kg": 250,
+          "location": "Sorting pad",
+          "exposure": "medium",
+          "condition": "Coated, bundled",
+          "value_inr": 5000,
+          "vulnerability": 2,
+          "exposed_loss_inr": 1500,
+          "restrictions": [],
+          "actions": [
+            {
+              "kind": "cover",
+              "duration": 9,
+              "workers": 1,
+              "forklift": false,
+              "required_skills": [],
+              "effectiveness_bps": 8500
+            },
+            {
+              "kind": "relocate",
+              "duration": 12,
+              "workers": 2,
+              "forklift": false,
+              "required_skills": [],
+              "effectiveness_bps": 10000
+            }
+          ],
+          "protection_status": "already_protected"
+        },
+        {
+          "id": "M07",
+          "category": "cardboard",
+          "description": "Flattened carton sheets",
+          "weight_kg": 450,
+          "location": "North fence",
+          "exposure": "high",
+          "condition": "Dry, stacked",
+          "value_inr": 8100,
+          "vulnerability": 4,
+          "exposed_loss_inr": 4050,
+          "restrictions": [],
+          "actions": [
+            {
+              "kind": "cover",
+              "duration": 10,
+              "workers": 2,
+              "forklift": false,
+              "required_skills": [],
+              "effectiveness_bps": 8500
+            },
+            {
+              "kind": "relocate",
+              "duration": 15,
+              "workers": 1,
+              "forklift": true,
+              "required_skills": [
+                "forklift"
+              ],
+              "effectiveness_bps": 10000
+            }
+          ],
+          "protection_status": "already_protected"
+        },
+        {
+          "id": "M08",
+          "category": "paper",
+          "description": "Shredded office paper",
+          "weight_kg": 200,
+          "location": "Bagging area",
+          "exposure": "high",
+          "condition": "Dry, porous sacks",
+          "value_inr": 4000,
+          "vulnerability": 5,
+          "exposed_loss_inr": 2800,
+          "restrictions": [
+            "Move sacks by hand; no safe tarp attachment"
+          ],
+          "actions": [
+            {
+              "kind": "relocate",
+              "duration": 14,
+              "workers": 2,
+              "forklift": false,
+              "required_skills": [],
+              "effectiveness_bps": 10000
+            }
+          ],
+          "protection_status": "already_protected"
+        },
+        {
+          "id": "M09",
+          "category": "cardboard",
+          "description": "Wax-coated packaging",
+          "weight_kg": 350,
+          "location": "West apron",
+          "exposure": "low",
+          "condition": "Coated, dry",
+          "value_inr": 3500,
+          "vulnerability": 1,
+          "exposed_loss_inr": 350,
+          "restrictions": [],
+          "actions": [
+            {
+              "kind": "cover",
+              "duration": 10,
+              "workers": 1,
+              "forklift": false,
+              "required_skills": [],
+              "effectiveness_bps": 8000
+            },
+            {
+              "kind": "relocate",
+              "duration": 12,
+              "workers": 2,
+              "forklift": false,
+              "required_skills": [],
+              "effectiveness_bps": 10000
+            }
+          ],
+          "protection_status": "already_protected"
+        },
+        {
+          "id": "M10",
+          "category": "paper",
+          "description": "Print-shop offcuts",
+          "weight_kg": 380,
+          "location": "East apron",
+          "exposure": "high",
+          "condition": "Dry, boxed",
+          "value_inr": 11400,
+          "vulnerability": 5,
+          "exposed_loss_inr": 7410,
+          "restrictions": [],
+          "actions": [
+            {
+              "kind": "cover",
+              "duration": 11,
+              "workers": 1,
+              "forklift": false,
+              "required_skills": [],
+              "effectiveness_bps": 9500
+            },
+            {
+              "kind": "relocate",
+              "duration": 13,
+              "workers": 2,
+              "forklift": false,
+              "required_skills": [],
+              "effectiveness_bps": 10000
+            }
+          ],
+          "protection_status": "already_protected"
+        },
+        {
+          "id": "M11",
+          "category": "cardboard",
+          "description": "Sheltered carton stock",
+          "weight_kg": 700,
+          "location": "Existing shed",
+          "exposure": "low",
+          "condition": "Dry, sheltered",
+          "value_inr": 12600,
+          "vulnerability": 2,
+          "exposed_loss_inr": 0,
+          "restrictions": [],
+          "actions": [],
+          "protection_status": "already_protected"
+        },
+        {
+          "id": "M12",
+          "category": "cardboard",
+          "description": "Corrugated cardboard",
+          "weight_kg": 800,
+          "location": "East apron",
+          "exposure": "high",
+          "condition": "Dry, loose stack",
+          "value_inr": 14400,
+          "vulnerability": 4,
+          "exposed_loss_inr": 5760,
+          "restrictions": [],
+          "actions": [
+            {
+              "kind": "cover",
+              "duration": 16,
+              "workers": 2,
+              "forklift": false,
+              "required_skills": [],
+              "effectiveness_bps": 8000
+            },
+            {
+              "kind": "relocate",
+              "duration": 22,
+              "workers": 1,
+              "forklift": true,
+              "required_skills": [
+                "forklift"
+              ],
+              "effectiveness_bps": 10000
+            }
+          ],
+          "protection_status": "already_protected"
+        },
+        {
+          "id": "M13",
+          "category": "newsprint",
+          "description": "Sorted newspapers",
+          "weight_kg": 500,
+          "location": "North fence",
+          "exposure": "high",
+          "condition": "Dry, bundled",
+          "value_inr": 10000,
+          "vulnerability": 5,
+          "exposed_loss_inr": 6500,
+          "restrictions": [],
+          "actions": [
+            {
+              "kind": "cover",
+              "duration": 12,
+              "workers": 2,
+              "forklift": false,
+              "required_skills": [],
+              "effectiveness_bps": 9000
+            },
+            {
+              "kind": "relocate",
+              "duration": 16,
+              "workers": 1,
+              "forklift": true,
+              "required_skills": [
+                "forklift"
+              ],
+              "effectiveness_bps": 10000
+            }
+          ],
+          "protection_status": "already_protected"
+        },
+        {
+          "id": "M14",
+          "category": "paper",
+          "description": "Mixed paper",
+          "weight_kg": 600,
+          "location": "Sorting pad",
+          "exposure": "medium",
+          "condition": "Dry, bagged",
+          "value_inr": 7200,
+          "vulnerability": 3,
+          "exposed_loss_inr": 2160,
+          "restrictions": [],
+          "actions": [
+            {
+              "kind": "cover",
+              "duration": 14,
+              "workers": 1,
+              "forklift": false,
+              "required_skills": [],
+              "effectiveness_bps": 8500
+            },
+            {
+              "kind": "relocate",
+              "duration": 18,
+              "workers": 1,
+              "forklift": true,
+              "required_skills": [
+                "forklift"
+              ],
+              "effectiveness_bps": 10000
+            }
+          ],
+          "protection_status": "already_protected"
+        },
+        {
+          "id": "M15",
+          "category": "paper",
+          "description": "White office paper",
+          "weight_kg": 300,
+          "location": "East apron",
+          "exposure": "high",
+          "condition": "Dry, loose bags",
+          "value_inr": 9000,
+          "vulnerability": 5,
+          "exposed_loss_inr": 6300,
+          "restrictions": [],
+          "actions": [
+            {
+              "kind": "cover",
+              "duration": 8,
+              "workers": 1,
+              "forklift": false,
+              "required_skills": [],
+              "effectiveness_bps": 9000
+            },
+            {
+              "kind": "relocate",
+              "duration": 10,
+              "workers": 2,
+              "forklift": false,
+              "required_skills": [],
+              "effectiveness_bps": 10000
+            }
+          ],
+          "protection_status": "already_protected"
+        },
+        {
+          "id": "M16",
+          "category": "cardboard",
+          "description": "Dense cardboard bales",
+          "weight_kg": 1200,
+          "location": "Loading lane",
+          "exposure": "high",
+          "condition": "Dry, strapped",
+          "value_inr": 24000,
+          "vulnerability": 4,
+          "exposed_loss_inr": 9600,
+          "restrictions": [
+            "Only certified operator may relocate; heavy bales require forklift"
+          ],
+          "actions": [
+            {
+              "kind": "cover",
+              "duration": 42,
+              "workers": 3,
+              "forklift": false,
+              "required_skills": [
+                "bale_handling"
+              ],
+              "effectiveness_bps": 7500
+            },
+            {
+              "kind": "relocate",
+              "duration": 48,
+              "workers": 1,
+              "forklift": true,
+              "required_skills": [
+                "forklift"
+              ],
+              "effectiveness_bps": 10000
+            }
+          ],
+          "protection_status": "already_protected"
+        },
+        {
+          "id": "M17",
+          "category": "paper",
+          "description": "Kraft paper rolls",
+          "weight_kg": 650,
+          "location": "West apron",
+          "exposure": "high",
+          "condition": "Dry, palletised",
+          "value_inr": 15600,
+          "vulnerability": 4,
+          "exposed_loss_inr": 7800,
+          "restrictions": [],
+          "actions": [
+            {
+              "kind": "cover",
+              "duration": 14,
+              "workers": 2,
+              "forklift": false,
+              "required_skills": [],
+              "effectiveness_bps": 9000
+            },
+            {
+              "kind": "relocate",
+              "duration": 18,
+              "workers": 1,
+              "forklift": true,
+              "required_skills": [
+                "forklift"
+              ],
+              "effectiveness_bps": 10000
+            }
+          ],
+          "protection_status": "already_protected"
+        },
+        {
+          "id": "M18",
+          "category": "newsprint",
+          "description": "Magazine returns",
+          "weight_kg": 250,
+          "location": "Sorting pad",
+          "exposure": "medium",
+          "condition": "Coated, bundled",
+          "value_inr": 5000,
+          "vulnerability": 2,
+          "exposed_loss_inr": 1500,
+          "restrictions": [],
+          "actions": [
+            {
+              "kind": "cover",
+              "duration": 9,
+              "workers": 1,
+              "forklift": false,
+              "required_skills": [],
+              "effectiveness_bps": 8500
+            },
+            {
+              "kind": "relocate",
+              "duration": 12,
+              "workers": 2,
+              "forklift": false,
+              "required_skills": [],
+              "effectiveness_bps": 10000
+            }
+          ],
+          "protection_status": "already_protected"
+        },
+        {
+          "id": "M19",
+          "category": "cardboard",
+          "description": "Flattened carton sheets",
+          "weight_kg": 450,
+          "location": "North fence",
+          "exposure": "high",
+          "condition": "Dry, stacked",
+          "value_inr": 8100,
+          "vulnerability": 4,
+          "exposed_loss_inr": 4050,
+          "restrictions": [],
+          "actions": [
+            {
+              "kind": "cover",
+              "duration": 10,
+              "workers": 2,
+              "forklift": false,
+              "required_skills": [],
+              "effectiveness_bps": 8500
+            },
+            {
+              "kind": "relocate",
+              "duration": 15,
+              "workers": 1,
+              "forklift": true,
+              "required_skills": [
+                "forklift"
+              ],
+              "effectiveness_bps": 10000
+            }
+          ],
+          "protection_status": "already_protected"
+        },
+        {
+          "id": "M20",
+          "category": "paper",
+          "description": "Shredded office paper",
+          "weight_kg": 200,
+          "location": "Bagging area",
+          "exposure": "high",
+          "condition": "Dry, porous sacks",
+          "value_inr": 4000,
+          "vulnerability": 5,
+          "exposed_loss_inr": 2800,
+          "restrictions": [
+            "Move sacks by hand; no safe tarp attachment"
+          ],
+          "actions": [
+            {
+              "kind": "relocate",
+              "duration": 14,
+              "workers": 2,
+              "forklift": false,
+              "required_skills": [],
+              "effectiveness_bps": 10000
+            }
+          ],
+          "protection_status": "already_protected"
+        },
+        {
+          "id": "M21",
+          "category": "cardboard",
+          "description": "Wax-coated packaging",
+          "weight_kg": 350,
+          "location": "West apron",
+          "exposure": "low",
+          "condition": "Coated, dry",
+          "value_inr": 3500,
+          "vulnerability": 1,
+          "exposed_loss_inr": 350,
+          "restrictions": [],
+          "actions": [
+            {
+              "kind": "cover",
+              "duration": 10,
+              "workers": 1,
+              "forklift": false,
+              "required_skills": [],
+              "effectiveness_bps": 8000
+            },
+            {
+              "kind": "relocate",
+              "duration": 12,
+              "workers": 2,
+              "forklift": false,
+              "required_skills": [],
+              "effectiveness_bps": 10000
+            }
+          ],
+          "protection_status": "already_protected"
+        },
+        {
+          "id": "M22",
+          "category": "paper",
+          "description": "Print-shop offcuts",
+          "weight_kg": 380,
+          "location": "East apron",
+          "exposure": "high",
+          "condition": "Dry, boxed",
+          "value_inr": 11400,
+          "vulnerability": 5,
+          "exposed_loss_inr": 7410,
+          "restrictions": [],
+          "actions": [
+            {
+              "kind": "cover",
+              "duration": 11,
+              "workers": 1,
+              "forklift": false,
+              "required_skills": [],
+              "effectiveness_bps": 9500
+            },
+            {
+              "kind": "relocate",
+              "duration": 13,
+              "workers": 2,
+              "forklift": false,
+              "required_skills": [],
+              "effectiveness_bps": 10000
+            }
+          ],
+          "protection_status": "already_protected"
+        },
+        {
+          "id": "M23",
+          "category": "cardboard",
+          "description": "Sheltered carton stock",
+          "weight_kg": 700,
+          "location": "Existing shed",
+          "exposure": "low",
+          "condition": "Dry, sheltered",
+          "value_inr": 12600,
+          "vulnerability": 2,
+          "exposed_loss_inr": 0,
+          "restrictions": [],
+          "actions": [],
+          "protection_status": "already_protected"
+        },
+        {
+          "id": "M24",
+          "category": "cardboard",
+          "description": "Corrugated cardboard",
+          "weight_kg": 800,
+          "location": "East apron",
+          "exposure": "high",
+          "condition": "Dry, loose stack",
+          "value_inr": 14400,
+          "vulnerability": 4,
+          "exposed_loss_inr": 5760,
+          "restrictions": [],
+          "actions": [
+            {
+              "kind": "cover",
+              "duration": 16,
+              "workers": 2,
+              "forklift": false,
+              "required_skills": [],
+              "effectiveness_bps": 8000
+            },
+            {
+              "kind": "relocate",
+              "duration": 22,
+              "workers": 1,
+              "forklift": true,
+              "required_skills": [
+                "forklift"
+              ],
+              "effectiveness_bps": 10000
+            }
+          ],
+          "protection_status": "already_protected"
+        },
+        {
+          "id": "M25",
+          "category": "newsprint",
+          "description": "Sorted newspapers",
+          "weight_kg": 500,
+          "location": "North fence",
+          "exposure": "high",
+          "condition": "Dry, bundled",
+          "value_inr": 10000,
+          "vulnerability": 5,
+          "exposed_loss_inr": 6500,
+          "restrictions": [],
+          "actions": [
+            {
+              "kind": "cover",
+              "duration": 12,
+              "workers": 2,
+              "forklift": false,
+              "required_skills": [],
+              "effectiveness_bps": 9000
+            },
+            {
+              "kind": "relocate",
+              "duration": 16,
+              "workers": 1,
+              "forklift": true,
+              "required_skills": [
+                "forklift"
+              ],
+              "effectiveness_bps": 10000
+            }
+          ],
+          "protection_status": "already_protected"
+        },
+        {
+          "id": "M26",
+          "category": "paper",
+          "description": "Mixed paper",
+          "weight_kg": 600,
+          "location": "Sorting pad",
+          "exposure": "medium",
+          "condition": "Dry, bagged",
+          "value_inr": 7200,
+          "vulnerability": 3,
+          "exposed_loss_inr": 2160,
+          "restrictions": [],
+          "actions": [
+            {
+              "kind": "cover",
+              "duration": 14,
+              "workers": 1,
+              "forklift": false,
+              "required_skills": [],
+              "effectiveness_bps": 8500
+            },
+            {
+              "kind": "relocate",
+              "duration": 18,
+              "workers": 1,
+              "forklift": true,
+              "required_skills": [
+                "forklift"
+              ],
+              "effectiveness_bps": 10000
+            }
+          ],
+          "protection_status": "already_protected"
+        },
+        {
+          "id": "M27",
+          "category": "paper",
+          "description": "White office paper",
+          "weight_kg": 300,
+          "location": "East apron",
+          "exposure": "high",
+          "condition": "Dry, loose bags",
+          "value_inr": 9000,
+          "vulnerability": 5,
+          "exposed_loss_inr": 6300,
+          "restrictions": [],
+          "actions": [
+            {
+              "kind": "cover",
+              "duration": 8,
+              "workers": 1,
+              "forklift": false,
+              "required_skills": [],
+              "effectiveness_bps": 9000
+            },
+            {
+              "kind": "relocate",
+              "duration": 10,
+              "workers": 2,
+              "forklift": false,
+              "required_skills": [],
+              "effectiveness_bps": 10000
+            }
+          ],
+          "protection_status": "already_protected"
+        },
+        {
+          "id": "M28",
+          "category": "cardboard",
+          "description": "Dense cardboard bales",
+          "weight_kg": 1200,
+          "location": "Loading lane",
+          "exposure": "high",
+          "condition": "Dry, strapped",
+          "value_inr": 24000,
+          "vulnerability": 4,
+          "exposed_loss_inr": 9600,
+          "restrictions": [
+            "Only certified operator may relocate; heavy bales require forklift"
+          ],
+          "actions": [
+            {
+              "kind": "cover",
+              "duration": 42,
+              "workers": 3,
+              "forklift": false,
+              "required_skills": [
+                "bale_handling"
+              ],
+              "effectiveness_bps": 7500
+            },
+            {
+              "kind": "relocate",
+              "duration": 48,
+              "workers": 1,
+              "forklift": true,
+              "required_skills": [
+                "forklift"
+              ],
+              "effectiveness_bps": 10000
+            }
+          ],
+          "protection_status": "already_protected"
+        },
+        {
+          "id": "M29",
+          "category": "paper",
+          "description": "Kraft paper rolls",
+          "weight_kg": 650,
+          "location": "West apron",
+          "exposure": "high",
+          "condition": "Dry, palletised",
+          "value_inr": 15600,
+          "vulnerability": 4,
+          "exposed_loss_inr": 7800,
+          "restrictions": [],
+          "actions": [
+            {
+              "kind": "cover",
+              "duration": 14,
+              "workers": 2,
+              "forklift": false,
+              "required_skills": [],
+              "effectiveness_bps": 9000
+            },
+            {
+              "kind": "relocate",
+              "duration": 18,
+              "workers": 1,
+              "forklift": true,
+              "required_skills": [
+                "forklift"
+              ],
+              "effectiveness_bps": 10000
+            }
+          ],
+          "protection_status": "already_protected"
+        }
+      ],
+      "workers": [
+        {
+          "id": "W1",
+          "name": "Asha",
+          "skills": [
+            "forklift",
+            "bale_handling"
+          ],
+          "available_from": 0,
+          "available_until": 240,
+          "enabled": true
+        },
+        {
+          "id": "W2",
+          "name": "Imran",
+          "skills": [
+            "bale_handling"
+          ],
+          "available_from": 0,
+          "available_until": 240,
+          "enabled": true
+        },
+        {
+          "id": "W3",
+          "name": "Meera",
+          "skills": [
+            "bale_handling"
+          ],
+          "available_from": 0,
+          "available_until": 240,
+          "enabled": true
+        },
+        {
+          "id": "W4",
+          "name": "Asha",
+          "skills": [
+            "forklift",
+            "bale_handling"
+          ],
+          "available_from": 0,
+          "available_until": 240,
+          "enabled": true
+        },
+        {
+          "id": "W5",
+          "name": "Asha",
+          "skills": [
+            "forklift",
+            "bale_handling"
+          ],
+          "available_from": 0,
+          "available_until": 240,
+          "enabled": true
+        },
+        {
+          "id": "W6",
+          "name": "Asha",
+          "skills": [
+            "forklift",
+            "bale_handling"
+          ],
+          "available_from": 0,
+          "available_until": 240,
+          "enabled": true
+        }
+      ],
+      "forklifts": [
+        {
+          "id": "F1",
+          "name": "Forklift 01",
+          "available_from": 0,
+          "available_until": 240,
+          "enabled": true
+        },
+        {
+          "id": "F2",
+          "name": "Forklift 01",
+          "available_from": 0,
+          "available_until": 240,
+          "enabled": true
+        },
+        {
+          "id": "F3",
+          "name": "Forklift 01",
+          "available_from": 0,
+          "available_until": 240,
+          "enabled": true
+        }
+      ],
+      "tarps": [
+        {
+          "id": "T1",
+          "name": "Large tarp",
+          "capacity_kg": 1500,
+          "categories": [
+            "cardboard",
+            "paper",
+            "newsprint"
+          ],
+          "enabled": true
+        },
+        {
+          "id": "T2",
+          "name": "Medium tarp",
+          "capacity_kg": 800,
+          "categories": [
+            "cardboard",
+            "paper",
+            "newsprint"
+          ],
+          "enabled": true
+        },
+        {
+          "id": "T3",
+          "name": "Small tarp",
+          "capacity_kg": 400,
+          "categories": [
+            "paper",
+            "newsprint"
+          ],
+          "enabled": true
+        },
+        {
+          "id": "T4",
+          "name": "Large tarp",
+          "capacity_kg": 1500,
+          "categories": [
+            "cardboard",
+            "paper",
+            "newsprint"
+          ],
+          "enabled": true
+        },
+        {
+          "id": "T5",
+          "name": "Large tarp",
+          "capacity_kg": 1500,
+          "categories": [
+            "cardboard",
+            "paper",
+            "newsprint"
+          ],
+          "enabled": true
+        },
+        {
+          "id": "T6",
+          "name": "Large tarp",
+          "capacity_kg": 1500,
+          "categories": [
+            "cardboard",
+            "paper",
+            "newsprint"
+          ],
+          "enabled": true
+        }
+      ],
+      "storage": [
+        {
+          "id": "S1",
+          "name": "Covered bay A",
+          "capacity_kg": 1500,
+          "categories": [
+            "cardboard",
+            "paper",
+            "newsprint"
+          ],
+          "enabled": true
+        },
+        {
+          "id": "S2",
+          "name": "Covered bay B",
+          "capacity_kg": 700,
+          "categories": [
+            "cardboard",
+            "paper",
+            "newsprint"
+          ],
+          "enabled": true
+        },
+        {
+          "id": "S3",
+          "name": "Covered bay A",
+          "capacity_kg": 1500,
+          "categories": [
+            "cardboard",
+            "paper",
+            "newsprint"
+          ],
+          "enabled": true
+        },
+        {
+          "id": "S4",
+          "name": "Covered bay A",
+          "capacity_kg": 1500,
+          "categories": [
+            "cardboard",
+            "paper",
+            "newsprint"
+          ],
+          "enabled": true
+        },
+        {
+          "id": "S5",
+          "name": "Covered bay A",
+          "capacity_kg": 1500,
+          "categories": [
+            "cardboard",
+            "paper",
+            "newsprint"
+          ],
+          "enabled": true
+        },
+        {
+          "id": "S6",
+          "name": "Covered bay A",
+          "capacity_kg": 1500,
+          "categories": [
+            "cardboard",
+            "paper",
+            "newsprint"
+          ],
+          "enabled": true
+        }
+      ],
+      "completed": []
+    },
+    "first": {
+      "schema_version": "1",
+      "execution_backend": "aws",
+      "scenario_sha256": "b9392541b70277e82dff331b882a95f74bfa41842a2810725868845279829cba",
+      "plan": {
+        "execution_backend": "aws",
+        "strategy": "CP-SAT",
+        "solver_status": "OPTIMAL",
+        "tasks": [
+          {
+            "lot_id": "M01",
+            "action": "relocate",
+            "start": 0,
+            "end": 16,
+            "worker_ids": [
+              "W1"
+            ],
+            "forklift_id": "F1",
+            "tarp_id": null,
+            "storage_id": "S2",
+            "saved_loss_inr": 6500
+          },
+          {
+            "lot_id": "M00",
+            "action": "relocate",
+            "start": 16,
+            "end": 38,
+            "worker_ids": [
+              "W1"
+            ],
+            "forklift_id": "F1",
+            "tarp_id": null,
+            "storage_id": "S1",
+            "saved_loss_inr": 5760
+          }
+        ],
+        "unprotected_lot_ids": [],
+        "initial_loss_inr": 12260,
+        "completed_saved_inr": 0,
+        "planned_saved_inr": 12260,
+        "residual_loss_inr": 0,
+        "solve_seconds": 0.033,
+        "best_bound_inr": 12260,
+        "validation": {
+          "valid": true,
+          "errors": []
+        }
+      },
+      "comparisons": [
+        {
+          "execution_backend": "aws",
+          "strategy": "Highest value first",
+          "solver_status": "GREEDY",
+          "tasks": [
+            {
+              "lot_id": "M00",
+              "action": "relocate",
+              "start": 0,
+              "end": 22,
+              "worker_ids": [
+                "W1"
+              ],
+              "forklift_id": "F1",
+              "tarp_id": null,
+              "storage_id": "S1",
+              "saved_loss_inr": 5760
+            },
+            {
+              "lot_id": "M01",
+              "action": "relocate",
+              "start": 0,
+              "end": 16,
+              "worker_ids": [
+                "W4"
+              ],
+              "forklift_id": "F2",
+              "tarp_id": null,
+              "storage_id": "S2",
+              "saved_loss_inr": 6500
+            }
+          ],
+          "unprotected_lot_ids": [],
+          "initial_loss_inr": 12260,
+          "completed_saved_inr": 0,
+          "planned_saved_inr": 12260,
+          "residual_loss_inr": 0,
+          "solve_seconds": 0,
+          "best_bound_inr": null,
+          "validation": {
+            "valid": true,
+            "errors": []
+          }
+        },
+        {
+          "execution_backend": "aws",
+          "strategy": "Highest loss first",
+          "solver_status": "GREEDY",
+          "tasks": [
+            {
+              "lot_id": "M00",
+              "action": "relocate",
+              "start": 0,
+              "end": 22,
+              "worker_ids": [
+                "W4"
+              ],
+              "forklift_id": "F2",
+              "tarp_id": null,
+              "storage_id": "S3",
+              "saved_loss_inr": 5760
+            },
+            {
+              "lot_id": "M01",
+              "action": "relocate",
+              "start": 0,
+              "end": 16,
+              "worker_ids": [
+                "W1"
+              ],
+              "forklift_id": "F1",
+              "tarp_id": null,
+              "storage_id": "S1",
+              "saved_loss_inr": 6500
+            }
+          ],
+          "unprotected_lot_ids": [],
+          "initial_loss_inr": 12260,
+          "completed_saved_inr": 0,
+          "planned_saved_inr": 12260,
+          "residual_loss_inr": 0,
+          "solve_seconds": 0,
+          "best_bound_inr": null,
+          "validation": {
+            "valid": true,
+            "errors": []
+          }
+        },
+        {
+          "execution_backend": "aws",
+          "strategy": "Loss per worker-minute",
+          "solver_status": "GREEDY",
+          "tasks": [
+            {
+              "lot_id": "M00",
+              "action": "relocate",
+              "start": 0,
+              "end": 22,
+              "worker_ids": [
+                "W4"
+              ],
+              "forklift_id": "F2",
+              "tarp_id": null,
+              "storage_id": "S3",
+              "saved_loss_inr": 5760
+            },
+            {
+              "lot_id": "M01",
+              "action": "relocate",
+              "start": 0,
+              "end": 16,
+              "worker_ids": [
+                "W1"
+              ],
+              "forklift_id": "F1",
+              "tarp_id": null,
+              "storage_id": "S1",
+              "saved_loss_inr": 6500
+            }
+          ],
+          "unprotected_lot_ids": [],
+          "initial_loss_inr": 12260,
+          "completed_saved_inr": 0,
+          "planned_saved_inr": 12260,
+          "residual_loss_inr": 0,
+          "solve_seconds": 0,
+          "best_bound_inr": null,
+          "validation": {
+            "valid": true,
+            "errors": []
+          }
+        }
+      ],
+      "assumptions": [
+        "Fictional weather, prices, loss estimates and effectiveness; not measured savings.",
+        "Whole lots; one protection action per lot; tarps and bays remain occupied through rain.",
+        "Integer-minute handling durations; no travel/setup or partial/in-progress operations.",
+        "Completion is simulated operator attestation at scheduled times, not physical verification.",
+        "Kilograms scheduled are not kilograms of waste prevented."
+      ],
+      "runtime": {
+        "python": "3.14.6",
+        "ortools": "9.15.6755"
+      }
+    },
+    "second": {
+      "schema_version": "1",
+      "execution_backend": "aws",
+      "scenario_sha256": "3ade3df651b89171023e9d1a17b234a8209683156a8cbb92e46feed4435967e9",
+      "plan": {
+        "execution_backend": "aws",
+        "strategy": "CP-SAT",
+        "solver_status": "OPTIMAL",
+        "tasks": [
+          {
+            "lot_id": "M00",
+            "action": "cover",
+            "start": 16,
+            "end": 32,
+            "worker_ids": [
+              "W5",
+              "W6"
+            ],
+            "forklift_id": null,
+            "tarp_id": "T6",
+            "storage_id": null,
+            "saved_loss_inr": 4608
+          }
+        ],
+        "unprotected_lot_ids": [],
+        "initial_loss_inr": 12260,
+        "completed_saved_inr": 6500,
+        "planned_saved_inr": 4608,
+        "residual_loss_inr": 1152,
+        "solve_seconds": 0.005,
+        "best_bound_inr": 4608,
+        "validation": {
+          "valid": true,
+          "errors": []
+        }
+      },
+      "comparisons": [
+        {
+          "execution_backend": "aws",
+          "strategy": "Highest value first",
+          "solver_status": "GREEDY",
+          "tasks": [
+            {
+              "lot_id": "M00",
+              "action": "cover",
+              "start": 16,
+              "end": 32,
+              "worker_ids": [
+                "W1",
+                "W2"
+              ],
+              "forklift_id": null,
+              "tarp_id": "T1",
+              "storage_id": null,
+              "saved_loss_inr": 4608
+            }
+          ],
+          "unprotected_lot_ids": [],
+          "initial_loss_inr": 12260,
+          "completed_saved_inr": 6500,
+          "planned_saved_inr": 4608,
+          "residual_loss_inr": 1152,
+          "solve_seconds": 0,
+          "best_bound_inr": null,
+          "validation": {
+            "valid": true,
+            "errors": []
+          }
+        },
+        {
+          "execution_backend": "aws",
+          "strategy": "Highest loss first",
+          "solver_status": "GREEDY",
+          "tasks": [
+            {
+              "lot_id": "M00",
+              "action": "cover",
+              "start": 16,
+              "end": 32,
+              "worker_ids": [
+                "W1",
+                "W2"
+              ],
+              "forklift_id": null,
+              "tarp_id": "T1",
+              "storage_id": null,
+              "saved_loss_inr": 4608
+            }
+          ],
+          "unprotected_lot_ids": [],
+          "initial_loss_inr": 12260,
+          "completed_saved_inr": 6500,
+          "planned_saved_inr": 4608,
+          "residual_loss_inr": 1152,
+          "solve_seconds": 0,
+          "best_bound_inr": null,
+          "validation": {
+            "valid": true,
+            "errors": []
+          }
+        },
+        {
+          "execution_backend": "aws",
+          "strategy": "Loss per worker-minute",
+          "solver_status": "GREEDY",
+          "tasks": [
+            {
+              "lot_id": "M00",
+              "action": "cover",
+              "start": 16,
+              "end": 32,
+              "worker_ids": [
+                "W1",
+                "W2"
+              ],
+              "forklift_id": null,
+              "tarp_id": "T1",
+              "storage_id": null,
+              "saved_loss_inr": 4608
+            }
+          ],
+          "unprotected_lot_ids": [],
+          "initial_loss_inr": 12260,
+          "completed_saved_inr": 6500,
+          "planned_saved_inr": 4608,
+          "residual_loss_inr": 1152,
+          "solve_seconds": 0,
+          "best_bound_inr": null,
+          "validation": {
+            "valid": true,
+            "errors": []
+          }
+        }
+      ],
+      "assumptions": [
+        "Fictional weather, prices, loss estimates and effectiveness; not measured savings.",
+        "Whole lots; one protection action per lot; tarps and bays remain occupied through rain.",
+        "Integer-minute handling durations; no travel/setup or partial/in-progress operations.",
+        "Completion is simulated operator attestation at scheduled times, not physical verification.",
+        "Kilograms scheduled are not kilograms of waste prevented."
+      ],
+      "runtime": {
+        "python": "3.14.6",
+        "ortools": "9.15.6755"
+      }
+    },
+    "lot": "M01"
+  },
+  "disrupted": {
+    "scenario": {
+      "id": "monsoon-yard",
+      "name": "Surat Paper Recovery Yard",
+      "weather_label": "SIMULATED \u00b7 heavy rain approaching",
+      "rain_arrival_minute": 45,
+      "safety_buffer_minutes": 10,
+      "deadline": 35,
+      "now_minute": 12,
+      "lots": [
+        {
+          "id": "L01",
+          "category": "cardboard",
+          "description": "Corrugated cardboard",
+          "weight_kg": 800,
+          "location": "East apron",
+          "exposure": "high",
+          "condition": "Dry, loose stack",
+          "value_inr": 14400,
+          "vulnerability": 4,
+          "exposed_loss_inr": 5760,
+          "restrictions": [],
+          "actions": [
+            {
+              "kind": "cover",
+              "duration": 16,
+              "workers": 2,
+              "forklift": false,
+              "required_skills": [],
+              "effectiveness_bps": 8000
+            },
+            {
+              "kind": "relocate",
+              "duration": 22,
+              "workers": 1,
+              "forklift": true,
+              "required_skills": [
+                "forklift"
+              ],
+              "effectiveness_bps": 10000
+            }
+          ],
+          "protection_status": "exposed"
+        },
+        {
+          "id": "L02",
+          "category": "newsprint",
+          "description": "Sorted newspapers",
+          "weight_kg": 500,
+          "location": "North fence",
+          "exposure": "high",
+          "condition": "Dry, bundled",
+          "value_inr": 10000,
+          "vulnerability": 5,
+          "exposed_loss_inr": 6500,
+          "restrictions": [],
+          "actions": [
+            {
+              "kind": "cover",
+              "duration": 12,
+              "workers": 2,
+              "forklift": false,
+              "required_skills": [],
+              "effectiveness_bps": 9000
+            },
+            {
+              "kind": "relocate",
+              "duration": 16,
+              "workers": 1,
+              "forklift": true,
+              "required_skills": [
+                "forklift"
+              ],
+              "effectiveness_bps": 10000
+            }
+          ],
+          "protection_status": "exposed"
+        },
+        {
+          "id": "L03",
+          "category": "paper",
+          "description": "Mixed paper",
+          "weight_kg": 600,
+          "location": "Sorting pad",
+          "exposure": "medium",
+          "condition": "Dry, bagged",
+          "value_inr": 7200,
+          "vulnerability": 3,
+          "exposed_loss_inr": 2160,
+          "restrictions": [],
+          "actions": [
+            {
+              "kind": "cover",
+              "duration": 14,
+              "workers": 1,
+              "forklift": false,
+              "required_skills": [],
+              "effectiveness_bps": 8500
+            },
+            {
+              "kind": "relocate",
+              "duration": 18,
+              "workers": 1,
+              "forklift": true,
+              "required_skills": [
+                "forklift"
+              ],
+              "effectiveness_bps": 10000
+            }
+          ],
+          "protection_status": "exposed"
+        },
+        {
+          "id": "L04",
+          "category": "paper",
+          "description": "White office paper",
+          "weight_kg": 300,
+          "location": "East apron",
+          "exposure": "high",
+          "condition": "Dry, loose bags",
+          "value_inr": 9000,
+          "vulnerability": 5,
+          "exposed_loss_inr": 6300,
+          "restrictions": [],
+          "actions": [
+            {
+              "kind": "cover",
+              "duration": 8,
+              "workers": 1,
+              "forklift": false,
+              "required_skills": [],
+              "effectiveness_bps": 9000
+            },
+            {
+              "kind": "relocate",
+              "duration": 10,
+              "workers": 2,
+              "forklift": false,
+              "required_skills": [],
+              "effectiveness_bps": 10000
+            }
+          ],
+          "protection_status": "exposed"
+        },
+        {
+          "id": "L05",
+          "category": "cardboard",
+          "description": "Dense cardboard bales",
+          "weight_kg": 1200,
+          "location": "Loading lane",
+          "exposure": "high",
+          "condition": "Dry, strapped",
+          "value_inr": 24000,
+          "vulnerability": 4,
+          "exposed_loss_inr": 9600,
+          "restrictions": [
+            "Only certified operator may relocate; heavy bales require forklift"
+          ],
+          "actions": [
+            {
+              "kind": "cover",
+              "duration": 42,
+              "workers": 3,
+              "forklift": false,
+              "required_skills": [
+                "bale_handling"
+              ],
+              "effectiveness_bps": 7500
+            },
+            {
+              "kind": "relocate",
+              "duration": 48,
+              "workers": 1,
+              "forklift": true,
+              "required_skills": [
+                "forklift"
+              ],
+              "effectiveness_bps": 10000
+            }
+          ],
+          "protection_status": "exposed"
+        },
+        {
+          "id": "L06",
+          "category": "paper",
+          "description": "Kraft paper rolls",
+          "weight_kg": 650,
+          "location": "West apron",
+          "exposure": "high",
+          "condition": "Dry, palletised",
+          "value_inr": 15600,
+          "vulnerability": 4,
+          "exposed_loss_inr": 7800,
+          "restrictions": [],
+          "actions": [
+            {
+              "kind": "cover",
+              "duration": 14,
+              "workers": 2,
+              "forklift": false,
+              "required_skills": [],
+              "effectiveness_bps": 9000
+            },
+            {
+              "kind": "relocate",
+              "duration": 18,
+              "workers": 1,
+              "forklift": true,
+              "required_skills": [
+                "forklift"
+              ],
+              "effectiveness_bps": 10000
+            }
+          ],
+          "protection_status": "exposed"
+        },
+        {
+          "id": "L07",
+          "category": "newsprint",
+          "description": "Magazine returns",
+          "weight_kg": 250,
+          "location": "Sorting pad",
+          "exposure": "medium",
+          "condition": "Coated, bundled",
+          "value_inr": 5000,
+          "vulnerability": 2,
+          "exposed_loss_inr": 1500,
+          "restrictions": [],
+          "actions": [
+            {
+              "kind": "cover",
+              "duration": 9,
+              "workers": 1,
+              "forklift": false,
+              "required_skills": [],
+              "effectiveness_bps": 8500
+            },
+            {
+              "kind": "relocate",
+              "duration": 12,
+              "workers": 2,
+              "forklift": false,
+              "required_skills": [],
+              "effectiveness_bps": 10000
+            }
+          ],
+          "protection_status": "exposed"
+        },
+        {
+          "id": "L08",
+          "category": "cardboard",
+          "description": "Flattened carton sheets",
+          "weight_kg": 450,
+          "location": "North fence",
+          "exposure": "high",
+          "condition": "Dry, stacked",
+          "value_inr": 8100,
+          "vulnerability": 4,
+          "exposed_loss_inr": 4050,
+          "restrictions": [],
+          "actions": [
+            {
+              "kind": "cover",
+              "duration": 10,
+              "workers": 2,
+              "forklift": false,
+              "required_skills": [],
+              "effectiveness_bps": 8500
+            },
+            {
+              "kind": "relocate",
+              "duration": 15,
+              "workers": 1,
+              "forklift": true,
+              "required_skills": [
+                "forklift"
+              ],
+              "effectiveness_bps": 10000
+            }
+          ],
+          "protection_status": "exposed"
+        },
+        {
+          "id": "L09",
+          "category": "paper",
+          "description": "Shredded office paper",
+          "weight_kg": 200,
+          "location": "Bagging area",
+          "exposure": "high",
+          "condition": "Dry, porous sacks",
+          "value_inr": 4000,
+          "vulnerability": 5,
+          "exposed_loss_inr": 2800,
+          "restrictions": [
+            "Move sacks by hand; no safe tarp attachment"
+          ],
+          "actions": [
+            {
+              "kind": "relocate",
+              "duration": 14,
+              "workers": 2,
+              "forklift": false,
+              "required_skills": [],
+              "effectiveness_bps": 10000
+            }
+          ],
+          "protection_status": "exposed"
+        },
+        {
+          "id": "L10",
+          "category": "cardboard",
+          "description": "Wax-coated packaging",
+          "weight_kg": 350,
+          "location": "West apron",
+          "exposure": "low",
+          "condition": "Coated, dry",
+          "value_inr": 3500,
+          "vulnerability": 1,
+          "exposed_loss_inr": 350,
+          "restrictions": [],
+          "actions": [
+            {
+              "kind": "cover",
+              "duration": 10,
+              "workers": 1,
+              "forklift": false,
+              "required_skills": [],
+              "effectiveness_bps": 8000
+            },
+            {
+              "kind": "relocate",
+              "duration": 12,
+              "workers": 2,
+              "forklift": false,
+              "required_skills": [],
+              "effectiveness_bps": 10000
+            }
+          ],
+          "protection_status": "exposed"
+        },
+        {
+          "id": "L11",
+          "category": "paper",
+          "description": "Print-shop offcuts",
+          "weight_kg": 380,
+          "location": "East apron",
+          "exposure": "high",
+          "condition": "Dry, boxed",
+          "value_inr": 11400,
+          "vulnerability": 5,
+          "exposed_loss_inr": 7410,
+          "restrictions": [],
+          "actions": [
+            {
+              "kind": "cover",
+              "duration": 11,
+              "workers": 1,
+              "forklift": false,
+              "required_skills": [],
+              "effectiveness_bps": 9500
+            },
+            {
+              "kind": "relocate",
+              "duration": 13,
+              "workers": 2,
+              "forklift": false,
+              "required_skills": [],
+              "effectiveness_bps": 10000
+            }
+          ],
+          "protection_status": "exposed"
+        },
+        {
+          "id": "L12",
+          "category": "cardboard",
+          "description": "Sheltered carton stock",
+          "weight_kg": 700,
+          "location": "Existing shed",
+          "exposure": "low",
+          "condition": "Dry, sheltered",
+          "value_inr": 12600,
+          "vulnerability": 2,
+          "exposed_loss_inr": 0,
+          "restrictions": [],
+          "actions": [],
+          "protection_status": "already_protected"
+        }
+      ],
+      "workers": [
+        {
+          "id": "W1",
+          "name": "Asha",
+          "skills": [
+            "forklift",
+            "bale_handling"
+          ],
+          "available_from": 0,
+          "available_until": 240,
+          "enabled": true
+        },
+        {
+          "id": "W2",
+          "name": "Imran",
+          "skills": [
+            "bale_handling"
+          ],
+          "available_from": 0,
+          "available_until": 240,
+          "enabled": true
+        },
+        {
+          "id": "W3",
+          "name": "Meera",
+          "skills": [
+            "bale_handling"
+          ],
+          "available_from": 0,
+          "available_until": 240,
+          "enabled": true
+        }
+      ],
+      "forklifts": [
+        {
+          "id": "F1",
+          "name": "Forklift 01",
+          "available_from": 0,
+          "available_until": 240,
+          "enabled": false
+        }
+      ],
+      "tarps": [
+        {
+          "id": "T1",
+          "name": "Large tarp",
+          "capacity_kg": 1500,
+          "categories": [
+            "cardboard",
+            "paper",
+            "newsprint"
+          ],
+          "enabled": true
+        },
+        {
+          "id": "T2",
+          "name": "Medium tarp",
+          "capacity_kg": 800,
+          "categories": [
+            "cardboard",
+            "paper",
+            "newsprint"
+          ],
+          "enabled": true
+        },
+        {
+          "id": "T3",
+          "name": "Small tarp",
+          "capacity_kg": 400,
+          "categories": [
+            "paper",
+            "newsprint"
+          ],
+          "enabled": true
+        }
+      ],
+      "storage": [
+        {
+          "id": "S1",
+          "name": "Covered bay A",
+          "capacity_kg": 1500,
+          "categories": [
+            "cardboard",
+            "paper",
+            "newsprint"
+          ],
+          "enabled": true
+        },
+        {
+          "id": "S2",
+          "name": "Covered bay B",
+          "capacity_kg": 700,
+          "categories": [
+            "cardboard",
+            "paper",
+            "newsprint"
+          ],
+          "enabled": true
+        }
+      ],
+      "completed": []
+    },
+    "first": {
+      "schema_version": "1",
+      "execution_backend": "aws",
+      "scenario_sha256": "01d1d9e47f520b1f39216dfb414522ba6387a8f4708fde334af2f5066a2de4c9",
+      "plan": {
+        "execution_backend": "aws",
+        "strategy": "CP-SAT",
+        "solver_status": "OPTIMAL",
+        "tasks": [
+          {
+            "lot_id": "L04",
+            "action": "relocate",
+            "start": 12,
+            "end": 22,
+            "worker_ids": [
+              "W1",
+              "W2"
+            ],
+            "forklift_id": null,
+            "tarp_id": null,
+            "storage_id": "S1",
+            "saved_loss_inr": 6300
+          },
+          {
+            "lot_id": "L11",
+            "action": "cover",
+            "start": 12,
+            "end": 23,
+            "worker_ids": [
+              "W3"
+            ],
+            "forklift_id": null,
+            "tarp_id": "T2",
+            "storage_id": null,
+            "saved_loss_inr": 7039
+          },
+          {
+            "lot_id": "L02",
+            "action": "cover",
+            "start": 22,
+            "end": 34,
+            "worker_ids": [
+              "W1",
+              "W2"
+            ],
+            "forklift_id": null,
+            "tarp_id": "T1",
+            "storage_id": null,
+            "saved_loss_inr": 5850
+          },
+          {
+            "lot_id": "L07",
+            "action": "cover",
+            "start": 23,
+            "end": 32,
+            "worker_ids": [
+              "W3"
+            ],
+            "forklift_id": null,
+            "tarp_id": "T3",
+            "storage_id": null,
+            "saved_loss_inr": 1275
+          }
+        ],
+        "unprotected_lot_ids": [
+          "L01",
+          "L03",
+          "L05",
+          "L06",
+          "L08",
+          "L09",
+          "L10"
+        ],
+        "initial_loss_inr": 54230,
+        "completed_saved_inr": 0,
+        "planned_saved_inr": 20464,
+        "residual_loss_inr": 33766,
+        "solve_seconds": 0.033,
+        "best_bound_inr": 20464,
+        "validation": {
+          "valid": true,
+          "errors": []
+        }
+      },
+      "comparisons": [
+        {
+          "execution_backend": "aws",
+          "strategy": "Highest value first",
+          "solver_status": "GREEDY",
+          "tasks": [
+            {
+              "lot_id": "L06",
+              "action": "cover",
+              "start": 12,
+              "end": 26,
+              "worker_ids": [
+                "W1",
+                "W2"
+              ],
+              "forklift_id": null,
+              "tarp_id": "T1",
+              "storage_id": null,
+              "saved_loss_inr": 7020
+            },
+            {
+              "lot_id": "L11",
+              "action": "cover",
+              "start": 12,
+              "end": 23,
+              "worker_ids": [
+                "W3"
+              ],
+              "forklift_id": null,
+              "tarp_id": "T2",
+              "storage_id": null,
+              "saved_loss_inr": 7039
+            },
+            {
+              "lot_id": "L04",
+              "action": "cover",
+              "start": 23,
+              "end": 31,
+              "worker_ids": [
+                "W3"
+              ],
+              "forklift_id": null,
+              "tarp_id": "T3",
+              "storage_id": null,
+              "saved_loss_inr": 5670
+            }
+          ],
+          "unprotected_lot_ids": [
+            "L01",
+            "L02",
+            "L03",
+            "L05",
+            "L07",
+            "L08",
+            "L09",
+            "L10"
+          ],
+          "initial_loss_inr": 54230,
+          "completed_saved_inr": 0,
+          "planned_saved_inr": 19729,
+          "residual_loss_inr": 34501,
+          "solve_seconds": 0,
+          "best_bound_inr": null,
+          "validation": {
+            "valid": true,
+            "errors": []
+          }
+        },
+        {
+          "execution_backend": "aws",
+          "strategy": "Highest loss first",
+          "solver_status": "GREEDY",
+          "tasks": [
+            {
+              "lot_id": "L06",
+              "action": "cover",
+              "start": 12,
+              "end": 26,
+              "worker_ids": [
+                "W1",
+                "W2"
+              ],
+              "forklift_id": null,
+              "tarp_id": "T1",
+              "storage_id": null,
+              "saved_loss_inr": 7020
+            },
+            {
+              "lot_id": "L11",
+              "action": "cover",
+              "start": 12,
+              "end": 23,
+              "worker_ids": [
+                "W3"
+              ],
+              "forklift_id": null,
+              "tarp_id": "T2",
+              "storage_id": null,
+              "saved_loss_inr": 7039
+            },
+            {
+              "lot_id": "L04",
+              "action": "cover",
+              "start": 23,
+              "end": 31,
+              "worker_ids": [
+                "W3"
+              ],
+              "forklift_id": null,
+              "tarp_id": "T3",
+              "storage_id": null,
+              "saved_loss_inr": 5670
+            }
+          ],
+          "unprotected_lot_ids": [
+            "L01",
+            "L02",
+            "L03",
+            "L05",
+            "L07",
+            "L08",
+            "L09",
+            "L10"
+          ],
+          "initial_loss_inr": 54230,
+          "completed_saved_inr": 0,
+          "planned_saved_inr": 19729,
+          "residual_loss_inr": 34501,
+          "solve_seconds": 0,
+          "best_bound_inr": null,
+          "validation": {
+            "valid": true,
+            "errors": []
+          }
+        },
+        {
+          "execution_backend": "aws",
+          "strategy": "Loss per worker-minute",
+          "solver_status": "GREEDY",
+          "tasks": [
+            {
+              "lot_id": "L04",
+              "action": "relocate",
+              "start": 12,
+              "end": 22,
+              "worker_ids": [
+                "W1",
+                "W2"
+              ],
+              "forklift_id": null,
+              "tarp_id": null,
+              "storage_id": "S1",
+              "saved_loss_inr": 6300
+            },
+            {
+              "lot_id": "L07",
+              "action": "cover",
+              "start": 12,
+              "end": 21,
+              "worker_ids": [
+                "W3"
+              ],
+              "forklift_id": null,
+              "tarp_id": "T1",
+              "storage_id": null,
+              "saved_loss_inr": 1275
+            },
+            {
+              "lot_id": "L03",
+              "action": "cover",
+              "start": 21,
+              "end": 35,
+              "worker_ids": [
+                "W3"
+              ],
+              "forklift_id": null,
+              "tarp_id": "T2",
+              "storage_id": null,
+              "saved_loss_inr": 1836
+            },
+            {
+              "lot_id": "L11",
+              "action": "relocate",
+              "start": 22,
+              "end": 35,
+              "worker_ids": [
+                "W1",
+                "W2"
+              ],
+              "forklift_id": null,
+              "tarp_id": null,
+              "storage_id": "S2",
+              "saved_loss_inr": 7410
+            }
+          ],
+          "unprotected_lot_ids": [
+            "L01",
+            "L02",
+            "L05",
+            "L06",
+            "L08",
+            "L09",
+            "L10"
+          ],
+          "initial_loss_inr": 54230,
+          "completed_saved_inr": 0,
+          "planned_saved_inr": 16821,
+          "residual_loss_inr": 37409,
+          "solve_seconds": 0,
+          "best_bound_inr": null,
+          "validation": {
+            "valid": true,
+            "errors": []
+          }
+        }
+      ],
+      "assumptions": [
+        "Fictional weather, prices, loss estimates and effectiveness; not measured savings.",
+        "Whole lots; one protection action per lot; tarps and bays remain occupied through rain.",
+        "Integer-minute handling durations; no travel/setup or partial/in-progress operations.",
+        "Completion is simulated operator attestation at scheduled times, not physical verification.",
+        "Kilograms scheduled are not kilograms of waste prevented."
+      ],
+      "runtime": {
+        "python": "3.14.6",
+        "ortools": "9.15.6755"
+      }
+    },
+    "second": {
+      "schema_version": "1",
+      "execution_backend": "aws",
+      "scenario_sha256": "d8b5ea3e8bbf574ed3e6518bae84b8e48d218562cb33d2551911fca2bb27d638",
+      "plan": {
+        "execution_backend": "aws",
+        "strategy": "CP-SAT",
+        "solver_status": "OPTIMAL",
+        "tasks": [
+          {
+            "lot_id": "L02",
+            "action": "cover",
+            "start": 22,
+            "end": 34,
+            "worker_ids": [
+              "W1",
+              "W2"
+            ],
+            "forklift_id": null,
+            "tarp_id": "T1",
+            "storage_id": null,
+            "saved_loss_inr": 5850
+          },
+          {
+            "lot_id": "L11",
+            "action": "cover",
+            "start": 22,
+            "end": 33,
+            "worker_ids": [
+              "W3"
+            ],
+            "forklift_id": null,
+            "tarp_id": "T3",
+            "storage_id": null,
+            "saved_loss_inr": 7039
+          }
+        ],
+        "unprotected_lot_ids": [
+          "L01",
+          "L03",
+          "L05",
+          "L06",
+          "L07",
+          "L08",
+          "L09",
+          "L10"
+        ],
+        "initial_loss_inr": 54230,
+        "completed_saved_inr": 6300,
+        "planned_saved_inr": 12889,
+        "residual_loss_inr": 35041,
+        "solve_seconds": 0.026,
+        "best_bound_inr": 12889,
+        "validation": {
+          "valid": true,
+          "errors": []
+        }
+      },
+      "comparisons": [
+        {
+          "execution_backend": "aws",
+          "strategy": "Highest value first",
+          "solver_status": "GREEDY",
+          "tasks": [
+            {
+              "lot_id": "L07",
+              "action": "cover",
+              "start": 22,
+              "end": 31,
+              "worker_ids": [
+                "W3"
+              ],
+              "forklift_id": null,
+              "tarp_id": "T1",
+              "storage_id": null,
+              "saved_loss_inr": 1275
+            },
+            {
+              "lot_id": "L11",
+              "action": "relocate",
+              "start": 22,
+              "end": 35,
+              "worker_ids": [
+                "W1",
+                "W2"
+              ],
+              "forklift_id": null,
+              "tarp_id": null,
+              "storage_id": "S2",
+              "saved_loss_inr": 7410
+            }
+          ],
+          "unprotected_lot_ids": [
+            "L01",
+            "L02",
+            "L03",
+            "L05",
+            "L06",
+            "L08",
+            "L09",
+            "L10"
+          ],
+          "initial_loss_inr": 54230,
+          "completed_saved_inr": 6300,
+          "planned_saved_inr": 8685,
+          "residual_loss_inr": 39245,
+          "solve_seconds": 0,
+          "best_bound_inr": null,
+          "validation": {
+            "valid": true,
+            "errors": []
+          }
+        },
+        {
+          "execution_backend": "aws",
+          "strategy": "Highest loss first",
+          "solver_status": "GREEDY",
+          "tasks": [
+            {
+              "lot_id": "L07",
+              "action": "cover",
+              "start": 22,
+              "end": 31,
+              "worker_ids": [
+                "W3"
+              ],
+              "forklift_id": null,
+              "tarp_id": "T1",
+              "storage_id": null,
+              "saved_loss_inr": 1275
+            },
+            {
+              "lot_id": "L11",
+              "action": "relocate",
+              "start": 22,
+              "end": 35,
+              "worker_ids": [
+                "W1",
+                "W2"
+              ],
+              "forklift_id": null,
+              "tarp_id": null,
+              "storage_id": "S2",
+              "saved_loss_inr": 7410
+            }
+          ],
+          "unprotected_lot_ids": [
+            "L01",
+            "L02",
+            "L03",
+            "L05",
+            "L06",
+            "L08",
+            "L09",
+            "L10"
+          ],
+          "initial_loss_inr": 54230,
+          "completed_saved_inr": 6300,
+          "planned_saved_inr": 8685,
+          "residual_loss_inr": 39245,
+          "solve_seconds": 0,
+          "best_bound_inr": null,
+          "validation": {
+            "valid": true,
+            "errors": []
+          }
+        },
+        {
+          "execution_backend": "aws",
+          "strategy": "Loss per worker-minute",
+          "solver_status": "GREEDY",
+          "tasks": [
+            {
+              "lot_id": "L07",
+              "action": "cover",
+              "start": 22,
+              "end": 31,
+              "worker_ids": [
+                "W3"
+              ],
+              "forklift_id": null,
+              "tarp_id": "T1",
+              "storage_id": null,
+              "saved_loss_inr": 1275
+            },
+            {
+              "lot_id": "L11",
+              "action": "relocate",
+              "start": 22,
+              "end": 35,
+              "worker_ids": [
+                "W1",
+                "W2"
+              ],
+              "forklift_id": null,
+              "tarp_id": null,
+              "storage_id": "S2",
+              "saved_loss_inr": 7410
+            }
+          ],
+          "unprotected_lot_ids": [
+            "L01",
+            "L02",
+            "L03",
+            "L05",
+            "L06",
+            "L08",
+            "L09",
+            "L10"
+          ],
+          "initial_loss_inr": 54230,
+          "completed_saved_inr": 6300,
+          "planned_saved_inr": 8685,
+          "residual_loss_inr": 39245,
+          "solve_seconds": 0,
+          "best_bound_inr": null,
+          "validation": {
+            "valid": true,
+            "errors": []
+          }
+        }
+      ],
+      "assumptions": [
+        "Fictional weather, prices, loss estimates and effectiveness; not measured savings.",
+        "Whole lots; one protection action per lot; tarps and bays remain occupied through rain.",
+        "Integer-minute handling durations; no travel/setup or partial/in-progress operations.",
+        "Completion is simulated operator attestation at scheduled times, not physical verification.",
+        "Kilograms scheduled are not kilograms of waste prevented."
+      ],
+      "runtime": {
+        "python": "3.14.6",
+        "ortools": "9.15.6755"
+      }
+    },
+    "lot": "L04"
+  }
+}

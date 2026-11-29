@@ -1,0 +1,70 @@
+# Deployment readiness
+
+November 29, 2026. **LOCAL VALIDATION COMPLETE; CLOUD RELEASE BLOCKED AND NOT AUTHORIZED.** Conservative submission deadline: **December 1, 2026, 02:30 IST**. Preserve at least four hours for the video, write-up, public links and submission.
+
+## Verified versus unknown
+
+| Evidence class | Established | Limits |
+|---|---|---|
+| Current source + local execution | Same-table dual-format code, invariant tests, frontend checks/build, modeled capacity comparison | No deployed behavior or AWS performance proof |
+| October historical deployment artifacts | Earlier code-only deployment and runtime requests, including storage failures | Not today's image/configuration or current health cause |
+| Current read-only AWS MCP | Lambda configuration/policy, log-stream and plan-state reads denied with explicit missing identity-policy allows | No confirmation of runtime policy, actual billing/capacity, code digest or project spend status |
+| Current stateless health attempt | Python HTTP read timed out after 20 seconds; earlier browser displayed Internal Server Error | No fresh HTTP status, no proven root cause |
+
+## Exact diagnostic blocker and read requirements
+
+The dry-stock operator authenticates, but its identity policy does not allow the inspected reads. Fresh denied actions are `lambda:GetFunctionConfiguration`, `lambda:GetPolicy`, `logs:DescribeLogStreams` and `freetier:GetAccountPlanState`. Sanitized operation/status evidence is in `evidence/implementation-candidate/aws-read-probe.json`; the earlier broader denied inventory remains in `evidence/live-inspection.md`. No alternate credentials or IAM changes were attempted.
+
+The health root cause cannot be determined without an approved evidence path. Current source health returns before get_store/DynamoDB access (`backend/app/cloud_handler.py:85`), while engine/OR-Tools imports happen during module initialization. Initialization, integration/routing, invoke permission and project status remain hypotheses. The health error is not evidence that the persistence fix will repair the endpoint.
+
+Read permissions needed for a bounded diagnosis, on the named application resources only where scoping is supported:
+
+| Purpose | Read actions |
+|---|---|
+| Initialization/image/configuration/invoke policy | lambda:GetFunctionConfiguration, lambda:GetFunction, lambda:GetPolicy |
+| Recent function errors | logs:DescribeLogStreams, logs:GetLogEvents or logs:FilterLogEvents on the application log group/streams; DescribeLogGroups only if discovery is needed |
+| HTTP integration/routes/stage | apigateway:GET on the known HTTP API's integration/route/stage resources |
+| Exact deployed template | cloudformation:DescribeStacks, ListStackResources, GetTemplate on the known stack |
+| Existing table prerequisites | dynamodb:DescribeTable, DescribeTimeToLive; DescribeContinuousBackups for recovery verification |
+| Runtime policy evidence | Owner-provided approved policy export, or narrowly scoped iam:GetRole, ListRolePolicies/GetRolePolicy, ListAttachedRolePolicies/GetPolicy/GetPolicyVersion as applicable |
+| Project plan | freetier:GetAccountPlanState, or owner confirmation in AWS Settings |
+| Later capacity/latency evidence | Bounded cloudwatch:GetMetricData/ListMetrics and application ReturnConsumedCapacity instrumentation, separately approved |
+
+These are read requirements, **not instructions to modify permissions**. Use an already approved route or owner-provided evidence. There is no `dynamodb:TransactWriteItems` IAM action; transaction members use underlying actions. The final candidate requires only the existing repository-reference runtime actions GetItem, PutItem, UpdateItem and Query. It does not require ConditionCheckItem, BatchGetItem, Scan or DeleteItem at runtime. Current live grants/conditions remain unverified. See [AWS authorization reference](https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazondynamodb.html).
+
+The owner must confirm selected Region at AWS Settings > View all projects > Overview > Additional Info > Region and plan/spend status at AWS Settings > Billing. The configured selected Region is ap-south-1. Explicit identity-policy denials do not establish a spend-limit pause.
+
+## Local package gate
+
+Backend tests ran on Python 3.14.6. The deployment Dockerfile targets Python 3.12. Frontend tests, type checking, lint and production static build passed. Docker CLI exists, but the Docker Desktop Linux engine pipe is unavailable; no backend container build/import smoke was possible. Before any release, build the unchanged Dockerfile locally and run a health/import smoke in the target Python 3.12 image with dependency versions fixed. No image was pushed and no cloud build was started.
+
+## Compatibility release protocol, only after separate deployment approval
+
+1. Restore a healthy inspected baseline and obtain approved read evidence. Confirm actual table key schema/TTL, function timeout/memory, IAM conditions and resource identities. Do not infer these from historical artifacts.
+2. Build/test an immutable compatibility image of this code that creates v1 (`DRYSTOCK_SESSION_SCHEMA=1`) and can read/write v1/v2. The local-only wrapper `sam/Compatibility.Cloud.Dockerfile` bakes this flag into a derivative of the candidate image, allowing a future image-only compatibility release without adding a SAM environment property. First confirm the actual Lambda environment does not override it. Any runtime configuration change would require separate approval/review. Preserve the compatible image digest as the rollback target.
+3. Review mixed invocation handling and drain old in-flight requests before enabling v2 creation. The existing 30-second function timeout/35-second lease relation remains unchanged. The pre-change binary must not receive v2 sessions.
+4. Prebuild backend and frontend before any resource mutation. Review the proposed code-only release/change set: same table, keys, TTL, IAM, capacity, API throttles, bucket and distribution; no additions, replacements or deletions. Existing deployment script performs backend mutation before frontend checks, so run checks first and do not bypass its infrastructure guard.
+5. After explicit authorization, enable v2 creation with compatible rollback available. Perform a bounded new-session workflow, legacy-session continuation, stale-command and owned-lease smoke. No enumeration or migration of other sessions.
+6. Collect operation-level actual consumed capacity and correct workflow outcomes, plus API/Lambda latency/throttle evidence, at unchanged infrastructure settings. Compare equivalent baseline/candidate cohorts. Current approval does not authorize these cloud workflow mutations or cloud benchmarks.
+7. Stop/revert creation mode on unexpected integrity, expiry, quota, hydration or response-size failures. Use the compatible image; retain existing v2 readers until their normal four-hour expiry. Never roll back blindly to the original image or reset/delete sessions to conceal failures.
+
+The current creation flag is a local configuration capability, not proof that an existing deployed environment-variable change is authorized or that a compatible image has already been built. No deployment/rollback commands have been executed.
+
+When the local Docker engine becomes available, these commands build local images only (no push/deploy):
+
+```powershell
+rtk proxy docker build -f sam/Cloud.Dockerfile -t drystock-persistence:candidate .
+rtk proxy docker build -f sam/Compatibility.Cloud.Dockerfile --build-arg CANDIDATE_IMAGE=drystock-persistence:candidate -t drystock-persistence:compat .
+```
+
+Run stateless health/import smoke tests inside both images, and verify compatibility mode creates v1 in an isolated local DynamoDB double. The current code-level compatibility tests already cover v1-creating readers of v2; the image-level checks remain pending. These commands were not executed because the local engine is unavailable.
+
+## Acceptance and submission gates
+
+- Local correctness: passed. Same modeled workflow produces identical API values and independently valid optimization output.
+- Local architectural result: passed. META stays below 1 KiB; immutable results are not rewritten on status transitions; transactions and compatible legacy handling remain.
+- Target runtime/image and real IAM/configuration: pending.
+- Healthy live API and approved smoke/capacity evidence: pending. Live latency/read overhead must meet owner-agreed acceptance limits; slower Moto timings are disclosed, not dismissed as a production speedup.
+- Worst-case response size/history hydration and real concurrent SDK/retry behavior: require bounded live/target-runtime validation.
+- Participant eligibility facts, code/public write-up and <=3-minute video with working public links: owner/submission work still required. Local reports are confidential; curate public evidence.
+- No feature expansion is needed. Prefer the tested bounded slice. Freeze scope now, reserve the final four hours (from November 30, 22:30 IST), and describe local results honestly if live proof remains unavailable. No guarantee of acceptance or winning is implied.

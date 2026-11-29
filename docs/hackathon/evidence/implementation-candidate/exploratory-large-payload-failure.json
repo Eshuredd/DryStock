@@ -1,0 +1,10 @@
+{
+  "evidence_class": "exploratory local Moto replay, not AWS",
+  "scenario": "sample with 200000 synthetic runtime padding bytes",
+  "version": "frozen original store",
+  "failed_operation": "TransactWriteItems",
+  "failed_workflow_stage": "approve",
+  "aws_shaped_error_code": "ValidationException",
+  "local_handler_status": 503,
+  "interpretation": "Exploratory run failed before benchmark artifact completion. Cause not established; cannot infer a live DynamoDB item-size failure. Not included in successful-workflow savings. Main matched matrix uses 0, 65536 and 131072 synthetic padding bytes; split-schema structural tests separately cover 200000 bytes."
+}

@@ -68,9 +68,11 @@ class CapacityMeter:
     def image(self, table, key):
         return self.client.get_item(TableName=table, Key=key, ConsistentRead=True).get('Item', {})
 
-    def record(self, operation, rcu=0, wcu=0, images=(), counter_or_lease=False):
+    def record(self, operation, rcu=0, wcu=0, images=(), counter_or_lease=False, call_id=None):
         self.records.append({'request': self.label, 'operation': operation, 'rcu': rcu, 'wcu': wcu,
-            'item_bytes': [item_bytes(i) for i in images], 'counter_or_lease': counter_or_lease})
+            'item_bytes': [item_bytes(i) for i in images], 'counter_or_lease': counter_or_lease,
+            'call_id': call_id if call_id is not None else len(self.records),
+            'item_types': [i.get('sk', {}).get('S', '').split('#')[0] for i in images]})
 
     def get_item(self, **kwargs):
         result = self.client.get_item(**kwargs)
@@ -112,11 +114,15 @@ class CapacityMeter:
         pairs = []
         for action in kwargs['TransactItems']:
             kind, spec = next(iter(action.items()))
-            assert kind in ('Update', 'Put'), 'Audit must be extended for a different transaction schema'
-            key = spec['Key'] if kind == 'Update' else {k: spec['Item'][k] for k in ('pk', 'sk')}
-            pairs.append((spec['TableName'], key, self.image(spec['TableName'], key)))
+            assert kind in ('Update', 'Put', 'ConditionCheck'), 'Audit must be extended for a different transaction schema'
+            key = spec['Key'] if kind != 'Put' else {k: spec['Item'][k] for k in ('pk', 'sk')}
+            pairs.append((kind, spec['TableName'], key, self.image(spec['TableName'], key)))
         result = self.client.transact_write_items(**kwargs)
-        for table, key, before in pairs:
+        call_id = len(self.records)
+        for kind, table, key, before in pairs:
             after = self.image(table, key)
-            self.record('TransactWriteItems', wcu=write_units(before, after, True), images=[before, after])
+            if kind == 'ConditionCheck':
+                self.record('TransactWriteItems:ConditionCheck', rcu=2 * max(1, math.ceil(item_bytes(before) / 4096)), images=[before], call_id=call_id)
+            else:
+                self.record('TransactWriteItems', wcu=write_units(before, after, True), images=[before, after], call_id=call_id)
         return result

@@ -35,7 +35,8 @@ def trace_workflow(rounds):
             KeySchema=[{'AttributeName': 'pk', 'KeyType': 'HASH'}, {'AttributeName': 'sk', 'KeyType': 'RANGE'}],
             BillingMode='PROVISIONED', ProvisionedThroughput={'ReadCapacityUnits': 5, 'WriteCapacityUnits': 5})
         meter = CapacityMeter(client)
-        store = DynamoStore(meter, 'local-capacity-audit', clock=lambda: 100000)
+        # Historical reproduction deliberately retains the legacy session layout.
+        store = DynamoStore(meter, 'local-capacity-audit', clock=lambda: 100000, new_session_schema=1)
         requests = []
         def request(label, path, token='', body=None, method='POST'):
             meter.label = label

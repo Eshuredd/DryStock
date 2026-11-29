@@ -1,0 +1,51 @@
+{
+  "evidence_class": "live read-only AWS authorization probe",
+  "return_value": [
+    {
+      "service": "lambda",
+      "operation": "GetFunctionConfiguration",
+      "status": "AccessDeniedException",
+      "identity_allow_missing": true
+    },
+    {
+      "service": "lambda",
+      "operation": "GetPolicy",
+      "status": "AccessDeniedException",
+      "identity_allow_missing": true
+    },
+    {
+      "service": "logs",
+      "operation": "DescribeLogStreams",
+      "status": "AccessDeniedException",
+      "identity_allow_missing": true
+    },
+    {
+      "service": "freetier",
+      "operation": "GetAccountPlanState",
+      "status": "AccessDeniedException",
+      "identity_allow_missing": true
+    }
+  ],
+  "api_calls": [
+    {
+      "service": "lambda",
+      "operation": "GetFunctionConfiguration",
+      "status": "error"
+    },
+    {
+      "service": "lambda",
+      "operation": "GetPolicy",
+      "status": "error"
+    },
+    {
+      "service": "logs",
+      "operation": "DescribeLogStreams",
+      "status": "error"
+    },
+    {
+      "service": "freetier",
+      "operation": "GetAccountPlanState",
+      "status": "error"
+    }
+  ]
+}

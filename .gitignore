@@ -1,5 +1,6 @@
 .venv/
 __pycache__/
+*.py[cod]
 .pytest_cache/
 *.sqlite3
 *.sqlite3-*
@@ -15,5 +16,8 @@ frontend/*.tsbuildinfo
 sam/__pycache__/
 .dependency-resolution/
 frontend/out/
-docs/
+# Keep unrelated local design/audit artifacts ignored while versioning hackathon reports
+# and the baseline, test, benchmark, and official-review evidence they require.
+/docs/*
+!/docs/hackathon/
 demo-video/

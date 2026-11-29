@@ -37,8 +37,14 @@ def session_key(token):
 
 
 class DynamoStore:
-    def __init__(self, client, table, clock=time.time, ttl=14400):
+    RESULT_FIELDS = ('plan', 'comparisons', 'scenario', 'execution')
+
+    def __init__(self, client, table, clock=time.time, ttl=14400, new_session_schema=2):
         self.client, self.table, self.clock, self.ttl = client, table, clock, ttl
+        if new_session_schema not in (1, 2):
+            raise ValueError('Unsupported session schema')
+        # This flag affects creation only. Existing sessions select their own schema.
+        self.new_session_schema = new_session_schema
 
     def key(self, pk, sk='STATE'):
         return {'pk': {'S': pk}, 'sk': {'S': sk}}
@@ -65,9 +71,19 @@ class DynamoStore:
         state = {'scenario': sample().model_dump(), 'revision': 0, 'latest': None, 'events': [],
                  'scenario_epoch': 0, 'input_source': 'sample',
                  'compute_backend': 'aws', 'persistence': 'dynamodb', 'expires_at': expires}
-        self.client.put_item(TableName=self.table, Item={**self.key(pk), 'version': {'N': '0'},
+        item = {**self.key(pk), 'version': {'N': '0'},
             'expiresAt': {'N': str(expires)}, 'requests': {'N': '0'}, 'computes': {'N': '0'},
-            'data': {'S': encoded(state)}}, ConditionExpression='attribute_not_exists(pk)')
+            'data': {'S': encoded(state)}}
+        if self.new_session_schema == 1:
+            self.client.put_item(TableName=self.table, Item=item, ConditionExpression='attribute_not_exists(pk)')
+        else:
+            control = {**self.key(pk, 'META'), 'expiresAt': item['expiresAt'],
+                       'requests': item.pop('requests'), 'computes': item.pop('computes'),
+                       'schema': {'N': '2'}, 'stateVersion': {'N': '0'}}
+            item['schema'] = {'N': '2'}
+            self.client.transact_write_items(TransactItems=[{'Put': {'TableName': self.table,
+                'Item': row, 'ConditionExpression': 'attribute_not_exists(pk)'}} for row in (item, control)],
+                ClientRequestToken=uuid4().hex)
         return {'token': token, 'expires_at': expires}
 
     def load(self, token, charge=True):
@@ -75,38 +91,94 @@ class DynamoStore:
         item = self.client.get_item(TableName=self.table, Key=self.key(pk), ConsistentRead=True).get('Item')
         if not item or int(item['expiresAt']['N']) <= self.clock():
             raise SessionExpired('Demo session is missing or expired')
+        schema = int(item.get('schema', {'N': '1'})['N'])
+        if schema not in (1, 2):
+            raise RuntimeError('Unsupported stored session schema')
+        control_key = self.key(pk, 'META') if schema == 2 else self.key(pk)
         if charge:
             try:
-                self.client.update_item(TableName=self.table, Key=self.key(pk),
+                self.client.update_item(TableName=self.table, Key=control_key,
                     UpdateExpression='ADD requests :one',
                     ConditionExpression='expiresAt > :now AND requests < :limit',
                     ExpressionAttributeValues={':one': {'N': '1'}, ':now': {'N': str(int(self.clock()))},
                                                ':limit': {'N': '300'}})
             except ClientError as exc:
                 if exc.response['Error']['Code'] == 'ConditionalCheckFailedException':
+                    control = self.client.get_item(TableName=self.table, Key=control_key,
+                        ConsistentRead=True).get('Item')
+                    if not control or int(control['expiresAt']['N']) <= self.clock():
+                        raise SessionExpired('Demo session is missing or expired') from None
                     raise QuotaExceeded('Session request quota reached; start a new demo later') from None
                 raise
-        return {'pk': pk, 'version': int(item['version']['N']), 'state': json.loads(item['data']['S']),
-                'plan_key': item.get('planKey', {}).get('S', '')}
+        elif schema == 2:
+            control = self.client.get_item(TableName=self.table, Key=control_key, ConsistentRead=True).get('Item')
+            if not control or int(control['expiresAt']['N']) <= self.clock():
+                raise SessionExpired('Demo session is missing or expired')
+        state = json.loads(item['data']['S'])
+        loaded = {'pk': pk, 'version': int(item['version']['N']), 'state': state,
+                  'plan_key': item.get('planKey', {}).get('S', ''), 'schema': schema,
+                  'result_key': item.get('resultKey', {}).get('S', '')}
+        if schema == 2 and state['latest']:
+            payload = self.result_payload(pk, loaded['result_key'], state['expires_at'])
+            state['latest'].update(payload)
+            loaded['result_payload'] = payload
+        return loaded
+
+    def result_payload(self, pk, result_key, expires):
+        # The key comes only from a committed record in this session partition.
+        if not re.fullmatch(r'RESULT#[a-f0-9]{12}', result_key):
+            raise RuntimeError('Missing immutable result reference')
+        item = self.client.get_item(TableName=self.table, Key=self.key(pk, result_key),
+                                    ConsistentRead=True).get('Item')
+        if not item or int(item['expiresAt']['N']) != expires or expires <= self.clock():
+            raise RuntimeError('Missing or expired immutable result')
+        payload = json.loads(item['data']['S'])
+        if set(payload) != set(self.RESULT_FIELDS):
+            raise RuntimeError('Invalid immutable result')
+        return payload
+
+    def plan_metadata(self, plan):
+        return {key: value for key, value in plan.items() if key not in self.RESULT_FIELDS}
+
+    def control_key(self, loaded):
+        return self.key(loaded['pk'], 'META' if loaded['schema'] == 2 else 'STATE')
 
     def compute_lease(self, loaded):
         now = int(self.clock())
+        owner = uuid4().hex
         try:
-            self.client.update_item(TableName=self.table, Key=self.key(loaded['pk']),
-                UpdateExpression='SET leaseUntil = :lease ADD computes :one',
+            self.client.update_item(TableName=self.table, Key=self.control_key(loaded),
+                UpdateExpression='SET leaseUntil = :lease, leaseOwner = :owner ADD computes :one',
                 ConditionExpression='expiresAt > :now AND computes < :limit AND (attribute_not_exists(leaseUntil) OR leaseUntil <= :now)',
                 ExpressionAttributeValues={':now': {'N': str(now)}, ':lease': {'N': str(now + 35)},
-                    ':one': {'N': '1'}, ':limit': {'N': '20'}})
+                    ':one': {'N': '1'}, ':limit': {'N': '20'}, ':owner': {'S': owner}})
         except ClientError as exc:
             if exc.response['Error']['Code'] == 'ConditionalCheckFailedException':
                 raise QuotaExceeded('Demo already computing, expired, or optimisation quota reached') from None
             raise
-        # Failed attempts also consume quota; a timed-out lease expires automatically.
-        self.global_quota('compute', 200, 86400)
+        loaded['lease_owner'] = owner
+        # Failed attempts still consume local quota, but must not strand the owned lease.
+        try:
+            self.global_quota('compute', 200, 86400)
+        except Exception:
+            try:
+                self.release_lease(loaded)
+            except Exception:
+                pass  # A failed cleanup still has the existing 35-second expiry.
+            raise
 
     def release_lease(self, loaded):
-        self.client.update_item(TableName=self.table, Key=self.key(loaded['pk']),
-            UpdateExpression='REMOVE leaseUntil', ConditionExpression='attribute_exists(pk)')
+        owner = loaded.get('lease_owner')
+        if not owner:
+            return
+        try:
+            self.client.update_item(TableName=self.table, Key=self.control_key(loaded),
+                UpdateExpression='REMOVE leaseUntil, leaseOwner',
+                ConditionExpression='attribute_exists(pk) AND leaseOwner = :owner',
+                ExpressionAttributeValues={':owner': {'S': owner}})
+        except ClientError as exc:
+            if exc.response['Error']['Code'] != 'ConditionalCheckFailedException':
+                raise
 
     def check(self, loaded, revision):
         if revision != loaded['state']['revision']:
@@ -126,21 +198,55 @@ class DynamoStore:
         if len(encoded(state).encode()) > 300000:
             raise ValueError('Demo state exceeds its storage limit')
         plan_key = loaded['plan_key']
+        split = loaded['schema'] == 2
+        result_key = loaded.get('result_key', '')
         writes = []
         if new_plan or state['latest'] is None:
             if loaded['state']['latest']:
                 old = copy.deepcopy(loaded['state']['latest'])
                 old['state'] = 'superseded'
-                writes.append(self.plan_put(pk, plan_key, old, state['expires_at']))
+                writes.append(self.plan_put(pk, plan_key, old, state['expires_at'],
+                                            result_key=result_key if split else None))
             plan_key = f"PLAN#{version + 1:012d}#{state['latest']['id']}" if new_plan else ''
+            if split:
+                result_key = f"RESULT#{state['latest']['id']}" if new_plan else ''
+        if split and new_plan:
+            payload = {key: state['latest'][key] for key in self.RESULT_FIELDS}
+            writes.append({'Put': {'TableName': self.table, 'Item': {**self.key(pk, result_key),
+                'expiresAt': {'N': str(state['expires_at'])}, 'data': {'S': encoded(payload)}},
+                'ConditionExpression': 'attribute_not_exists(pk)'}})
         if state['latest']:
-            writes.append(self.plan_put(pk, plan_key, state['latest'], state['expires_at']))
+            writes.append(self.plan_put(pk, plan_key, state['latest'], state['expires_at'],
+                                        result_key=result_key if split else None))
+        persisted = copy.deepcopy(state)
+        if split and persisted['latest']:
+            persisted['latest'] = self.plan_metadata(persisted['latest'])
+        values = {':data': {'S': encoded(persisted)}, ':next': {'N': str(version + 1)},
+                  ':previous': {'N': str(version)}, ':now': {'N': str(int(self.clock()))}, ':plan': {'S': plan_key}}
+        expression = 'SET #data = :data, #version = :next, planKey = :plan'
+        condition = '#version = :previous AND expiresAt > :now'
+        if split:
+            expression += ', resultKey = :result'
+            values[':result'] = {'S': result_key}
+            control_condition = 'attribute_exists(pk) AND expiresAt > :now AND stateVersion = :previous'
+            control_values = {':now': values[':now'], ':previous': values[':previous'], ':next': values[':next']}
+            if loaded.get('lease_owner'):
+                control_condition += ' AND leaseOwner = :owner AND leaseUntil > :now'
+                control_values[':owner'] = {'S': loaded['lease_owner']}
+            # Advance the matching control version atomically. UpdateItem is
+            # already in the runtime policy; a standalone ConditionCheck would
+            # require the additional ConditionCheckItem IAM action.
+            writes.append({'Update': {'TableName': self.table, 'Key': self.control_key(loaded),
+                'UpdateExpression': 'SET stateVersion = :next', 'ConditionExpression': control_condition,
+                'ExpressionAttributeValues': control_values}})
+        elif loaded.get('lease_owner'):
+            condition += ' AND leaseOwner = :owner AND leaseUntil > :now'
+            values[':owner'] = {'S': loaded['lease_owner']}
         writes.insert(0, {'Update': {'TableName': self.table, 'Key': self.key(pk),
-            'UpdateExpression': 'SET #data = :data, #version = :next, planKey = :plan',
-            'ConditionExpression': '#version = :previous AND expiresAt > :now',
+            'UpdateExpression': expression,
+            'ConditionExpression': condition,
             'ExpressionAttributeNames': {'#data': 'data', '#version': 'version'},
-            'ExpressionAttributeValues': {':data': {'S': encoded(state)}, ':next': {'N': str(version + 1)},
-                ':previous': {'N': str(version)}, ':now': {'N': str(int(self.clock()))}, ':plan': {'S': plan_key}}}})
+            'ExpressionAttributeValues': values}})
         try:
             self.client.transact_write_items(TransactItems=writes, ClientRequestToken=uuid4().hex)
         except ClientError as exc:
@@ -153,9 +259,12 @@ class DynamoStore:
             raise
         return state
 
-    def plan_put(self, pk, sk, plan, expires):
-        return {'Put': {'TableName': self.table, 'Item': {**self.key(pk, sk),
-                'expiresAt': {'N': str(expires)}, 'data': {'S': encoded(plan)}}}}
+    def plan_put(self, pk, sk, plan, expires, *, result_key=None):
+        item = {**self.key(pk, sk), 'expiresAt': {'N': str(expires)},
+                'data': {'S': encoded(self.plan_metadata(plan) if result_key is not None else plan)}}
+        if result_key is not None:
+            item.update(schema={'N': '2'}, resultKey={'S': result_key})
+        return {'Put': {'TableName': self.table, 'Item': item}}
 
     def save_plan(self, loaded, revision, result):
         scenario = self.check(loaded, revision)
@@ -232,4 +341,16 @@ class DynamoStore:
             KeyConditionExpression='pk = :pk AND begins_with(sk, :prefix)',
             ExpressionAttributeValues={':pk': {'S': loaded['pk']}, ':prefix': {'S': 'PLAN#'}},
             ScanIndexForward=False, Limit=30).get('Items', [])
-        return [json.loads(row['data']['S']) for row in rows if int(row['expiresAt']['N']) > self.clock()]
+        plans = []
+        for row in rows:
+            expires = int(row['expiresAt']['N'])
+            if expires <= self.clock():
+                continue
+            plan = json.loads(row['data']['S'])
+            if int(row.get('schema', {'N': '1'})['N']) == 2:
+                result_key = row.get('resultKey', {}).get('S', '')
+                # Reuse only this request's strongly read immutable payload, never mutable authority.
+                payload = loaded.get('result_payload') if result_key == loaded.get('result_key') else None
+                plan.update(payload if payload is not None else self.result_payload(loaded['pk'], result_key, expires))
+            plans.append(plan)
+        return plans

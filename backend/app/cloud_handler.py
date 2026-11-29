@@ -37,7 +37,8 @@ def get_store():
         table = os.environ.get('DRYSTOCK_TABLE')
         if not table:
             raise RuntimeError('Missing cloud table configuration')
-        _store = DynamoStore(boto3.client('dynamodb'), table)
+        _store = DynamoStore(boto3.client('dynamodb'), table,
+                            new_session_schema=int(os.environ.get('DRYSTOCK_SESSION_SCHEMA', '2')))
     return _store
 
 

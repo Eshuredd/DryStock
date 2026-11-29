@@ -1,0 +1,11 @@
+{
+  "command": [
+    "npm.cmd",
+    "run",
+    "lint"
+  ],
+  "cwd": "frontend",
+  "exit_code": 0,
+  "finished_utc": "2026-11-29T15:23:12.593967+00:00",
+  "seconds": 9.60020529999747
+}

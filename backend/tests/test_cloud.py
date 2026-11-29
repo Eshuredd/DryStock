@@ -15,8 +15,8 @@ from app.scenarios import sample
 from botocore.exceptions import ClientError
 
 
-@pytest.fixture
-def cloud(monkeypatch):
+@pytest.fixture(params=[1, 2], ids=['legacy', 'split'])
+def cloud(monkeypatch, request):
     with mock_aws():
         client = boto3.client('dynamodb', region_name='ap-south-1')
         client.create_table(TableName='drystock-test',
@@ -24,7 +24,7 @@ def cloud(monkeypatch):
             KeySchema=[{'AttributeName': 'pk', 'KeyType': 'HASH'}, {'AttributeName': 'sk', 'KeyType': 'RANGE'}],
             BillingMode='PROVISIONED', ProvisionedThroughput={'ReadCapacityUnits': 5, 'WriteCapacityUnits': 5})
         clock = [100000]
-        store = DynamoStore(client, 'drystock-test', clock=lambda: clock[0])
+        store = DynamoStore(client, 'drystock-test', clock=lambda: clock[0], new_session_schema=request.param)
         monkeypatch.setattr(cloud_handler, '_store', store)
         monkeypatch.setenv('DRYSTOCK_ORIGIN', 'https://example.cloudfront.net')
         yield store, clock
@@ -193,7 +193,7 @@ def test_compute_failure_leaves_existing_state(cloud, monkeypatch):
     monkeypatch.setattr(cloud_handler, 'execute', fail)
     assert call('/api/plans', token, {'revision': 0})[0] == 503
     assert store.load(token)['state']['latest'] is None
-    assert 'leaseUntil' not in store.client.get_item(TableName=store.table, Key=store.key(session_key(token)))['Item']
+    assert 'leaseUntil' not in store.client.get_item(TableName=store.table, Key=store.control_key(store.load(token)))['Item']
 
 
 def test_request_size_cors_and_no_public_scenario_upload(cloud):
@@ -252,7 +252,7 @@ def test_quota_and_concurrent_compute_guard(cloud):
     with pytest.raises(QuotaExceeded):
         store.compute_lease(loaded)
     store.release_lease(loaded)
-    store.client.update_item(TableName=store.table, Key=store.key(loaded['pk']),
+    store.client.update_item(TableName=store.table, Key=store.control_key(loaded),
         UpdateExpression='SET requests = :n', ExpressionAttributeValues={':n': {'N': '300'}})
     assert call('/api/state', token, method='GET')[0] == 429
 

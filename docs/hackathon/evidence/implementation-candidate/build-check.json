@@ -1,0 +1,11 @@
+{
+  "command": [
+    "npm.cmd",
+    "run",
+    "build"
+  ],
+  "cwd": "frontend",
+  "exit_code": 0,
+  "finished_utc": "2026-11-29T15:25:09.940546+00:00",
+  "seconds": 5.462661900004605
+}

@@ -1,0 +1,314 @@
+
+> drystock-frontend@0.1.0 test
+> node --test test/*.test.mjs
+
+TAP version 13
+# Subtest: local requests create an isolated per-tab session using only the relative proxy
+ok 1 - local requests create an isolated per-tab session using only the relative proxy
+  ---
+  duration_ms: 20.6625
+  type: 'test'
+  ...
+# Subtest: local and cloud capabilities use separate storage keys
+ok 2 - local and cloud capabilities use separate storage keys
+  ---
+  duration_ms: 1.266
+  type: 'test'
+  ...
+# Subtest: cloud session creation is shared across simultaneous first requests
+ok 3 - cloud session creation is shared across simultaneous first requests
+  ---
+  duration_ms: 1.2209
+  type: 'test'
+  ...
+# Subtest: reload uses retained per-tab token rather than making another session
+ok 4 - reload uses retained per-tab token rather than making another session
+  ---
+  duration_ms: 1.5473
+  type: 'test'
+  ...
+# Subtest: expired GET session is safely recreated once
+ok 5 - expired GET session is safely recreated once
+  ---
+  duration_ms: 1.8369
+  type: 'test'
+  ...
+# Subtest: expired mutation is never replayed into a new session
+ok 6 - expired mutation is never replayed into a new session
+  ---
+  duration_ms: 0.9025
+  type: 'test'
+  ...
+# Subtest: API client rejects arbitrary external paths
+ok 7 - API client rejects arbitrary external paths
+  ---
+  duration_ms: 1.3397
+  type: 'test'
+  ...
+# Subtest: reset waits for authoritative state and removes completion execution authority
+ok 8 - reset waits for authoritative state and removes completion execution authority
+  ---
+  duration_ms: 7.4337
+  type: 'test'
+  ...
+# Subtest: reset success is not claimed when another client changes the acknowledged scenario
+ok 9 - reset success is not claimed when another client changes the acknowledged scenario
+  ---
+  duration_ms: 0.4902
+  type: 'test'
+  ...
+# Subtest: late approval reconciles different plan IDs at the same yard revision
+ok 10 - late approval reconciles different plan IDs at the same yard revision
+  ---
+  duration_ms: 0.3581
+  type: 'test'
+  ...
+# Subtest: late approval reconciles different plan IDs at a changed yard revision
+ok 11 - late approval reconciles different plan IDs at a changed yard revision
+  ---
+  duration_ms: 0.2536
+  type: 'test'
+  ...
+# Subtest: normal approval remains gated until authoritative GET completes
+ok 12 - normal approval remains gated until authoritative GET completes
+  ---
+  duration_ms: 1.519
+  type: 'test'
+  ...
+# Subtest: overlapping reads resolving out of order keep the newest accepted plan
+ok 13 - overlapping reads resolving out of order keep the newest accepted plan
+  ---
+  duration_ms: 0.4053
+  type: 'test'
+  ...
+# Subtest: known revision conflict immediately gates cached execution and recovers replacement
+ok 14 - known revision conflict immediately gates cached execution and recovers replacement
+  ---
+  duration_ms: 0.9488
+  type: 'test'
+  ...
+# Subtest: known plan-identity conflict immediately gates cached execution and recovers replacement
+ok 15 - known plan-identity conflict immediately gates cached execution and recovers replacement
+  ---
+  duration_ms: 0.765
+  type: 'test'
+  ...
+# Subtest: failed reconciliation retains disabled stale work; successful refresh replaces obsolete guidance
+ok 16 - failed reconciliation retains disabled stale work; successful refresh replaces obsolete guidance
+  ---
+  duration_ms: 1.0984
+  type: 'test'
+  ...
+# Subtest: a lost approval acknowledgement reconciles committed authority without replay or invented response success
+ok 17 - a lost approval acknowledgement reconciles committed authority without replay or invented response success
+  ---
+  duration_ms: 0.9917
+  type: 'test'
+  ...
+# Subtest: lost completion response retains confirmed simulated work without replay
+ok 18 - lost completion response retains confirmed simulated work without replay
+  ---
+  duration_ms: 0.4425
+  type: 'test'
+  ...
+# Subtest: normal completion binds feedback to its original operation and accepted new revision
+ok 19 - normal completion binds feedback to its original operation and accepted new revision
+  ---
+  duration_ms: 0.3229
+  type: 'test'
+  ...
+# Subtest: double activation sends one mutation and an unmounted acknowledgement cannot update state
+ok 20 - double activation sends one mutation and an unmounted acknowledgement cannot update state
+  ---
+  duration_ms: 0.2463
+  type: 'test'
+  ...
+# Subtest: a previous mount read cannot replace the new mount state even when cancellation is ignored
+ok 21 - a previous mount read cannot replace the new mount state even when cancellation is ignored
+  ---
+  duration_ms: 1.8111
+  type: 'test'
+  ...
+# Subtest: background return coalesces reads and suspension cannot strand an acknowledged mutation
+ok 22 - background return coalesces reads and suspension cannot strand an acknowledged mutation
+  ---
+  duration_ms: 1.0949
+  type: 'test'
+  ...
+# Subtest: a gateway error after commit is ambiguous rather than a confirmed rejection
+ok 23 - a gateway error after commit is ambiguous rather than a confirmed rejection
+  ---
+  duration_ms: 0.5231
+  type: 'test'
+  ...
+# Subtest: permission rejection remains explicit and never shows approval success
+ok 24 - permission rejection remains explicit and never shows approval success
+  ---
+  duration_ms: 0.2347
+  type: 'test'
+  ...
+# Subtest: approval acknowledgement identity must match its originating plan before success
+ok 25 - approval acknowledgement identity must match its originating plan before success
+  ---
+  duration_ms: 0.2664
+  type: 'test'
+  ...
+# Subtest: acknowledged approval with failed reconciliation cannot enable cached work or replay
+ok 26 - acknowledged approval with failed reconciliation cannot enable cached work or replay
+  ---
+  duration_ms: 0.4269
+  type: 'test'
+  ...
+# Subtest: an older approved read cannot recover authority after the newest read fails
+ok 27 - an older approved read cannot recover authority after the newest read fails
+  ---
+  duration_ms: 0.2598
+  type: 'test'
+  ...
+# Subtest: lost zero-action approval acknowledgement does not imply available simulated work
+ok 28 - lost zero-action approval acknowledgement does not imply available simulated work
+  ---
+  duration_ms: 0.5486
+  type: 'test'
+  ...
+# Subtest: unchanged sample passes custom form validation
+ok 29 - unchanged sample passes custom form validation
+  ---
+  duration_ms: 2.6473
+  type: 'test'
+  ...
+# Subtest: empty editor prompts for material description and worker name
+ok 30 - empty editor prompts for material description and worker name
+  ---
+  duration_ms: 0.4221
+  type: 'test'
+  ...
+# Subtest: money, timing and resource compatibility errors point to fields
+ok 31 - money, timing and resource compatibility errors point to fields
+  ---
+  duration_ms: 15.4693
+  type: 'test'
+  ...
+# Subtest: limits, duplicate identifiers, codes and request size are validated
+ok 32 - limits, duplicate identifiers, codes and request size are validated
+  ---
+  duration_ms: 1.3076
+  type: 'test'
+  ...
+# Subtest: custom scenario can have no crew or equipment; leaving exposed remains feasible
+ok 33 - custom scenario can have no crew or equipment; leaving exposed remains feasible
+  ---
+  duration_ms: 0.5151
+  type: 'test'
+  ...
+# Subtest: generated IDs do not collide and comma codes preserve explicit skills
+ok 34 - generated IDs do not collide and comma codes preserve explicit skills
+  ---
+  duration_ms: 0.31
+  type: 'test'
+  ...
+# Subtest: scenario generations exclude prior results even after reset audit leaves the latest-30 window
+ok 35 - scenario generations exclude prior results even after reset audit leaves the latest-30 window
+  ---
+  duration_ms: 1.4593
+  type: 'test'
+  ...
+# Subtest: condition edits honor the custom safety buffer
+ok 36 - condition edits honor the custom safety buffer
+  ---
+  duration_ms: 0.4001
+  type: 'test'
+  ...
+# Subtest: workflow follows generation, approval, completion, disruption and revised approval
+ok 37 - workflow follows generation, approval, completion, disruption and revised approval
+  ---
+  duration_ms: 9.1632
+  type: 'test'
+  ...
+# Subtest: reset and ordinary completion do not create a disruption summary
+ok 38 - reset and ordinary completion do not create a disruption summary
+  ---
+  duration_ms: 0.3326
+  type: 'test'
+  ...
+# Subtest: before/after totals compare retained plus pending, without duplicate completion
+ok 39 - before/after totals compare retained plus pending, without duplicate completion
+  ---
+  duration_ms: 0.4953
+  type: 'test'
+  ...
+# Subtest: allocation explanations use crew names
+ok 40 - allocation explanations use crew names
+  ---
+  duration_ms: 0.3582
+  type: 'test'
+  ...
+# Subtest: desktop and mobile completion controls stay gated until approval
+ok 41 - desktop and mobile completion controls stay gated until approval
+  ---
+  duration_ms: 20.3387
+  type: 'test'
+  ...
+# Subtest: comparison verdict precedes table and preserves tie/better-baseline cases
+ok 42 - comparison verdict precedes table and preserves tie/better-baseline cases
+  ---
+  duration_ms: 9.4551
+  type: 'test'
+  ...
+# Subtest: comparison uses strongest matching residual and retains completed benefit equally
+ok 43 - comparison uses strongest matching residual and retains completed benefit equally
+  ---
+  duration_ms: 0.5134
+  type: 'test'
+  ...
+# Subtest: comparison handles zero, equality, worse, missing and invalid estimates honestly
+ok 44 - comparison handles zero, equality, worse, missing and invalid estimates honestly
+  ---
+  duration_ms: 2.6112
+  type: 'test'
+  ...
+# Subtest: schedule uses real windows, named tools and a separate simulated completion status
+ok 45 - schedule uses real windows, named tools and a separate simulated completion status
+  ---
+  duration_ms: 2.1432
+  type: 'test'
+  ...
+# Subtest: numeric drafts reject empty, fractional and out-of-range inputs before mutation
+ok 46 - numeric drafts reject empty, fractional and out-of-range inputs before mutation
+  ---
+  duration_ms: 0.2652
+  type: 'test'
+  ...
+# Subtest: view URLs are public allowlisted parameters and parse safely
+ok 47 - view URLs are public allowlisted parameters and parse safely
+  ---
+  duration_ms: 0.4896
+  type: 'test'
+  ...
+# Subtest: mobile lot identity and simulated status share a card; search retains details
+ok 48 - mobile lot identity and simulated status share a card; search retains details
+  ---
+  duration_ms: 3.5697
+  type: 'test'
+  ...
+# Subtest: zero-action explanation states only supported causes
+ok 49 - zero-action explanation states only supported causes
+  ---
+  duration_ms: 0.2683
+  type: 'test'
+  ...
+# Subtest: approval belongs after assignments; historical snapshots have no mutation controls
+ok 50 - approval belongs after assignments; historical snapshots have no mutation controls
+  ---
+  duration_ms: 9.861
+  type: 'test'
+  ...
+1..50
+# tests 50
+# suites 0
+# pass 50
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 899.3079

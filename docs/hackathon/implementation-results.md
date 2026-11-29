@@ -1,0 +1,70 @@
+# DynamoDB persistence implementation results
+
+November 29, 2026. Local implementation and tests are complete. **Nothing was deployed, committed or pushed. No IAM, infrastructure, billing mode or capacity was changed.**
+
+## Delivered behavior
+
+New sessions use the existing table with four record types in the same hashed session partition:
+
+| Record | Contents | Write behavior |
+|---|---|---|
+| STATE | Current scenario, revision, epoch, newest 30 events, current plan lifecycle metadata, internal version and result pointer | CAS update in each workflow transaction |
+| META | Request/compute counters, expiry, schema, matching stateVersion and owned 35-second lease | Conditional admissions; transactional version advance |
+| RESULT#planId | Validated plan, three baselines, original scenario and execution metadata | Conditional creation once, atomically with publication |
+| PLAN#ordered-version#planId | Creation/epoch, mutable status/revision and result pointer | Atomic history/lifecycle updates, without result rewrites |
+
+Shared QUOTA rows retain their previous semantics. All session records carry the same four-hour expiresAt; application admission and commits enforce expiry independently of asynchronous TTL deletion. APIs still return the original fully hydrated state/history shape. No optimizer or frontend application code changed.
+
+The existing internal CAS version remains separate from the business revision. Every v2 transaction conditionally advances both STATE.version and META.stateVersion. Generation additionally checks the owned, unexpired lease when the handler acquired one. Old owners cannot publish late results or clear a replacement lease. Failed shared compute admission still consumes the existing per-session compute charge, but cleanup now releases only its own lease.
+
+Immutable publication remains **inside** TransactWriteItems. A failed transaction exposes no RESULT, history, supersession, event or current-state change. Current-plan status remains in the mutable snapshot, not in RESULT. Strongly reading STATE then its immutable RESULT produces one coherent snapshot even if another command changes STATE between those reads. History reuses only this request's already-read immutable payload, never mutable authority.
+
+## Checkpoint and scope decision
+
+The control-only checkpoint passed 143 backend cases, including both storage layouts. Its source and test output are preserved under `evidence/implementation-candidate/control-slice-*`.
+
+The checkpoint supported extending the slice to immutable results. Full separate SCENARIO/HEAD/AUDIT normalization was deliberately deferred: it adds migration, pointer consistency and rollback surface without being necessary to prove the selected improvement before the deadline. Mutable scenarios and bounded events remain embedded in STATE and are still rewritten. This is the approved bounded extension, not a claim of complete normalization or constant-sized business transitions.
+
+A standalone META ConditionCheck was evaluated and rejected because it needs an additional IAM action absent from the repository runtime policy reference. The final design uses an atomic conditional META.stateVersion Update, retaining the existing GetItem/PutItem/UpdateItem/Query action set. This costs two modeled WU per transition; it is included in final measurements. Actual deployed runtime policy remains unverified.
+
+## Compatibility and safeguards
+
+- Existing unmarked sessions are read and written as legacy v1, with no migration, scans, counter reset or changed session expiry.
+- `DRYSTOCK_SESSION_SCHEMA=1` selects legacy creation only; the same new code still reads and writes existing v2 sessions. Default creation is v2. Invalid flag values fail initialization.
+- A v2 session missing META fails closed; it never falls back to legacy counters. Missing immutable results return sanitized unavailability and cannot be approved.
+- The existing 300-request, 20-compute, 100-session/hour and 200-compute/day limits retain their meanings. Reset/scenario replacement do not replenish them.
+- Business validation, active plan/epoch rules, independent result validation, transaction error distinctions, capability isolation and frontend authoritative reconciliation remain intact.
+- The old pre-implementation image is **not** a safe rollback target after v2 sessions exist. Use a tested compatibility image of the new reader with legacy creation, as detailed in deployment readiness.
+
+## Verification
+
+| Check | Result | Evidence |
+|---|---|---|
+| Pre-edit backend suite | 118 passed | evidence/implementation-baseline/backend-tests.txt |
+| Pre-edit frontend suite | 50 passed | evidence/implementation-baseline/frontend-tests.txt |
+| Control-only checkpoint | 143 passed | evidence/implementation-candidate/control-slice-tests.txt |
+| Final backend suite | 184 passed, 13 skipped | evidence/implementation-candidate/backend-tests.txt |
+| Final frontend suite | 50 passed | evidence/implementation-candidate/frontend-tests.txt |
+| Typecheck / lint / production frontend build | All passed | Corresponding *-check.json and *-tests.txt files |
+| Git whitespace check | Passed | Final local validation |
+| Official review archive / root ledger hashes | Verified / unchanged | evidence/implementation-candidate/verification-manifest.json |
+
+All 13 skips select v2-only structural checks out of the legacy fixture, not missing dependencies. Existing cloud contracts are now exercised against both schemas. One existing FastAPI/Starlette test-client deprecation warning remains.
+
+New tests cover same-version concurrent approve/complete/reset/disrupt/generate, generation versus reset, stale revision/version rejection, expired/replaced lease ownership and publication fencing, final request admission, unchanged quota charges, shared quota rejection cleanup, lost commit acknowledgment, actual transaction rollback of new history/results and old supersession, missing controls/results, hydration during a concurrent reset, mixed creation modes, 20-generation quota/history, expiry and large payloads. Existing tests retain isolation, custom scenarios, validator failures and frontend authority/reconciliation coverage.
+
+Moto concurrency tests explicitly serialize the mock's atomic storage operation while releasing two callers holding the same version together. This models the AWS atomicity contract; it does not establish real distributed transaction-conflict, timeout or retry behavior.
+
+## Measured outcome
+
+The sample matched local workflow uses **851 -> 238 modeled WU (72.03% lower)** and **116 -> 109 modeled RU**. Across the matched matrix write reductions range from 54.84% to 88.40%, including explicitly synthetic size cases. Creation costs more, small-custom reads rise 16.67%, API storage calls rise 64 -> 82, and local Moto timings are slower. See [complete results and raw evidence](benchmark-results.md). No live AWS capacity, cost or speed improvement is claimed.
+
+## Source and provenance
+
+Primary code: `backend/app/dynamo.py:42` (schema selection), `:67` (atomic creation), `:89` (admission/hydration), `:127` (immutable reads), `:146` (owned leases), `:195` (transaction/CAS), `:262` (history metadata), `:269` (unchanged independent validation), `:339` (history hydration). Handler creation flag: `backend/app/cloud_handler.py:34`. Meaningful new coverage: `backend/tests/test_dynamo_split.py:53` onward.
+
+Baseline commit: `fbdaa3825426b9a8ce4b941c8a0ea4e66dff1adc`; tracked application diff was empty at preservation. The manifest records the full initial working tree, including pre-existing untracked toolkit/review files and the new preservation helper. It is not claimed that all untracked files belonged to this implementation.
+
+The original official review is preserved in `evidence/implementation-baseline/official-review.zip`, with per-file SHA-256 values in manifest.json. Its 261 BP evaluations and root ledger remain unchanged. [Official skill invocation provenance](evidence/official-skill-use.md) remains available. Review line references describe the frozen pre-edit source unless explicitly marked as candidate findings.
+
+The ignore rules now allow `docs/hackathon/` reports and supporting evidence, including the preserved review archive; unrelated local documentation remains ignored. These files are visible to Git but have not been staged or committed. A later explicitly approved commit/publication must curate and include the required files; private review evidence must be redacted before publication.

@@ -1,0 +1,25 @@
+{
+  "review_archive_verified": true,
+  "ledger_unchanged": true,
+  "baseline_commit": "fbdaa3825426b9a8ce4b941c8a0ea4e66dff1adc",
+  "candidate_dynamo_matches_measured_hash": true,
+  "head_unchanged": true,
+  "check_exit_codes": {
+    "baseline:backend": 0,
+    "baseline:frontend": 0,
+    "candidate:backend": 0,
+    "candidate:frontend": 0,
+    "candidate:typecheck": 0,
+    "candidate:lint": 0,
+    "candidate:build": 0
+  },
+  "official_review_archive_sha256": "54b3544bf08b7f152cc2b640f522d711fe771d54f3100c8c602fe4b4ed630d4d",
+  "files": {
+    "backend\\app\\dynamo.py": "14ef85dc9a8dc6c1065a3a7a4ef5600ec351b43277afa66345c3d0dd90429b95",
+    "backend\\app\\cloud_handler.py": "ddbcc03e2ad13fe037ee623b6b420bc16fdc665fca5277ba95e9705b40427e77",
+    "backend\\tests\\test_dynamo_split.py": "fe7bfc27a11235ccef842a02f70e96703812aabcf4b4703e746ba22f86c66c4d",
+    "sam\\Compatibility.Cloud.Dockerfile": "1629aef3675a450423407d8a6e3a551be1b477052c3c0e440781e29ab1567b3b",
+    "sam\\hackathon_benchmark.py": "c00609db4b8bd4b88bf26030bd256fee5e84a5a25293d97d699f21032cb24978",
+    "docs\\hackathon\\evidence\\implementation-candidate\\persistence-benchmark.json": "f778154eb30a9fc6fceb5bcd3994879ab1cefdb8ad5ff71b5656deaee0df2735"
+  }
+}

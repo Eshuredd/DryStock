@@ -2,6 +2,10 @@
 
 November 29, 2026. Local implementation and tests are complete. The owner subsequently committed and pushed the implementation/evidence as `618b3e2`; subsequent backend image deployments are recorded below; no further commit/push was performed. **No IAM, infrastructure, billing mode or capacity was changed.** Current image/runtime/health verification is in [deployment readiness](deployment-readiness.md), and public-evidence exposure is documented in [the artifact audit](public-artifact-review.md).
 
+## Narrow local startup correction
+
+Approved lazy solver loading moves only two imports into computation functions. New corrected images passed complete backend suites (188 passed, 13 skipped each) and matched startup/first-computation validation, including v1/v2 persistence without solver imports. Persistence implementation is unchanged. No corrected artifact is published/deployed and no AWS initialization fix or consumed-capacity improvement is established. [Local corrective evidence and gated release plan](lazy-solver-validation.md).
+
 ## Latest recovery checkpoint
 
 Compatibility rollback deployed successfully with nine unchanged resource identities, but its single health request also returned 503. Traffic stopped; current healthy service and candidate v2 workflows remain unverified. Historical original-image logs establish a pre-existing initialization issue; identical release filesystem layers and unchanged solver imports argue against attributing it to persistence optimization. A small deferred-import corrective experiment is recommended pending approval; no application fix or extra image was made. [Recovery evidence](rollback-and-initialization-investigation.md).

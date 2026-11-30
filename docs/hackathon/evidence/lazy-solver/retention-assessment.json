@@ -1,0 +1,59 @@
+{
+  "captured_utc": "2026-11-30T06:57:42.287530+00:00",
+  "live_image_inventory": [
+    {
+      "oldest_first_rank": 1,
+      "digest": "sha256:2d8c7cac7f23c2eef025a9fcbb629e44e2b5addc6dbc87fef4dce55bdd72eed9",
+      "kind": "original",
+      "pushed_at": "2026-10-10T19:00:31.444000+05:30"
+    },
+    {
+      "oldest_first_rank": 2,
+      "digest": "sha256:da5eafc605d095dee0c1c75604848a24e283370307b3d7dc968749d7d5ad5c9e",
+      "kind": "original",
+      "pushed_at": "2026-10-11T10:34:24.010000+05:30"
+    },
+    {
+      "oldest_first_rank": 3,
+      "digest": "sha256:90df6d2f32a6c8c90d7ebc7315fba1dd81991b39f0a05940fb99b7ba2afee41d",
+      "kind": "original",
+      "pushed_at": "2026-10-11T21:31:05.190000+05:30"
+    },
+    {
+      "oldest_first_rank": 4,
+      "digest": "sha256:db2936899d8aabfb9666d9fd4ad54ceb47f9fac7733793698c6139d5dc1be4c1",
+      "kind": "compatibility",
+      "pushed_at": "2026-11-30T00:56:50.421000+05:30"
+    },
+    {
+      "oldest_first_rank": 5,
+      "digest": "sha256:841e73ea3325b0dde292590d7cf6b3510c58a6d6436c543c14c83ab66fdeedaf",
+      "kind": "candidate",
+      "pushed_at": "2026-11-30T00:56:53.236000+05:30"
+    }
+  ],
+  "image_count": 5,
+  "policy_evidence": "Owner-attested keep-five, any tag status, expire excess; direct policy read was previously denied and was not retried",
+  "projection_assumptions": "No other pushes, policy changes, archive/restore events or manifest references affecting evaluation",
+  "after_one_new_image": {
+    "total_before_lifecycle": 6,
+    "original_digests_eligible_for_expiry": [
+      "sha256:2d8c7cac7f23c2eef025a9fcbb629e44e2b5addc6dbc87fef4dce55bdd72eed9"
+    ]
+  },
+  "after_two_new_images": {
+    "total_before_lifecycle": 7,
+    "original_digests_eligible_for_expiry": [
+      "sha256:2d8c7cac7f23c2eef025a9fcbb629e44e2b5addc6dbc87fef4dce55bdd72eed9",
+      "sha256:da5eafc605d095dee0c1c75604848a24e283370307b3d7dc968749d7d5ad5c9e"
+    ],
+    "existing_compatibility_rank_newest_first": 4,
+    "existing_candidate_rank_newest_first": 3,
+    "both_existing_release_images_inside_keep_five": true
+  },
+  "publication_blocker": "Current no-delete constraint does not authorize automatic expiration of existing originals. Owner must approve that exact consequence or separately authorize sufficient retention protection before publication.",
+  "images_published_this_task": 0,
+  "images_deleted_this_task": 0,
+  "policy_changes": 0,
+  "actual_policy_preview_performed": false
+}

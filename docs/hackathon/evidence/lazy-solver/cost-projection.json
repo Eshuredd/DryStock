@@ -1,0 +1,9 @@
+{
+  "incremental_ceiling_usd": "0.50",
+  "prior_full_smoke_two_image_projection_usd": "0.2171929652000000000",
+  "additional_corrected_pair_storage_full_month_proxy_usd": "0.05718764750",
+  "combined_projection_usd": "0.2743806127000000000",
+  "scope": "Full previously approved 30-request envelope plus all four release images for a full month; existing recurring infrastructure excluded; no credits, deduplication or lifecycle deletion savings assumed. Local image sizes at previously sourced USD0.10/GB-month rate; registry billable size not yet measured.",
+  "actual_cost_measured": false,
+  "publication_or_deployment_approved": false
+}

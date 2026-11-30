@@ -1,0 +1,11 @@
+{
+  "production_ast_equivalent_after_import_relocation": true,
+  "persistence_and_handler_source_unchanged": true,
+  "all_matched_outputs_identical_excluding_solve_seconds": true,
+  "new_import_profile_contains_no_ortools": true,
+  "public_artifact_sensitive_identifier_check": "passed",
+  "reproduction_scripts_syntax": "passed",
+  "live_smoke_requests": 0,
+  "published": false,
+  "deployed": false
+}

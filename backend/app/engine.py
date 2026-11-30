@@ -3,7 +3,6 @@ import hashlib
 import json
 import platform
 from typing import Literal
-from ortools import __version__ as ortools_version
 from pydantic import BaseModel, ConfigDict, Field
 from .models import Scenario, Plan
 from .optimizer import optimize
@@ -85,6 +84,8 @@ def verify_result(s: Scenario, result: ComputeResult) -> ComputeResult:
 
 
 def execute(request: ComputeRequest, backend: Literal['local', 'sam', 'aws'] = 'local') -> ComputeResult:
+    from ortools import __version__ as ortools_version
+
     validate_input(request.scenario)
     plan = optimize(request.scenario, time_limit=request.solver_seconds)
     if plan.solver_status not in ('OPTIMAL', 'FEASIBLE'):

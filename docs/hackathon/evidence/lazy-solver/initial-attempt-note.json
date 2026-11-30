@@ -1,0 +1,5 @@
+{
+  "excluded_from_final_results": true,
+  "reason": "Incomplete harness attempt: mocked default Region missing; initial probe measurements also overlapped regression process. Corrected harness and repeated after tests completed.",
+  "application_change_required": false
+}

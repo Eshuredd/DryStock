@@ -1,11 +1,12 @@
 from time import perf_counter
-from ortools.sat.python import cp_model
 from .models import Scenario, Task, benefit
 from .choices import assignments
 from .metrics import make_plan
 
 
 def optimize(s: Scenario, time_limit: float = 5):
+    from ortools.sat.python import cp_model
+
     model = cp_model.CpModel()
     busy: dict[str, list] = {}
     exclusive: dict[str, list] = {}

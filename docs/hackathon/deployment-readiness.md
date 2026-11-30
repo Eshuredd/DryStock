@@ -2,6 +2,12 @@
 
 November 30, 2026. **COMPATIBILITY ROLLBACK DEPLOYED; SINGLE HEALTH CHECK FAILED; ALL API TRAFFIC STOPPED.** Conservative submission deadline: **December 1, 2026, 02:30 IST**.
 
+## Latest local correction checkpoint — deployment still gated
+
+Lazy OR-Tools loading is locally implemented and validated in two corrected Python 3.12 images. Only optimizer.py and engine.py import locations changed; persistence and handler hashes are unchanged. Both complete backend suites passed 188 tests with 13 existing skips. Matched local initialization fell from 653 to 212 ms (candidate) and 662 to 208 ms (compatibility), while the deferred work increased first-computation time. Real Moto handler computations passed within existing timeout/lease bounds; AWS first-computation safety and the initialization repair remain unverified.
+
+No corrected image was published or deployed. Current live status remains the failed compatibility health check below. ECR has five images; another push makes older originals eligible under owner-attested keep-five. Publication requires resolution of this no-delete conflict and explicit artifact/change-set approvals. Both existing release images remain retained. The updated four-image/full-smoke projection is USD 0.274381 within USD 0.50; actual charges are unmeasured. Remaining smoke ceilings remain 17 requests / 1 session / 1 computation, with renewed execution approval required. [Exact change, measurements, retention consequences and minimal release plan](lazy-solver-validation.md).
+
 ## Current recovery outcome — supersedes historical checkpoints below
 
 The owner-approved image-only compatibility rollback reached CloudFormation UPDATE_COMPLETE and Lambda Active/Successful, with all nine resource identities and other processed configuration unchanged. Both release images are retained. Its single health request returned HTTP 503 after 30.51 seconds; no retry occurred. Healthy service recovery is not demonstrated. Combined usage: 13/30 requests, 1/2 sessions, 1/2 computations. No candidate redeployment or new image publication is authorized.

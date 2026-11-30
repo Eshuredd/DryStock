@@ -1,0 +1,39 @@
+diff --git a/backend/app/engine.py b/backend/app/engine.py
+index 5629ff8..da02a64 100644
+--- a/backend/app/engine.py
++++ b/backend/app/engine.py
+@@ -3,7 +3,6 @@ import hashlib
+ import json
+ import platform
+ from typing import Literal
+-from ortools import __version__ as ortools_version
+ from pydantic import BaseModel, ConfigDict, Field
+ from .models import Scenario, Plan
+ from .optimizer import optimize
+@@ -85,6 +84,8 @@ def verify_result(s: Scenario, result: ComputeResult) -> ComputeResult:
+ 
+ 
+ def execute(request: ComputeRequest, backend: Literal['local', 'sam', 'aws'] = 'local') -> ComputeResult:
++    from ortools import __version__ as ortools_version
++
+     validate_input(request.scenario)
+     plan = optimize(request.scenario, time_limit=request.solver_seconds)
+     if plan.solver_status not in ('OPTIMAL', 'FEASIBLE'):
+diff --git a/backend/app/optimizer.py b/backend/app/optimizer.py
+index 7a4c958..860c493 100644
+--- a/backend/app/optimizer.py
++++ b/backend/app/optimizer.py
+@@ -1,11 +1,12 @@
+ from time import perf_counter
+-from ortools.sat.python import cp_model
+ from .models import Scenario, Task, benefit
+ from .choices import assignments
+ from .metrics import make_plan
+ 
+ 
+ def optimize(s: Scenario, time_limit: float = 5):
++    from ortools.sat.python import cp_model
++
+     model = cp_model.CpModel()
+     busy: dict[str, list] = {}
+     exclusive: dict[str, list] = {}

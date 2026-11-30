@@ -1,0 +1,12 @@
+[
+  {
+    "image": "lazy-candidate",
+    "exit_code": 0,
+    "suite": "complete backend suite in exact baked Python3.12 application image, network disabled"
+  },
+  {
+    "image": "lazy-compat",
+    "exit_code": 0,
+    "suite": "complete backend suite in exact baked Python3.12 application image, network disabled"
+  }
+]

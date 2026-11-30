@@ -1,0 +1,10 @@
+{
+  "head": "8ad190579040b846383517e5af508bd97a2d0259",
+  "git_status": "",
+  "source_sha256": {
+    "backend/app/optimizer.py": "0044e4e9427f13983f2ca3354bea8b370dfde2c4eb646be90186395c3efdd96a",
+    "backend/app/engine.py": "81830f1ed2647e4c637811769577496be9d20ddd1c1999190960bd8cae6e2f07",
+    "backend/app/dynamo.py": "14ef85dc9a8dc6c1065a3a7a4ef5600ec351b43277afa66345c3d0dd90429b95",
+    "backend/app/cloud_handler.py": "ddbcc03e2ad13fe037ee623b6b420bc16fdc665fca5277ba95e9705b40427e77"
+  }
+}

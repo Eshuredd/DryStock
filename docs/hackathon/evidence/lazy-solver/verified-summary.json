@@ -1,0 +1,54 @@
+{
+  "local_validation_passed": true,
+  "baseline_commit": "8ad190579040b846383517e5af508bd97a2d0259",
+  "production_files_changed": [
+    "backend/app/optimizer.py",
+    "backend/app/engine.py"
+  ],
+  "tests": {
+    "candidate": {
+      "passed": 188,
+      "skipped": 13
+    },
+    "compatibility": {
+      "passed": 188,
+      "skipped": 13
+    },
+    "full_backend_suites": 2
+  },
+  "corrected_images_built_locally": 2,
+  "published": false,
+  "deployed": false,
+  "live_smoke_requests_this_task": 0,
+  "real_aws_data_operations_this_task": 0,
+  "read_only_ecr_inventory_refreshed": true,
+  "remaining_smoke": {
+    "requests": 17,
+    "sessions": 1,
+    "computations": 1
+  },
+  "aws_initialization_fix_proven": false,
+  "final_attempt_recommendation": "Conditional bounded compatibility-first attempt only after retention consequence resolved and explicit publication/change-set execution approval",
+  "source_sha256": {
+    "backend/app/optimizer.py": "4ae93cc2318b229e519aefc9788db7ec6fdd5b4daf7fff1289dcab2274c4bb8f",
+    "backend/app/engine.py": "da1d63406c93de1f2b1548ff9a5d46a276d118570be7a8089c78c63bd6282b5f",
+    "backend/app/dynamo.py": "14ef85dc9a8dc6c1065a3a7a4ef5600ec351b43277afa66345c3d0dd90429b95",
+    "backend/app/cloud_handler.py": "ddbcc03e2ad13fe037ee623b6b420bc16fdc665fca5277ba95e9705b40427e77"
+  },
+  "private_evidence_sha256": {
+    "measure.py": "5100e9db234892c8a60673ac09a3672b753f163580343f63843a827dfca9ac89",
+    "run_tests.py": "07d88de6996fca05c1a5754cfc186e0a5da517c815966443df6fa65f7a8504d1",
+    "provenance.py": "69683daf3f11c3921ae32eb732eb371556551cdce4dcf2ab47abd89b8ec2378f",
+    "ecr-inventory-private.json": "cde88659e2fa6f71456377352eebf5d1cac6d80bf42c2911c5d9fdc827da2bae",
+    "initial-incomplete-measurements.json": "9f170a796b2e609b57afae518650287360b0228b782d06fdd2ddf7074d60a2d9"
+  },
+  "cost": {
+    "incremental_ceiling_usd": "0.50",
+    "prior_full_smoke_two_image_projection_usd": "0.2171929652000000000",
+    "additional_corrected_pair_storage_full_month_proxy_usd": "0.05718764750",
+    "combined_projection_usd": "0.2743806127000000000",
+    "scope": "Full previously approved 30-request envelope plus all four release images for a full month; existing recurring infrastructure excluded; no credits, deduplication or lifecycle deletion savings assumed. Local image sizes at previously sourced USD0.10/GB-month rate; registry billable size not yet measured.",
+    "actual_cost_measured": false,
+    "publication_or_deployment_approved": false
+  }
+}

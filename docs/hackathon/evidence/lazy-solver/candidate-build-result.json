@@ -1,0 +1,5 @@
+{
+  "exit_code": 0,
+  "seconds": 1.393583699973533,
+  "strategy": "Reuse exact tested Python3.12 base and dependencies; copy only engine.py and optimizer.py"
+}

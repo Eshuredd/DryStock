@@ -1,0 +1,71 @@
+{
+  "phase": "A",
+  "status": "VERIFIED_AWAITING_EXECUTION_APPROVAL",
+  "change_set": "drystock-compat-20261129t192620z",
+  "change_set_status": "CREATE_COMPLETE",
+  "execution_status": "AVAILABLE",
+  "executed": false,
+  "compatibility": {
+    "tag": "wa-compat-20261129t192620z",
+    "digest": "sha256:db2936899d8aabfb9666d9fd4ad54ceb47f9fac7733793698c6139d5dc1be4c1",
+    "size_bytes": 285932040,
+    "media_type": "application/vnd.docker.distribution.manifest.v2+json",
+    "tested_local_id": "sha256:db2936899d8aabfb9666d9fd4ad54ceb47f9fac7733793698c6139d5dc1be4c1"
+  },
+  "candidate": {
+    "tag": "wa-candidate-20261129t192620z",
+    "digest": "sha256:841e73ea3325b0dde292590d7cf6b3510c58a6d6436c543c14c83ab66fdeedaf",
+    "size_bytes": 285931868,
+    "media_type": "application/vnd.docker.distribution.manifest.v2+json",
+    "tested_local_id": "sha256:841e73ea3325b0dde292590d7cf6b3510c58a6d6436c543c14c83ab66fdeedaf"
+  },
+  "resource_count": 9,
+  "resource_identities_unchanged": true,
+  "function_code_unchanged": true,
+  "image_only_processed_diff": true,
+  "approved_incremental_usd": "0.50",
+  "storage_proxy_usd_full_month": "0.0571868452000000000",
+  "changes": [
+    {
+      "logical_id": "Api",
+      "type": "AWS::ApiGatewayV2::Api",
+      "action": "Modify",
+      "replacement": "False",
+      "properties": [
+        "Body"
+      ]
+    },
+    {
+      "logical_id": "CloudFunction",
+      "type": "AWS::Lambda::Function",
+      "action": "Modify",
+      "replacement": "False",
+      "properties": [
+        "Code"
+      ]
+    }
+  ],
+  "recorded_utc": "2026-11-29T19:30:30.223507+00:00",
+  "source_commit": "e9620b579890f78dd3baf2b236fe24eafa551b8d",
+  "image_count_after_publication": 5,
+  "all_three_original_image_digests_retained": true,
+  "new_image_publications": 2,
+  "local_validation": {
+    "tool": "cfn-lint 1.53.3 Python entry point",
+    "exit_code": 0,
+    "launcher_issue": "Installed executable returned1without diagnostics; module entry point used",
+    "broad_security_review": "Existing official review reused as instructed; no repeated guard installation or unrelated edits"
+  },
+  "service_validation": "Change-set creation completed; no execution. Detailed describe-events validation was not separately queried.",
+  "security_review": "Existing official review/owner confirmations reused; no repeated broad guard review or new metadata/configuration changes.",
+  "private_evidence_sha256": {
+    "preflight.json": "3af1c5e7f0f4602091ff4d17661df3e1ef9e63f3739fb8cc769e81f090778322",
+    "original-template.json": "c4a4f554697965de6e4916fd8aea732246ee23ebff5c0a171f262ee7620740e6",
+    "processed-before.json": "478def435922457050e0b36bed681e464d4cc7259cac7974d081de8b4b0e48b8",
+    "processed-proposed.json": "fc489fb489822cce6710beddfb0cbc0f00982dd42dde6f3249833c7b46ded9d6",
+    "create-change-set-input.json": "9085a3403d98a9d212607f6c10fd3b3dc1415654ca6395c9abc5a3e9cb2564d9",
+    "changeset-details.json": "df93578cddd01b1e67785118a249e4fb7aa5fd2bd741f6c579b45dcf0f732a24",
+    "published.json": "e4fb49497d81e9c530b45636288dc2b61ae33302fd12978ac2f11ad579281a47",
+    "verifier-output.txt": "eb3341375d689e8e5eb81a8118584a1690c465b4f2696b5435d73bb9d3ff1594"
+  }
+}

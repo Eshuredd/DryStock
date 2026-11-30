@@ -1,0 +1,1 @@
+PASS: exact image URI change only; no additions, deletions or replacements. No AWS calls made.

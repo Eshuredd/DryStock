@@ -1,6 +1,8 @@
 # Essential owner confirmations and minimal release sequence
 
-November30,2026 IST. Owner infrastructure confirmations accepted; application feature scope remains frozen. **No image publication, change set, deployment, IAM/billing change, new resource or live benchmark is authorized.** Deadline: December1,2026 02:30IST.
+November30,2026 IST. Owner infrastructure confirmations accepted; application feature scope remains frozen. **Phase A publication/preparation was explicitly approved and is now complete; deployment execution remains unapproved.** Deadline: December1,2026 02:30IST.
+
+Current status supersedes the older prerequisite list below: owner confirms balanceINR0/payments due0, November estimatedUSD0.02Pending/no credits, no runtime boundary andUSD0.50incremental release/smoke approval. Exactly2images published, inventory5/all originals retained. Compatibility change set `drystock-compat-20261129t192620z` passed image-only review and is AVAILABLE, **not executed**. [Phase A evidence](release-phase-a.md). No further owner billing/role inspection is requested before the exact Phase B execution decision.
 
 ## Accepted evidence — do not repeat these checks
 

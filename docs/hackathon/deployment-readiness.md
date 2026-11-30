@@ -4,6 +4,14 @@ November 29, 2026. **LOCAL VALIDATION COMPLETE; CLOUD RELEASE BLOCKED AND NOT AU
 
 ## Current readiness checkpoint — supersedes the earlier snapshot below
 
+### Phase A verified — compatibility execution approval required
+
+Owner confirms zero outstanding balance/payments due, November estimatedUSD0.02/Pending, zero credits, billing refresh November30 00:48:58IST, no runtime permissions boundary, and unchanged prior infrastructure. Incremental deployment/smoke approval isUSD0.50 excluding existing recurring charges; it is operational, not AWS-enforced.
+
+Exactly2previously tested images are now published to the existing immutable ECR repository. Inventory moved3->5; all originals remain retained and no extra pushes/deletions/policy changes occurred. Compatibility change set **drystock-compat-20261129t192620z** is **CREATE_COMPLETE/AVAILABLE**, verified by the existing image-only tooling. Processed-template change is solely the function image URI; the listed SAM API Body reevaluation has identical processed content. Nine resource identities and live Lambda code remain unchanged.
+
+**Stopped before execution as instructed.** No compatibility/candidate deployment, API smoke, frontend release, IAM/billing/capacity/TTL/encryption/lifecycle change or actual capacity benchmark occurred. [Verified Phase A evidence and exact registry digests](release-phase-a.md). Next approval is exact compatibility execution plus Phase B health/legacy smoke and candidate change-set preparation within the combined2session/2computation/30request ceiling; candidate execution and rollback remain separate.
+
 ### Owner confirmations accepted — November30,2026 IST
 
 Use the existing **regular AWS account**; AWS Settings shows zero projects. No project creation or billing migration is needed or authorized. [Sanitized owner evidence](evidence/release-prerequisites/owner-confirmation-20261130.json) is owner-attested, separate from direct agent reads.

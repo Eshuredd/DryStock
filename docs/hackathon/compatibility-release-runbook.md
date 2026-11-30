@@ -1,6 +1,6 @@
 # Compatibility-first release and rollback — preparation only
 
-November 29, 2026. Frozen application commit:`618b3e2f8aebc71840aaa6feb2dc0376ba66f6d7`. **No AWS release, image push, change-set creation/execution, IAM change or billing change is authorized or performed.** This runbook targets the existing DryStock stack/table/API in ap-south-1. No frontend release is needed for the persistence change.
+November 29, 2026. Frozen application commit:`618b3e2f8aebc71840aaa6feb2dc0376ba66f6d7`. Phase A was subsequently approved/completed November30: the2tested images are published and the compatibility change set is verified/AVAILABLE, not executed. **Deployment execution, candidate execution and rollback still require explicit approval.** No IAM/billing/infrastructure configuration or frontend change occurred. [Current Phase A evidence](release-phase-a.md).
 
 November30 owner update: use the existing regular AWS account; AWS Settings zero projects is not a deployment blocker and no project will be created. Owner table/TTL/runtime-policy/invoke-policy and Basic scanning confirmations are accepted. Remaining essential checks/approvals and the reduced2session/2computation/30request smoke proposal are in the [current owner checklist](owner-release-checklist.md). Direct-adapter data identity is optional for deployment, mandatory only for that benchmark route.
 

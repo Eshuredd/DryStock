@@ -1,0 +1,35 @@
+{
+  "evidence_class": "Owner confirmation and authorization, November30,2026 IST; not an agent billing API result",
+  "account_context": "Existing regular AWS account; no AWS Settings project creation",
+  "outstanding_balance": {
+    "amount": "0.00",
+    "currency": "INR"
+  },
+  "payments_due": 0,
+  "estimated_bill": {
+    "period": "November2026",
+    "amount": "0.02",
+    "currency": "USD",
+    "status": "Pending"
+  },
+  "billing_refresh_ist": "2026-11-30T00:48:58+05:30",
+  "available_credits_usd": "0.00",
+  "active_credits": 0,
+  "runtime_permissions_boundary": "None",
+  "previous_infrastructure_confirmations_unchanged": true,
+  "approved_incremental_deployment_and_smoke_usd": "0.50",
+  "existing_recurring_charges_excluded": true,
+  "budget_type": "Operational authorization ceiling; not AWS-enforced",
+  "authorized_now": "Publish exactly2tested images and prepare/verify compatibility change set only",
+  "compatibility_execution_authorized": false,
+  "candidate_execution_authorized": false,
+  "rollback_authorized": false,
+  "smoke_authorized_now": false,
+  "combined_future_smoke_limits": {
+    "fresh_sessions": 2,
+    "computations": 2,
+    "api_requests": 30
+  },
+  "separate_human_dynamodb_identity": null,
+  "actual_capacity_measurement_authorized": false
+}

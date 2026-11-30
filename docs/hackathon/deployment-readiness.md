@@ -1,6 +1,12 @@
 # Deployment readiness
 
-November 30, 2026. **CORRECTED COMPATIBILITY DEPLOYED; SINGLE HEALTH CHECK PASSED; CANDIDATE PUBLICATION REQUIRES APPROVAL.** Conservative submission deadline: **December 1, 2026, 02:30 IST**.
+November 30, 2026. **CORRECTED COMPATIBILITY REMAINS ACTIVE; CORRECTED CANDIDATE CHANGE SET VERIFIED; EXECUTION APPROVAL REQUIRED.** Conservative submission deadline: **December 1, 2026, 02:30 IST**.
+
+## Current candidate checkpoint — execution remains gated
+
+Only the tested corrected candidate was published, with registry-returned digest recorded. Change set drystock-lazy-candidate-20261130t074935z is CREATE_COMPLETE/AVAILABLE and passed the existing strict verifier: only the Lambda image URI differs; SAM API Body content is identical. All nine identities, parameters, roles and runtime settings remain unchanged. It has not executed; the live image remains corrected compatibility. No test/build, application edit, smoke request or unrelated image push occurred.
+
+ECR inventory reached seven images; corrected compatibility is retained as the preferred rollback target, with both earlier release images also retained. The owner-accepted oldest-two-original automatic-expiry consequence remains bounded to those originals; no manual deletion or policy change occurred. Projection remains USD 0.274381 within USD 0.50. Remaining smoke: 16 requests, one session, one computation. [Exact candidate change set, evidence and execution approval request](lazy-candidate-release-preparation.md).
 
 ## Current corrective release outcome — supersedes earlier checkpoints
 

@@ -1,0 +1,8 @@
+{
+  "public_evidence_check": "passed",
+  "documentation_only_changes": true,
+  "application_hashes_unchanged": true,
+  "candidate_executed": false,
+  "api_requests_used": 0,
+  "remaining_requests": 16
+}

@@ -2,6 +2,10 @@
 
 November 29, 2026. Local implementation and tests are complete. The owner subsequently committed and pushed the implementation/evidence as `618b3e2`; subsequent backend image deployments are recorded below; no further commit/push was performed. **No IAM, infrastructure, billing mode or capacity was changed.** Current image/runtime/health verification is in [deployment readiness](deployment-readiness.md), and public-evidence exposure is documented in [the artifact audit](public-artifact-review.md).
 
+## Corrected candidate published; execution pending
+
+The tested candidate image is now published and its exact image-only change set is verified, without deployment or smoke traffic. Corrected compatibility remains active and retained for rollback. All nine identities/settings remain unchanged; first live candidate computation, fresh v2 workflow and actual capacity savings are unverified. [Candidate preparation evidence](lazy-candidate-release-preparation.md).
+
 ## Corrected compatibility deployed; single health response passed
 
 The approved lazy-import compatibility release reached CloudFormation UPDATE_COMPLETE and Lambda Active/Successful with nine unchanged identities/settings. Its one health check returned 200 in 1.48 seconds without retry. Corrected candidate remains unpublished; live first computation and fresh v2 workflow are unverified. No actual consumed-capacity saving or causal AWS initialization improvement is claimed. [Release evidence and next gate](lazy-compat-release-results.md).

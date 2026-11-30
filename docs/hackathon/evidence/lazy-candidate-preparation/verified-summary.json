@@ -1,0 +1,75 @@
+{
+  "status": "VERIFIED_AWAITING_EXECUTION_APPROVAL",
+  "change_set": "drystock-lazy-candidate-20261130t074935z",
+  "change_set_status": "CREATE_COMPLETE",
+  "execution_status": "AVAILABLE",
+  "executed": false,
+  "candidate": {
+    "tag": "wa-lazy-candidate-20261130t074935z",
+    "digest": "sha256:c0d06c718dc886030d69778e6341ac1865903e24ae93e0e938d53a015b9a667c",
+    "size_bytes": 285935490,
+    "media_type": "application/vnd.docker.distribution.manifest.v2+json",
+    "tested_local_id": "sha256:c0d06c718dc886030d69778e6341ac1865903e24ae93e0e938d53a015b9a667c",
+    "utc": "2026-11-30T07:49:59.425780+00:00"
+  },
+  "source_commit": "3c7bd3efe224e7c4ce859226367f964db54c4c85",
+  "processed_template_difference": "Lambda image URI only; listed SAM API Body reevaluation has identical content",
+  "resource_identities_unchanged": 9,
+  "parameters_unchanged": true,
+  "roles_unchanged": true,
+  "runtime_settings_unchanged": true,
+  "iam_template_unchanged": true,
+  "effective_policy_evidence": "Existing owner confirmation; no new effective-policy audit",
+  "active_image_unchanged": true,
+  "preferred_rollback_digest": "sha256:e51a6a7eec3ba19dac4643257bbe85d4b122d4fe5c51fb31c3756455a17c7204",
+  "preferred_rollback_retained": true,
+  "both_old_release_images_retained": true,
+  "current_image_count": 7,
+  "retention_policy_source": "Owner-attested keep-five/any-tag/expire; fresh inventory; accepted oldest-two-original expiry; no direct policy reread or preview",
+  "no_manual_deletion_or_policy_change": true,
+  "cost_projection_usd": "0.2743806127000000000",
+  "ceiling_usd": "0.50",
+  "remaining_smoke": {
+    "api_requests": 16,
+    "fresh_sessions": 1,
+    "computations": 1
+  },
+  "api_requests_this_phase": 0,
+  "aws_first_computation_verified": false,
+  "actual_capacity_measured": false,
+  "verified_utc": "2026-11-30T07:51:23.150585+00:00",
+  "changes": [
+    {
+      "logical_id": "Api",
+      "action": "Modify",
+      "replacement": "False",
+      "properties": [
+        "Body"
+      ]
+    },
+    {
+      "logical_id": "CloudFunction",
+      "action": "Modify",
+      "replacement": "False",
+      "properties": [
+        "Code"
+      ]
+    }
+  ],
+  "private_evidence_sha256": {
+    "candidate-release-preflight.json": "25d98fdeb0af888a1c1c06dcedcb3b8009a35c2c80e60099b04e0985f12c2433",
+    "candidate-release-before-private.json": "1c46e02e76ce13278f033ed082b6cff222e6e484d6a5540a58c8ca9d5bcbbfe5",
+    "candidate-release-original-private.json": "48651ac3db947129162b4bfae719655950279bcd1182bd727163cbff03f564bc",
+    "candidate-release-inventory-before-private.json": "1777ffc186e39b660d71fe012ac6add7c2233bb836813cd12bc2cced308490db",
+    "candidate-release-published-private.json": "a98cf0080d8ebcc66ba50488acd3192d9180cc2e13729b52d06b08cfba5d9878",
+    "candidate-release-publication-attempt.json": "1a82132ecd78adc441cd6fd473e38b3138b942df1614a1858551032e7627e590",
+    "candidate-release-inventory-after-private.json": "ce01e98ec4bbf0c5448d975ed8b39f4f53e8caa2d258923a2467abd849add899",
+    "candidate-release-create-input-private.json": "c86ee3c49f6d5d7e71bb0fe991a6897f0be8910b1ee39d46fa51487568c4d7a0",
+    "candidate-release-created-private.json": "e734d1c73889b8b9a8a3cd553e112fb490ff4879489c3d2f6931ed77c97552f5",
+    "candidate-release-creation-attempt.json": "82073d6a12c0425727d08388098e11a2d7fe5050f47fd0692682c70a26029150",
+    "candidate-release-details-private.json": "e78349349098d1cbe6220efba9968271bbe9ae4124561f792c0f1a4166f44bae",
+    "candidate-release-proposed-private.json": "358eebb741206a12e9d2accf805f5e99d548b1c701251c47a0df5b77df0d72d3",
+    "candidate-release-verifier.json": "c8f308bfcb3880ecf0deb0f81bebced099f8e021154955bf09bba869153cff63",
+    "candidate_prepare.py": "c5efb51f1a64a4038d2af6ca586fb4b08f095d72c0caaf40e70666bb78ff378e"
+  }
+}

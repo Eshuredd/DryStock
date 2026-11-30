@@ -1,0 +1,64 @@
+{
+  "inventory": [
+    {
+      "digest": "sha256:c0d06c718dc886030d69778e6341ac1865903e24ae93e0e938d53a015b9a667c",
+      "pushed_at": "2026-11-30T13:19:55.210000+05:30",
+      "size_bytes": 285935490,
+      "preferred_rollback": false,
+      "new_candidate": true
+    },
+    {
+      "digest": "sha256:db2936899d8aabfb9666d9fd4ad54ceb47f9fac7733793698c6139d5dc1be4c1",
+      "pushed_at": "2026-11-30T00:56:50.421000+05:30",
+      "size_bytes": 285932040,
+      "preferred_rollback": false,
+      "new_candidate": false
+    },
+    {
+      "digest": "sha256:e51a6a7eec3ba19dac4643257bbe85d4b122d4fe5c51fb31c3756455a17c7204",
+      "pushed_at": "2026-11-30T12:42:00.491000+05:30",
+      "size_bytes": 285935661,
+      "preferred_rollback": true,
+      "new_candidate": false
+    },
+    {
+      "digest": "sha256:2d8c7cac7f23c2eef025a9fcbb629e44e2b5addc6dbc87fef4dce55bdd72eed9",
+      "pushed_at": "2026-10-10T19:00:31.444000+05:30",
+      "size_bytes": 284165317,
+      "preferred_rollback": false,
+      "new_candidate": false
+    },
+    {
+      "digest": "sha256:da5eafc605d095dee0c1c75604848a24e283370307b3d7dc968749d7d5ad5c9e",
+      "pushed_at": "2026-10-11T10:34:24.010000+05:30",
+      "size_bytes": 284165732,
+      "preferred_rollback": false,
+      "new_candidate": false
+    },
+    {
+      "digest": "sha256:90df6d2f32a6c8c90d7ebc7315fba1dd81991b39f0a05940fb99b7ba2afee41d",
+      "pushed_at": "2026-10-11T21:31:05.190000+05:30",
+      "size_bytes": 284176990,
+      "preferred_rollback": false,
+      "new_candidate": false
+    },
+    {
+      "digest": "sha256:841e73ea3325b0dde292590d7cf6b3510c58a6d6436c543c14c83ab66fdeedaf",
+      "pushed_at": "2026-11-30T00:56:53.236000+05:30",
+      "size_bytes": 285931868,
+      "preferred_rollback": false,
+      "new_candidate": false
+    }
+  ],
+  "required_rollback_retained": true,
+  "all_old_release_images_retained": true,
+  "accepted_original_expiry_digests": [
+    "sha256:2d8c7cac7f23c2eef025a9fcbb629e44e2b5addc6dbc87fef4dce55bdd72eed9",
+    "sha256:da5eafc605d095dee0c1c75604848a24e283370307b3d7dc968749d7d5ad5c9e"
+  ],
+  "preferred_rollback_rank_newest_first": 2,
+  "old_compatibility_rank_newest_first": 4,
+  "basis": "Owner-attested keep-five/any-tag/expire; fresh inventory; accepted oldest-two-original expiry; no direct policy reread or preview",
+  "manual_deletions": 0,
+  "policy_changes": 0
+}

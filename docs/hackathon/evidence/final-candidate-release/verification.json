@@ -1,0 +1,12 @@
+{
+  "final_live_phase": "passed",
+  "traffic_counts": "15 phase / 29 combined requests, 2 total sessions, 2 total computations",
+  "legacy_verified_before_expiry": true,
+  "frozen_application_hashes": "unchanged",
+  "documentation_only_changes": true,
+  "new_public_artifacts_sensitive_identifier_check": "passed",
+  "official_review_original_preserved": true,
+  "submission_drafts_ready": true,
+  "externally_published_or_submitted": false,
+  "development_and_cloud_testing_frozen": true
+}

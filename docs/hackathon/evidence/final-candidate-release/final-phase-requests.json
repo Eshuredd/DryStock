@@ -1,0 +1,129 @@
+{
+  "requests": [
+    {
+      "label": "final-candidate-health",
+      "method": "GET",
+      "route": "/api/health",
+      "attempt_utc": "2026-11-30T08:15:32.213360+00:00",
+      "status": 200,
+      "elapsed_ms": 2432.2069000045303
+    },
+    {
+      "label": "final-legacy-continuation-state",
+      "method": "GET",
+      "route": "/api/state",
+      "attempt_utc": "2026-11-30T08:15:34.650197+00:00",
+      "status": 200,
+      "elapsed_ms": 2065.2405000000726
+    },
+    {
+      "label": "final-legacy-continuation-history",
+      "method": "GET",
+      "route": "/api/plans",
+      "attempt_utc": "2026-11-30T08:15:36.719211+00:00",
+      "status": 200,
+      "elapsed_ms": 441.0150999901816
+    },
+    {
+      "label": "final-v2-create",
+      "method": "POST",
+      "route": "/api/sessions",
+      "attempt_utc": "2026-11-30T08:15:38.719484+00:00",
+      "status": 201,
+      "elapsed_ms": 850.8650000148918
+    },
+    {
+      "label": "final-v2-initial-state",
+      "method": "GET",
+      "route": "/api/state",
+      "attempt_utc": "2026-11-30T08:15:40.720279+00:00",
+      "status": 200,
+      "elapsed_ms": 473.03049999754876
+    },
+    {
+      "label": "final-v2-empty-history",
+      "method": "GET",
+      "route": "/api/plans",
+      "attempt_utc": "2026-11-30T08:15:42.721135+00:00",
+      "status": 200,
+      "elapsed_ms": 436.1730999953579
+    },
+    {
+      "label": "final-v2-first-generate",
+      "method": "POST",
+      "route": "/api/plans",
+      "attempt_utc": "2026-11-30T08:15:44.721361+00:00",
+      "status": 200,
+      "elapsed_ms": 3639.3906000012066
+    },
+    {
+      "label": "final-v2-generated-state",
+      "method": "GET",
+      "route": "/api/state",
+      "attempt_utc": "2026-11-30T08:15:48.373080+00:00",
+      "status": 200,
+      "elapsed_ms": 504.5619999873452
+    },
+    {
+      "label": "final-v2-generated-history",
+      "method": "GET",
+      "route": "/api/plans",
+      "attempt_utc": "2026-11-30T08:15:50.373448+00:00",
+      "status": 200,
+      "elapsed_ms": 486.3404000061564
+    },
+    {
+      "label": "final-v2-approve",
+      "method": "POST",
+      "route": "/api/plans/{plan_id}/approve",
+      "attempt_utc": "2026-11-30T08:15:52.373769+00:00",
+      "status": 200,
+      "elapsed_ms": 551.344399980735
+    },
+    {
+      "label": "final-v2-complete",
+      "method": "POST",
+      "route": "/api/plans/{plan_id}/tasks/{lot_id}/complete",
+      "attempt_utc": "2026-11-30T08:15:54.373987+00:00",
+      "status": 200,
+      "elapsed_ms": 586.2804000207689
+    },
+    {
+      "label": "final-v2-completed-state",
+      "method": "GET",
+      "route": "/api/state",
+      "attempt_utc": "2026-11-30T08:15:56.374276+00:00",
+      "status": 200,
+      "elapsed_ms": 638.7599000008777
+    },
+    {
+      "label": "final-v2-completed-history",
+      "method": "GET",
+      "route": "/api/plans",
+      "attempt_utc": "2026-11-30T08:15:58.374796+00:00",
+      "status": 200,
+      "elapsed_ms": 500.976500014076
+    },
+    {
+      "label": "final-legacy-isolation-state",
+      "method": "GET",
+      "route": "/api/state",
+      "attempt_utc": "2026-11-30T08:16:00.375369+00:00",
+      "status": 200,
+      "elapsed_ms": 634.7990999929607
+    },
+    {
+      "label": "final-legacy-isolation-history",
+      "method": "GET",
+      "route": "/api/plans",
+      "attempt_utc": "2026-11-30T08:16:02.375563+00:00",
+      "status": 200,
+      "elapsed_ms": 457.483099977253
+    }
+  ],
+  "request_count": 15,
+  "fresh_sessions": 1,
+  "computations": 1,
+  "observed_http_errors": 0,
+  "note": "Final phase only. The cumulative ledger intentionally retains historical failure/stop flags from earlier releases."
+}

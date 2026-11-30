@@ -4,6 +4,10 @@ November 29, 2026. **Local Moto execution; all capacity numbers are modeled. Act
 
 The original store was frozen before application edits at commit `fbdaa3825426b9a8ce4b941c8a0ea4e66dff1adc`. The original capacity audit and regression results were captured before edits. This matched matrix replays that frozen original and the candidate locally after implementation. Both use the same saved scenarios, validated solver outputs, fixed clock, workflow and API contracts.
 
+## Final AWS functional validation — capacity remains modeled
+
+The final deployed candidate passed a single bounded live v2 workflow and legacy continuation/isolation. One health request took 2.43 seconds; the first approved generation took 3.64 seconds API end to end with solver-reported 1.347 seconds. Returned plan and three baselines independently validated; approval/completion and state/history matched. Final phase had zero observed HTTP errors/throttles. These samples are not a matched AWS latency/capacity comparison, and internal SDK retries were not measured. The local 72.03% modeled sample write-unit reduction below is unchanged and is not actual ReturnConsumedCapacity. No persistence benchmark was rerun. [Final release evidence](final-release-results.md).
+
 ## Latest live recovery status
 
 The approved compatibility rollback also returned HTTP 503 on its single health check. Combined usage is 13 API requests, one session and one computation. No additional workflow or consumed-capacity measurement occurred. New local startup profiles investigate a pre-existing initialization issue; they do not repeat or supersede the persistence benchmark. [Recovery investigation and startup evidence](rollback-and-initialization-investigation.md).

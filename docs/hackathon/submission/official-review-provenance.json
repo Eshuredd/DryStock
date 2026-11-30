@@ -1,0 +1,18 @@
+{
+  "skill": "aws-well-architected-review",
+  "toolkit": "AWS Agent Toolkit",
+  "recorded_skill_version": 5,
+  "review_date": "2026-11-29",
+  "official_mcp_discovery_and_retrieval_recorded": true,
+  "pillars": [
+    "Operational Excellence",
+    "Security",
+    "Reliability",
+    "Performance Efficiency",
+    "Cost Optimization",
+    "Sustainability"
+  ],
+  "original_invocation_summary_sha256": "96d94e1ca2d592d094cb5515553627f327f28344ee8201999b0437e16b91e48e",
+  "scope": "Sanitized summary of the preserved invocation record. The original conversation/tool transcript is primary evidence; this is not AWS certification.",
+  "confidential_originals_not_reproduced": true
+}

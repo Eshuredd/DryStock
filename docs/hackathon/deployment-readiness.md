@@ -1,6 +1,14 @@
 # Deployment readiness
 
-November 30, 2026. **CORRECTED COMPATIBILITY REMAINS ACTIVE; CORRECTED CANDIDATE CHANGE SET VERIFIED; EXECUTION APPROVAL REQUIRED.** Conservative submission deadline: **December 1, 2026, 02:30 IST**.
+November 30, 2026. **FINAL CANDIDATE DEPLOYED; BOUNDED LIVE WORKFLOW PASSED; DEVELOPMENT AND CLOUD TESTING FROZEN.** Submission deadline: **December 1, 2026, 02:30 IST**.
+
+## Final release checkpoint — supersedes historical checkpoints below
+
+The exact approved candidate change set executed: CloudFormation UPDATE_COMPLETE/EXECUTE_COMPLETE, Lambda Active/Successful at the published candidate digest, all nine identities/parameters/roles/runtime settings unchanged. One health check returned 200 in 2.43 seconds; one fresh v2 workflow passed generation, approval, task completion, independent plan/three-baseline/completion validation, isolation and exact state/history reconciliation. Legacy continuation passed before its 15:39:39 IST expiry and legacy state/history remained unchanged afterward. First approved computation took 3.64 seconds API end to end, with reported solver time 1.347 seconds.
+
+Final phase used 15/16 requests, one session and one computation, with no observed HTTP errors/throttles and no retries. Cumulative usage is 29/30 requests, 2/2 sessions and 2/2 computations. Stop all testing despite one remaining numerical request. Corrected compatibility remains retained for an explicitly authorized rollback. No actual DynamoDB consumed capacity, repeated cold-start reliability or actual billed saving was measured. Projection remains USD 0.274381 within USD 0.50; actual charges are unmeasured.
+
+Development is frozen; no further speculative correction or release is authorized. [Sanitized final results](final-release-results.md) and [local submission pack](submission/checklist.md) are ready. Owner completion remains public-artifact curation, published write-up, public <=3-minute video, eligibility confirmation and submission. Nothing was externally published or submitted by this task.
 
 ## Current candidate checkpoint — execution remains gated
 

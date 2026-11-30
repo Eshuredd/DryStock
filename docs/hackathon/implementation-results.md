@@ -2,6 +2,10 @@
 
 November 29, 2026. Local implementation and tests are complete. The owner subsequently committed and pushed the implementation/evidence as `618b3e2`; subsequent backend image deployments are recorded below; no further commit/push was performed. **No IAM, infrastructure, billing mode or capacity was changed.** Current image/runtime/health verification is in [deployment readiness](deployment-readiness.md), and public-evidence exposure is documented in [the artifact audit](public-artifact-review.md).
 
+## Final delivered AWS checkpoint — development frozen
+
+The approved candidate deployed with all nine identities/settings unchanged and passed one actual live v2 generation/approval/task-completion workflow plus legacy continuation/isolation. Independent plan and all three baselines validated; state/history reconciled exactly. Final phase observed no HTTP errors/throttles. First computation was 3.64 seconds API end to end, with solver-reported 1.347 seconds. These are bounded functional observations, not live capacity or cold-start reliability measurements. No source code was modified during release. [Final evidence](final-release-results.md); [submission drafts](submission/checklist.md).
+
 ## Corrected candidate published; execution pending
 
 The tested candidate image is now published and its exact image-only change set is verified, without deployment or smoke traffic. Corrected compatibility remains active and retained for rollback. All nine identities/settings remain unchanged; first live candidate computation, fresh v2 workflow and actual capacity savings are unverified. [Candidate preparation evidence](lazy-candidate-release-preparation.md).

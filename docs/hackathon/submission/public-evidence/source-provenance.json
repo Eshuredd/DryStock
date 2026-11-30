@@ -1,0 +1,19 @@
+{
+  "source_files_sha256": {
+    "docs/hackathon/evidence/implementation-candidate/persistence-benchmark.json": "f778154eb30a9fc6fceb5bcd3994879ab1cefdb8ad5ff71b5656deaee0df2735",
+    "docs/hackathon/evidence/lazy-solver/measurements.json": "6bb026150f75d9d7ca43e8470f7335b918fdf960b0d71d2301d447b84e112e87",
+    "docs/hackathon/evidence/lazy-solver/candidate-tests.log": "792c521fb5ea758120f5416ad3649276f09ae90288434b9263c635d942649d98",
+    "docs/hackathon/evidence/lazy-solver/compat-tests.log": "460410cfd2d6bb3c42911b20186c04b20f0c1d01de89069b3af90a1278199c9a",
+    "docs/hackathon/evidence/implementation-candidate/frontend-tests.txt": "5883cf540b2c8f5ae19cb3976572618dad63e9abf4a9adf034db6ad73b5045b3",
+    "docs/hackathon/evidence/final-candidate-release/verified-summary.json": "9c3a40331cef6f19e2a1d54999715f51525b0c02ad96e48c640e3afdd92ca0c4",
+    "docs/hackathon/evidence/final-candidate-release/final-phase-requests.json": "d68128425ad678aff85b434083eaff1c96aad7b381c7323908b5cd08d7a21474",
+    "docs/hackathon/evidence/official-skill-use.md": "96d94e1ca2d592d094cb5515553627f327f28344ee8201999b0437e16b91e48e",
+    "docs/hackathon/well-architected-review.md": "87bb0e2b72641dbfd1ae08247a494e721c742535f1a51186e698d400e895820e",
+    "docs/hackathon/findings.md": "d634594083d719752058a151f06051e4edd1a2df5428c2ef045ea571e73b9a89"
+  },
+  "private_authentic_archive_sha256": "1782aaafa46221346ce64ae25075afddd9686e8fc419ad0d2ca988bdb5ffe2c0",
+  "pre_submission_git_head": "f2dbf897ae0170d4c72dd053e7f8e675725a47eb",
+  "private_snapshot_tracked_files": 409,
+  "curation_method": "Allowlisted fields and aggregates; no original evidence edited/deleted. Originals remain outside repository and in existing source tree.",
+  "created_utc": "2026-11-30T10:22:21.064996+00:00"
+}

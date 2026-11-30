@@ -1,0 +1,77 @@
+{
+  "plan_only": true,
+  "composition": "DryStockHackathonFinal",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "duration_frames": 5250,
+  "duration_seconds": 175,
+  "network_or_live_capture": false,
+  "new_image_assets": false,
+  "scenes": [
+    {
+      "name": "YardProblem",
+      "from_frame": 0,
+      "to_frame_exclusive": 450,
+      "duration_frames": 450,
+      "start_seconds": 0.0,
+      "end_seconds": 15.0
+    },
+    {
+      "name": "OfficialReview",
+      "from_frame": 450,
+      "to_frame_exclusive": 1050,
+      "duration_frames": 600,
+      "start_seconds": 15.0,
+      "end_seconds": 35.0
+    },
+    {
+      "name": "PersistenceSplit",
+      "from_frame": 1050,
+      "to_frame_exclusive": 1950,
+      "duration_frames": 900,
+      "start_seconds": 35.0,
+      "end_seconds": 65.0
+    },
+    {
+      "name": "ModeledImpact",
+      "from_frame": 1950,
+      "to_frame_exclusive": 3150,
+      "duration_frames": 1200,
+      "start_seconds": 65.0,
+      "end_seconds": 105.0
+    },
+    {
+      "name": "RecoveryAndTests",
+      "from_frame": 3150,
+      "to_frame_exclusive": 3900,
+      "duration_frames": 750,
+      "start_seconds": 105.0,
+      "end_seconds": 130.0
+    },
+    {
+      "name": "LiveProof",
+      "from_frame": 3900,
+      "to_frame_exclusive": 4950,
+      "duration_frames": 1050,
+      "start_seconds": 130.0,
+      "end_seconds": 165.0
+    },
+    {
+      "name": "Close",
+      "from_frame": 4950,
+      "to_frame_exclusive": 5250,
+      "duration_frames": 300,
+      "start_seconds": 165.0,
+      "end_seconds": 175.0
+    }
+  ],
+  "data_root": "public-evidence",
+  "scope_badges": [
+    "REVIEW COVERAGE",
+    "LOCAL MODELED CAPACITY",
+    "LOCAL TIMING / PYTHON 3.12",
+    "LIVE AWS / ONE WORKFLOW"
+  ],
+  "render_or_publication_performed": false
+}

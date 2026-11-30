@@ -1,0 +1,20 @@
+{
+  "classification": "CURATED_REVIEW_PROVENANCE",
+  "skill": "aws-well-architected-review",
+  "recorded_skill_version": 5,
+  "review_date": "2026-11-29",
+  "official_mcp_discovery_and_retrieval_recorded": true,
+  "reviewed_best_practices": 261,
+  "consolidated_findings": 14,
+  "findings_severity_counts": {
+    "critical": 0,
+    "high": 3,
+    "medium": 8,
+    "low": 3
+  },
+  "scope": "Framework foundations and all six Well-Architected pillars; counts describe review coverage, not compliance or certification",
+  "selected_recommendation": "Separate quota/lease control and immutable planning results while retaining transactional consistency",
+  "original_invocation_summary_sha256": "96d94e1ca2d592d094cb5515553627f327f28344ee8201999b0437e16b91e48e",
+  "full_confidential_review_not_included": true,
+  "evidence_limit": "Original tool transcript is primary invocation evidence; original reports/ledger are preserved privately"
+}

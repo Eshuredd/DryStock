@@ -1,0 +1,32 @@
+{
+  "documentation_and_claim_checks": "passed",
+  "local_links": "passed",
+  "public_package_sensitive_identifier_scan": "passed",
+  "public_package_files": 13,
+  "public_package_sha256": "7f96d366b8c28310d1012193a30ac6a61e094b0cb312aa9f8a172e07eb90046f",
+  "authentic_originals_preserved": 409,
+  "frozen_application_and_original_evidence": "unchanged",
+  "remotion_scenes": 7,
+  "remotion_frames": 5250,
+  "video_seconds": 175,
+  "narration_words": 349,
+  "estimated_overall_wpm": 119.7,
+  "scene_narration_words": [
+    31,
+    39,
+    61,
+    75,
+    52,
+    70,
+    21
+  ],
+  "aws_calls_tests_builds_images_recordings": 0,
+  "externally_published": false,
+  "committed_or_pushed": false,
+  "remaining_owner_steps": [
+    "Repository-wide public curation decision",
+    "Approve video implementation/render and publication",
+    "Publish write-up and video, fill real URLs",
+    "Confirm eligibility, submit and retain confirmation"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "package": "DryStock curated public evidence",
+  "classification": "Allowlisted local/functional summaries, not a repository-wide sanitization",
+  "source_head_before_submission_edits": "f2dbf897ae0170d4c72dd053e7f8e675725a47eb",
+  "private_original_archive_sha256": "1782aaafa46221346ce64ae25075afddd9686e8fc419ad0d2ca988bdb5ffe2c0",
+  "files_sha256": {
+    "benchmark-summary.csv": "d68ba3982c2e2985ea21a0d0e001a99b165ed0a1f895639ed8f16fa59ff0def5",
+    "claims.json": "8e9c67bd91285764305a420ded2f7e7e4f208ca2aecd7ed1bdaa9a674c100ba3",
+    "live-functional-results.json": "bd391d276903c0080ebe3d97d287e38f690a14692a903f5d1eedeeef41c41edb",
+    "live-request-ledger.json": "84615e546de144025953547e6439659890142718d6a2a61baf25e055ee785c9b",
+    "local-benchmark.json": "20136ad5beb8d6219c0575de0983057e958422c22bd19bdb1bccf117ff68c711",
+    "local-initialization.json": "c35f29d4ce3b43204ccf119eb305f95bc44c371c7bae9d6a534d0a3caf4e3231",
+    "README.md": "71efcc345d1e60aa63ca4ccefbc0ce8b75baf31ead198949b4507b64d4162a4a",
+    "regression-results.json": "55434946587dda855beabd7eb6fedd4fd8c2ece54f05d3c935c4cc92c027d3ba",
+    "reproduction.md": "70f37f6e74fdd2ef35890f4d90e2b9dab407ed7b7a0fcde12f08cdd460f0e3b9",
+    "review-provenance.json": "64ae786102a78db36a69001632b814550ca1a2a0e664ee77cd20c9a8a41fe286",
+    "sample-route-accounting.csv": "20e63dd870a87133d021834883b761256328d5b4f9c772807ebd1da6a49c7da6",
+    "source-provenance.json": "ef47102c1d8d269065d9bb13b9c343e95a6b8ebcd397b26455ff63181eddf8c0"
+  }
+}

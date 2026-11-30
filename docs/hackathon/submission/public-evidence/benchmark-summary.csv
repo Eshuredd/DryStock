@@ -1,0 +1,7 @@
+scenario,synthetic_padding_bytes,baseline_modeled_wu,candidate_modeled_wu,modeled_wu_reduction_percent,baseline_modeled_ru,candidate_modeled_ru,modeled_ru_change_percent,baseline_storage_calls,candidate_storage_calls,baseline_local_median_ms,candidate_local_median_ms,identical_normalized_responses
+sample,0,851,238,72.03,116,109,-6.03,64,82,168.0747,191.6703,True
+small-custom,0,341,154,54.84,54,63,16.67,64,82,137.3218,172.5345,True
+maximum-cardinality,0,1592,416,73.87,218,207,-5.05,64,82,175.6087,213.3749,True
+disrupted,0,825,238,71.15,112,109,-2.68,64,82,152.2056,199.6739,True
+sample,65536,3667,496,86.47,484,411,-15.08,64,82,199.01659999999998,233.80960000000002,True
+sample,131072,6483,752,88.4,852,699,-17.96,64,82,252.7498,290.0399,True

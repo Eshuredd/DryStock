@@ -1,0 +1,121 @@
+{
+  "classification": "LOCAL_DOCKER_PYTHON312",
+  "replicates_per_image": 3,
+  "candidate_import_before_ms": 653.4004940003797,
+  "candidate_import_after_ms": 212.41077600097924,
+  "candidate_reduction_percent": 67.4915,
+  "summary": {
+    "before-candidate": {
+      "import_ms": {
+        "median": 653.4004940003797,
+        "min": 613.1561340007465,
+        "max": 707.7134370010754
+      },
+      "health_ms": {
+        "median": 0.025819001166382805,
+        "min": 0.025336999897263013,
+        "max": 0.026116998924408108
+      },
+      "first_compute_ms": {
+        "median": 28.93417599989334,
+        "min": 28.741497999362764,
+        "max": 31.379867999930866
+      },
+      "warm_compute_ms": {
+        "median": 25.52924100018572,
+        "min": 25.13670999906026,
+        "max": 27.059225998527836
+      },
+      "cold_init_plus_first_compute_ms": {
+        "median": 682.6926820012886,
+        "min": 642.6355130006414,
+        "max": 739.755337999668
+      }
+    },
+    "after-candidate": {
+      "import_ms": {
+        "median": 212.41077600097924,
+        "min": 211.96098200016422,
+        "max": 222.8911469992454
+      },
+      "health_ms": {
+        "median": 0.02420999953756109,
+        "min": 0.024154998754966073,
+        "max": 0.044018999687978067
+      },
+      "first_compute_ms": {
+        "median": 483.1235720012046,
+        "min": 471.28674799932924,
+        "max": 489.08853600005386
+      },
+      "warm_compute_ms": {
+        "median": 25.873796999803744,
+        "min": 25.14407800117624,
+        "max": 26.26630600025237
+      },
+      "cold_init_plus_first_compute_ms": {
+        "median": 696.1132970009203,
+        "min": 683.7658590011415,
+        "max": 712.5399059987103
+      }
+    },
+    "before-compat": {
+      "import_ms": {
+        "median": 662.3251889996027,
+        "min": 632.7332599994406,
+        "max": 682.1352240003762
+      },
+      "health_ms": {
+        "median": 0.025381999876117334,
+        "min": 0.024703000235604122,
+        "max": 0.038701999073964544
+      },
+      "first_compute_ms": {
+        "median": 28.471257999626687,
+        "min": 28.17857500122045,
+        "max": 29.146015000151237
+      },
+      "warm_compute_ms": {
+        "median": 25.28094800072722,
+        "min": 25.029262998941704,
+        "max": 26.357866001490038
+      },
+      "cold_init_plus_first_compute_ms": {
+        "median": 692.0265360004123,
+        "min": 661.7792369997915,
+        "max": 710.8772650008177
+      }
+    },
+    "after-compat": {
+      "import_ms": {
+        "median": 207.93449399934616,
+        "min": 207.3156669994205,
+        "max": 211.5555599993968
+      },
+      "health_ms": {
+        "median": 0.023530999897047877,
+        "min": 0.0231120011449093,
+        "max": 0.02475400106050074
+      },
+      "first_compute_ms": {
+        "median": 463.61279399934574,
+        "min": 452.7510940006323,
+        "max": 476.5669110001909
+      },
+      "warm_compute_ms": {
+        "median": 25.718529999721795,
+        "min": 25.71443900160375,
+        "max": 26.81185599976743
+      },
+      "cold_init_plus_first_compute_ms": {
+        "median": 671.4153550001356,
+        "min": 661.1942669987911,
+        "max": 688.6002219998772
+      }
+    }
+  },
+  "scope": "local Docker Linux/amd64, exact shared Python3.12/dependencies, 1CPU/2GiB limits, no network; fresh Python/container, uncontrolled host caches",
+  "limitations": "Small serial local samples; no AWS cold-start, tail latency, real DynamoDB network/retry or worst-case solver guarantee.",
+  "first_compute_cost_is_deferred": true,
+  "aws_cold_start_reliability_proven": false
+}

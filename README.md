@@ -1,151 +1,150 @@
 # DryStock
 
-**Live demo:** [DryStock on AWS](https://d38gzj2yabm82w.cloudfront.net). The existing `drystock-demo` stack in ap-south-1 was updated on 11 October 2026 with both the Lambda backend and static Next.js frontend from `1d5e337`. Read the [verified deployment guide](DEPLOYMENT.md) and [architecture](AWS_ARCHITECTURE.md). Local and SAM pathways remain supported. The fixed 5 RCU / 5 WCU demo table can throttle under overlapping sample workflows; see the recorded verification limitations.
+**Weather-aware yard scheduling, with a deployed AWS persistence improvement verified for “Let the Agent Review You.”**
 
-A working demo for weather-aware material protection planning at recycling yards. Built for **Bharat Builds Environmental Hacks — Waste & Energy track, powered by AWS**. Local operation requires no AWS account. The cloud demo uses isolated temporary bearer sessions; it has no production user accounts, live forecast or scientifically calibrated damage model.
+DryStock helps a recycling-yard operator decide which material lots to cover or relocate before rain, using limited workers, forklifts, tarps and covered storage. It generates a feasible schedule, compares three greedy strategies, requires approval before completion, and preserves completed work when conditions change.
 
-The central decision is which whole lots to cover or relocate before rain, using limited crews, compatible tarpaulins, forklifts and covered positions. Leaving a lot exposed is always feasible and consumes nothing. Existing recycling software already handles inventory and warehouse operations; DryStock demonstrates a narrower resource-constrained planning problem, rather than claiming an absence of competitors.
+The yard, weather, prices and loss estimates are fictional. DryStock is a working planning/workflow demonstration, with independent validation; its objective values are not measured customer savings.
 
-## Run locally on Windows
+**Final checkpoint — November 30, 2026:** candidate deployed; legacy continuation and one fresh v2 workflow passed; all nine existing AWS resource identities preserved. Development and cloud testing are frozen for this hackathon.
 
-Prerequisites: Python 3.12–3.14, Node.js 20.9+ (tested with 22.19), npm and `rtk` as required by this workspace's instructions. Dependencies are already installed in this checkout.
+[Hackathon write-up](docs/hackathon/submission/write-up.md) · [Curated public evidence](docs/hackathon/submission/public-evidence/README.md) · [Reproduction](docs/hackathon/submission/public-evidence/reproduction.md) · [Submission content](docs/hackathon/submission/builder-center-submission.md)
 
-```powershell
-.\Start-DryStock.ps1
+## The application
+
+1. Use the supplied yard or enter a bounded custom scenario.
+2. Generate a CP-SAT plan and compare highest-value, highest-loss and benefit-per-worker-minute baselines.
+3. Review validation, approve the draft and attest a scheduled task as completed.
+4. Change the deadline or available resources and replan while retaining completed work.
+5. Reconcile the authoritative scenario, revision, plan history and audit events.
+
+CP-SAT uses one search worker and seed 7. An independent validator recomputes benefits and checks deadlines, resource compatibility, availability, overlaps and completed history. Simulated completion records operator attestation at scheduled times, rather than physical execution.
+
+## Existing AWS architecture
+
+```mermaid
+flowchart LR
+    B[Browser] --> CF[CloudFront]
+    CF --> S3[Private S3: static Next.js frontend]
+    B -->|HTTPS and temporary bearer session| API[API Gateway HTTP API]
+    API --> L[Lambda: Python 3.12]
+    L --> CP[CP-SAT, three baselines, independent validation]
+    L --> D[DynamoDB: existing session table]
+    L --> CW[CloudWatch logs]
+    ECR[ECR container image] -. deployment .-> L
+    CFn[CloudFormation] -. existing resources .-> L
 ```
 
-For a fresh checkout:
+The deployed static frontend calls API Gateway directly. Local development uses Next.js, FastAPI and SQLite. Shared planning/workflow logic supports both persistence adapters. Cloud demo sessions are isolated temporary capabilities with application-enforced expiry and DynamoDB TTL; they are not production user accounts.
 
-```powershell
-.\Start-DryStock.ps1 -Install
+The hackathon release reused the existing table, services and IAM permissions. It changed no provisioned capacity, billing mode, memory, timeout, TTL, encryption or frontend configuration.
+
+## Official AWS review and selected weakness
+
+The actual AWS Agent Toolkit **`aws-well-architected-review`** skill reviewed **261 best practices**, covering framework foundations and all six pillars, and produced **14 consolidated findings**. These are review-coverage counts, not a compliance score or AWS certification. [Curated invocation provenance](docs/hackathon/submission/public-evidence/review-provenance.json) preserves hashes of the authentic records without reproducing confidential findings.
+
+We selected repeated DynamoDB writes of large planning payloads: quota/lease updates touched the full session item, and lifecycle changes duplicated unchanged results. Even a GET charged its request counter against a large item. The improvement had a reproducible baseline and a substantive engineering challenge: reduce modeled write work while preserving concurrency and transactional correctness.
+
+## Before and after persistence
+
+```mermaid
+flowchart LR
+    subgraph Before[Legacy v1]
+        A[STATE: scenario, full current result, events, counters, lease]
+        H[PLAN: full historical result copies]
+    end
+    subgraph After[New v2: same table]
+        M[META: counters, owned lease, expiry, matching state version]
+        S[STATE: mutable scenario, events, lifecycle and result pointer]
+        P[PLAN: compact history and lifecycle metadata]
+        R[RESULT: immutable plan, baselines, original scenario, execution]
+        S --> R
+        P --> R
+        S -. atomic version advance .-> M
+    end
 ```
 
-Open [DryStock](http://127.0.0.1:3000) and [interactive API docs](http://127.0.0.1:8000/docs). The launcher runs the backend in a hidden process, runs the frontend in this terminal, and stops the backend when the launcher exits. If local execution policy blocks the script, use the two-terminal commands below; no system policy change is required.
+RESULT is published once inside the state/history transaction. Counter and lease updates use META; approval/completion update mutable metadata and hydrate the original API shape. STATE still contains the current scenario and bounded events, so this is a bounded normalization rather than constant-size business state.
 
-Backend terminal, from the project root:
+Preserved protections include revision compare-and-swap, atomic publication, quota enforcement, owned/unexpired leases, session isolation, expiry checks, independent validation and authoritative state/history reconciliation. Existing v1 sessions retain their layout until normal expiry; compatible binaries read/write both versions. Transactions were retained throughout.
 
-```powershell
-rtk proxy .\.venv\Scripts\python.exe -m uvicorn app.main:app --app-dir backend --host 127.0.0.1 --port 8000
-```
+## Before-and-after evidence
 
-Frontend terminal:
+### Local persistence experiment — capacity is modeled
 
-```powershell
-Set-Location frontend
-rtk proxy npm.cmd run dev
-```
+Frozen baseline and candidate ran the same 22-request workflow with identical scenarios, saved valid solver results and normalized API responses. Six cohorts × two versions × six replays produced **72 successful workflows / 1,584 successful local handler requests**. Capacity is modeled from item/operation traces in Moto; **no AWS ReturnConsumedCapacity was measured**.
 
-The Next.js server forwards `/api/*` to FastAPI. Set `BACKEND_URL` to change that upstream. SQLite defaults to `backend/drystock.sqlite3`; set `DRYSTOCK_DB` to change its path. Services bind to loopback. Browser tabs receive a four-hour demo capability and a separate SQLite yard under `<database-stem>.sessions/`; reload retains that tab's session. Sessions allow 300 requests and 20 plan generations; reset does not replenish quotas. This isolates demonstrations, rather than providing production user authentication. Anonymous local API calls retain the original SQLite yard for development compatibility; custom inputs require a session.
+| Sample workflow metric | Baseline | Candidate | Interpretation |
+|---|---:|---:|---|
+| Modeled write units | 851 | 238 | **72.03% fewer** |
+| Modeled read units | 116 | 109 | Sample improves; other scenarios can read more |
+| Storage API calls | 64 | 82 | Hydration adds calls |
+| Local Moto workflow median | 168.07 ms | 191.67 ms | **14.04% slower** |
+| Generated-state GET: modeled write units | 20 | 1 | **95% fewer counter-write units** |
+| Generated-state GET: modeled read units | 5 | 5 | Unchanged read units |
 
-## Choose planning inputs
+The 95% result describes the write incurred by quota accounting during a read endpoint. It does not mean 95% fewer reads or a write-free GET. Small-custom modeled read units rise **54 → 63 (+16.67%)**. All measured local persistence cohorts were slower. These timings exclude real network, Lambda and solver execution; synthetic size fixtures are not production traffic. [All cohorts and raw latency samples](docs/hackathon/submission/public-evidence/local-benchmark.json).
 
-**Use sample yard** restores the unchanged fictional Surat fixture, clears simulated work, restores default conditions and leaves no active plan. **Generate plan** remains the one-click sample demonstration. Earlier plans and audit events stay in Activity as historical snapshots; reset feedback appears above the workspace after an authoritative state refresh.
+### Local startup correction — separate experiment
 
-**Enter your own scenario** opens a guided editor for weather deadlines, material lots, total values and estimated exposed losses (rupees per lot), handling times (minutes), crew counts and required skills, worker/forklift availability, and tarp/bay capacities (kg) and compatible material codes. Start with empty inputs or explicitly copy the current yard. Defaults and monetary estimates are assumptions, not measured savings or fetched prices/weather. Protection benefit is computed from entered exposed loss and assumed loss reduction.
+Historical original-image evidence already showed initialization timeouts. We investigated instead of attributing later 503s to the persistence change. Deferring CP-SAT and OR-Tools version imports reduced candidate module initialization by **approximately 67.5% locally** in matched Python 3.12 containers.
 
-Save inputs before generating a draft. Both the form and server validate inputs. Limits are 30 lots, 6 workers, 3 forklifts, 6 tarps, 6 bays and 32 KiB per request. A custom save supersedes prior plans and is isolated to this demo session; it never rewrites the sample or benchmark files. Completed work cannot be supplied through the editor or API. Reset before replacing inputs after simulated completion; Change conditions and replanning retain the existing completed work and its occupied resources.
+| Local candidate median | Before lazy import | After |
+|---|---:|---:|
+| Module initialization | 653.40 ms | 212.41 ms |
+| First computation after initialization | 28.93 ms | 483.12 ms |
+| Cold initialization through first computation | 682.69 ms | 696.11 ms |
 
-## Demonstrate the workflow
+The work moves into the first computation. This is not an overall first-computation speedup or proof of AWS cold-start reliability. Three samples per image, uncontrolled host caches and one CPU/two GiB local limits constrain inference. [Saved startup measurements](docs/hackathon/submission/public-evidence/local-initialization.json).
 
-1. Generate a plan. Review the timeline, work instructions and independent validation result.
-2. Open **Compare strategies**. CP-SAT and three greedy rules use the same constraints; the interface reports improvements, ties, or a stronger baseline honestly.
-3. Approve the draft as manager. Completion is blocked until approval.
-4. Record L02 complete. In this demonstration, the action is attested as executed at its scheduled times. The scenario clock advances to its finish and its tarp remains allocated.
-5. Revise the scenario: cutoff 35, elapsed 12, forklift unavailable. Apply changes. The old plan and its approval become superseded.
-6. Generate and approve a new draft. Completed work remains protected; new work starts at/after elapsed time with available resources. Compare the revised results.
-7. Reload or restart the backend: approvals, completion records and audit events persist. **Activity** includes scenario snapshots for each stored plan. Reset restores the fictional yard while retaining audit and plan history.
+## Regression and final AWS verification
 
-The supplied brief ended mid-sentence at “This must remain” in the leave-unprotected section. The implementation treats that choice as always available and uses the supplied scope for the remaining workflows.
-
-## Planning model and correctness
-
-Each eligible action enumerates compatible crew, tarp/bay and forklift assignments. A CP-SAT Boolean selects the assignment and an optional interval schedules it at integer-minute resolution. At most one action is selected per lot. Per-worker and per-forklift no-overlap constraints enforce contention. At most one selected lot occupies each tarp or covered position for the event. Selected action intervals must fit inside every assigned person's and forklift's availability and the handling cutoff. Explicit skill fields enforce handling qualifications.
-
-The objective maximises additional assumed loss avoided, equivalent to minimising residual loss while holding completed work fixed. Currency uses whole rupees and effectiveness uses integer basis points. The solver gets five seconds, one search worker and seed 7. Results expose OPTIMAL/FEASIBLE status, time and the additional-benefit upper bound. FEASIBLE does not imply optimal. UNKNOWN results return a retryable 503; an empty valid plan is possible when there are no feasible actions. Scheduling does not minimise finish time or labour as a secondary objective.
-
-The independent validator imports neither OR-Tools nor assignment enumeration. It recomputes benefits, checks permitted actions, duration, cutoffs, crew identity/count/skills/availability, equipment, category/weight compatibility, persistent asset consumption, duplicate lot actions and pairwise resource overlaps. It validates completed history as well as new tasks. Optimiser and baseline outputs must pass validation; drafts are revalidated at approval.
-
-Baselines order lots by highest material value, highest exposed loss, or maximum assumed benefit per worker-minute. For each lot, they select the highest-benefit feasible action, then earliest start, enumerating integer start times. They do not optimise the entire set of decisions. Comparison tables are snapshots at generation and include the same already-completed benefit for every strategy.
-
-SQLite transactions serialise writes and optimistic revision numbers reject stale yard changes with HTTP 409. Plan generation preserves a scenario snapshot, invalidates earlier drafts/approvals, and writes audit events. Disruptions invalidate active approval. Completed history is immutable until an explicit demo reset. Completed tarps/bays cannot be reassigned. The clock cannot move backwards, and a revised cutoff cannot precede elapsed/completed work.
-
-## Assumptions and operational limits
-
-Weather, yard identity, material prices, expected losses and effectiveness are fictional assumptions. No scientific accuracy claim is made. Exposure/vulnerability inform operators; the optimiser uses the entered expected loss once, not an invented rain-damage equation. See [sample-data/README.md](sample-data/README.md).
-
-Completion records are explicitly **simulated, operator-attested execution at scheduled times**, not proof of real work or a live dispatch system. Multiple overlapping tasks can be recorded in either order because their attested intervals are fixed. The clock advances to the latest recorded finish. Approval remains valid for recording remaining tasks from that same schedule. Replanning restarts every unfinished task in full at/after the clock; there are no partial or in-progress operations in this MVP. Before operational use, add actual start/finish capture, in-progress locks and remaining work, delay handling, inspections and evidence.
-
-Other limits: whole lots, one lot per protection resource, a single rain event, deterministic durations, no travel/setup between tasks, no rainfall uncertainty, no weather-adjusted residual damage, no resource failure recovery for *already completed* protection, and no forklift weight-capacity model (tarps and bays have kg capacities). Custom scenarios are bounded demo inputs, not an operational dispatch system. FastAPI's `/api/validate` supports independent validation of supplied scenarios and tasks.
-
-## Tests and verification
-
-```powershell
-Set-Location backend
-rtk proxy C:\Users\eshum\OneDrive\Desktop\TransitShift\.venv\Scripts\python.exe -m pytest -q
-Set-Location ..\frontend
-rtk proxy npm.cmd run build
-rtk proxy npm.cmd audit
-```
-
-For other checkouts, substitute the absolute Python path or use `rtk proxy python -m pytest -q` after activating the venv. Tests cover small optima against an independent exhaustive search, baseline equivalence and demonstrated advantage, disabled workers/equipment, availability/skills, cutoff edge cases, resource incompatibility, worker/forklift overlap, tampered benefits, completed-resource preservation, transactional approval/completion/disruption, stale writes, persistent restart, and finishing all tasks. See [VERIFICATION.md](VERIFICATION.md) for the recorded results.
-
-Frontend dependencies are pinned by `frontend/package-lock.json`; exact tested Python dependencies are in `backend/requirements.lock.txt`. `requirements.txt` describes compatible major-version ranges. The tests use Starlette's HTTPX adapter, which currently emits an upstream deprecation warning; tests pass.
-
-Optional cloud-adapter development dependencies: `rtk proxy .\.venv\Scripts\python.exe -m pip install -r backend\requirements-cloud-test.txt`. With them installed, the current suite has 83 passing tests, including 21 cloud tests using local Moto doubles. Without them, the optional cloud tests skip and the local app continues to work. `rtk proxy npm.cmd --prefix frontend run test:api` runs six API-client tests.
-
-## API
-
-| Endpoint | Purpose |
+| Evidence | Result |
 |---|---|
-| `GET /api/health` | Local health / simulated mode |
-| `GET /api/state` | Scenario, revision, latest plan and recent audit events |
-| `POST /api/sessions` | Create isolated four-hour demo capability; body `{}` |
-| `POST /api/scenario` | Validate and save session-only `{revision, scenario}`; no supplied completions |
-| `POST /api/plans` | Optimise + compare, save a draft; body `{ "revision": 0 }` |
-| `POST /api/plans/{id}/approve` | Approve current validated draft with revision |
-| `POST /api/plans/{id}/tasks/{lot}/complete` | Record scheduled simulated completion with revision |
-| `POST /api/disruptions` | Cutoff/elapsed/forklift/worker changes with revision |
-| `GET /api/plans` | Latest 30 plans with original scenario snapshots |
-| `POST /api/validate` | Independently check supplied `{scenario, tasks}` |
-| `POST /api/reset` | Restore sample yard with revision; retain audit history |
+| Backend, each corrected Python 3.12 image | **188 passed**, 13 existing skips |
+| Frontend, saved `npm test` run | **50 passed**, zero failures |
+| Final CloudFormation / Lambda update | **UPDATE_COMPLETE / Active / Successful** |
+| Existing AWS resource identities | **All nine preserved** |
+| Single final health check | **HTTP 200, 2.43 seconds**, no retry |
+| First approved live optimization request | **3.64 seconds API end to end**, reported solver 1.347 seconds, status OPTIMAL |
+| Final workflow | Fresh v2 generation, approval and one task completion; independent plan/three-baseline validation; isolation and state/history reconciliation passed |
+| Legacy compatibility | Existing v1 session continued before expiry and remained unchanged after the v2 workflow |
 
-No endpoint sends messages, accesses weather providers or deploys. In SAM mode, generation calls the loopback AWS SAM API and independently checks the actual Lambda-compatible response before persistence; failed calls never silently fall back to local compute.
+The final phase used 15 requests, one session and one computation, with zero observed HTTP errors/throttles. SDK-internal retries were not measured. The v2 layout is supported by exact tested-image/factory configuration; no direct AWS physical marker read was available. Earlier failed health checks remain part of the recovery record.
 
-## Structure and implemented AWS SAM path
+Release used compatibility first, strictly verified image-only CloudFormation changes and a retained corrected compatibility rollback target. No infrastructure expansion or IAM changes were used to obtain success. [Curated live evidence](docs/hackathon/submission/public-evidence/live-functional-results.json).
 
-`frontend/`: Next.js App Router, TypeScript, Tailwind CSS, responsive operational UI.
-`backend/app/`: Pydantic schemas, CP-SAT optimiser, independent validator, baseline schedules, SQLite store and FastAPI routes.
-`backend/tests/`: Pytest tests. `sample-data/`: reproducible fictional fixture. `Start-DryStock.ps1`: local launcher.
+## Local reproduction
 
-`backend/app/engine.py` provides the shared stateless compute contract; `compute.py` selects local or SAM execution; `lambda_handler.py` handles stateless Lambda requests. `sam/` contains the Linux image, SAM template, events and real-execution verification scripts. `backend/benchmarks/` defines 29 fixed benchmark cases. The frontend adds result provenance, separate weight metrics, actual handling-input details and a before/after disruption view.
-
-**AWS SAM actually executed the real optimiser locally.** Both historical outcomes match local execution, including all three baselines. The image uses Linux Python 3.12, x86_64 and OR-Tools 9.15.6755, with 2,048 MB and a 30-second timeout. SQLite and workflow state remain local. Nothing is deployed to an AWS account. The actual architecture, installation, exact build/invoke/API commands and failure semantics are in [sam/README.md](sam/README.md).
-
-After building with `rtk proxy powershell -NoProfile -File sam\Invoke-Verify.ps1`, run these in two terminals from the project root:
+The following commands are for later local reproduction; they were not rerun during submission preparation. Prerequisites: Python 3.12–3.14, Node.js 20.9+ and npm; released images used Python 3.12.15. This workspace uses `rtk proxy`; outside it, the underlying command can be run directly.
 
 ```powershell
-rtk proxy powershell -NoProfile -File sam\Start-Api.ps1
+rtk proxy python -m venv .venv
+rtk proxy .\.venv\Scripts\python.exe -m pip install -r backend\requirements.lock.txt -r backend\requirements-cloud-test.txt
+rtk proxy npm.cmd --prefix frontend ci
+rtk proxy powershell -NoProfile -File .\Start-DryStock.ps1
 ```
+
+Open `http://127.0.0.1:3000`; the local backend uses SQLite and requires no AWS access.
 
 ```powershell
-rtk proxy powershell -NoProfile -File .\Start-DryStock.ps1 -ComputeBackend sam -Database artifacts\phase2-demo.sqlite3 -BackendPort 8001 -FrontendPort 3002
+rtk proxy .\.venv\Scripts\python.exe -m pytest -c backend\pytest.ini -q backend\tests
+rtk proxy npm.cmd --prefix frontend test
+rtk proxy .\.venv\Scripts\python.exe sam\hackathon_benchmark.py --repeats 5 --output artifacts\reproduced-persistence-benchmark.json
 ```
 
-Open [SAM demo](http://127.0.0.1:3002). Use the separate demonstration database; reset it if a prior run is present. Generate → compare → approve → record L02 → trigger demo disruption → generate → compare revised results. Restart the launcher with `-ComputeBackend local` to switch compute mode. The original launcher defaults remain local. Stop both terminals with Ctrl+C when finished.
+The benchmark uses Moto and saved fixtures, never live AWS capacity. Choose a new output path to preserve authentic evidence. [Reproduction scope, source hashes and prerequisites](docs/hackathon/submission/public-evidence/reproduction.md).
 
-Reproduce the expanded evidence and frontend checks:
+## Limitations and submission materials
 
-```powershell
-rtk proxy .\.venv\Scripts\python.exe backend\benchmarks\run.py
-rtk proxy .\.venv\Scripts\python.exe -m pytest backend\tests -q
-rtk proxy npm.cmd --prefix frontend run typecheck
-rtk proxy npm.cmd --prefix frontend run lint
-rtk proxy npm.cmd --prefix frontend run build
-rtk proxy npm.cmd --prefix frontend audit
-```
+The fixed provisioned bill was not reduced; actual AWS capacity, billing savings, repeated cold-start reliability, live contention handling and customer financial savings are unmeasured. One bounded live workflow is functional evidence rather than a load test. Remaining mutable state, fully hydrated history and demo-capability authentication limit production applicability.
 
-The predefined suite contains 29 independently validated cases: 14 improvements, 15 ties, mean absolute gain ₹1,089.34 and median ₹0. All 29 were OPTIMAL; no timeouts occurred. Relative mean is 5.56% and median 0.18% over 27 cases with nonzero baseline benefit. Original and historical disruption fixtures remain unchanged. See [benchmark report](artifacts/phase2/BENCHMARKS.md), [full machine-readable inputs/results](artifacts/phase2/benchmarks.json), [Phase 2 report](PHASE2_REPORT.md) and [2:50 demo script](DEMO_SCRIPT.md).
+The public entry should use the [curated evidence package](docs/hackathon/submission/public-evidence/README.md). Historical confidential reports and infrastructure exports remain in the repository/history pending owner-approved curation; this package does not sanitize that history. Authentic originals were preserved privately before documentation changes.
 
-A cloud deployment is optional for the user-specified AWS open-source SAM pathway and needs separate permission. Before any public deployment, add authentication and suitable hosting/persistence; local SAM execution does not establish cloud readiness or event acceptance.
+- [Final public write-up](docs/hackathon/submission/write-up.md)
+- [Copyable AWS Builder Center content](docs/hackathon/submission/builder-center-submission.md)
+- [175-second narration and scene plan](docs/hackathon/submission/video-script.md)
+- [Remotion production specification](docs/hackathon/submission/remotion-production-plan.md)
+- [Publication/submission checklist](docs/hackathon/submission/checklist.md)
 
-CP-SAT implementation follows Google's [optional interval and resource scheduling documentation](https://github.com/google/or-tools/blob/stable/ortools/sat/docs/scheduling.md) and [solver status documentation](https://developers.google.com/optimization/cp/cp_solver).
+No further cloud testing or live demo recording is authorized under the frozen release. The final cumulative allowance has no fresh sessions or computations left. Submission publication and Git commit/push require owner approval.

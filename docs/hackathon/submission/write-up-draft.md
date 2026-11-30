@@ -1,3 +1,5 @@
+> Superseded draft, retained for provenance. Use the finalized [public write-up](write-up.md) and [copyable submission content](builder-center-submission.md).
+
 # DryStock: smaller persistence writes, with the same safety guarantees
 
 DryStock schedules protection work in a simulated recycling yard before a weather deadline. It uses CP-SAT optimization to assign crews, forklifts, tarps and storage, then supports approval and operator-attested task completion. The application runs on existing AWS Lambda, API Gateway and DynamoDB infrastructure. All yard prices, weather and loss estimates are fictional.

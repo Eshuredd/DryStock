@@ -1,0 +1,34 @@
+{
+  "classification": "SAVED_LOCAL_TEST_RESULTS",
+  "backend_per_image": {
+    "candidate": {
+      "passed": 188,
+      "skipped": 13,
+      "environment": "Exact corrected Python3.12 image, network disabled"
+    },
+    "compat": {
+      "passed": 188,
+      "skipped": 13,
+      "environment": "Exact corrected Python3.12 image, network disabled"
+    }
+  },
+  "frontend": {
+    "tests": 50,
+    "passed": 50,
+    "failed": 0,
+    "command": "npm test",
+    "recorded_date": "2026-11-29"
+  },
+  "tests_rerun_during_submission_preparation": false,
+  "coverage": [
+    "Determinism and independent result validation",
+    "v1/v2 session compatibility",
+    "Quota and expiry",
+    "Revision CAS and atomic publication",
+    "Owned leases and concurrency races in a local double",
+    "Rollback of failed transactions",
+    "Hydration/lifecycle/history reconciliation",
+    "Solver-free noncompute imports"
+  ],
+  "limit": "Local tests do not prove distributed AWS concurrency or cold-start reliability"
+}

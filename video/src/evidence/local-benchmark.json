@@ -1,0 +1,5664 @@
+{
+  "classification": "LOCAL_EXECUTION_WITH_MODELED_CAPACITY",
+  "python": "3.14.6",
+  "moto": "5.2.3",
+  "boto3": "1.43.111",
+  "source_sha256": {
+    "frozen_original_store": "d25f037ae4e0b385aaef7bcb6b2d877f73916ae0b77b5b3a448d320c00962318",
+    "measured_candidate_store": "14ef85dc9a8dc6c1065a3a7a4ef5600ec351b43277afa66345c3d0dd90429b95",
+    "saved_fixtures": "3ea9e4968a69f67b6009359cd958a57efaabd7fecbe3b949675992dfbd3a58ca"
+  },
+  "recorded_utc": "2026-11-29T15:26:40.722016+00:00",
+  "successful_workflows": 72,
+  "successful_local_handler_requests": 1584,
+  "validated_generation_results": 144,
+  "cohorts": 6,
+  "workflow_requests": 22,
+  "repeats_for_latency": 5,
+  "matrix": [
+    {
+      "scenario": "sample",
+      "synthetic_padding_bytes": 0,
+      "baseline_modeled_wu": 851,
+      "candidate_modeled_wu": 238,
+      "modeled_wu_reduction_percent": 72.03,
+      "baseline_modeled_ru": 116,
+      "candidate_modeled_ru": 109,
+      "modeled_ru_change_percent": -6.03,
+      "baseline_storage_calls": 64,
+      "candidate_storage_calls": 82,
+      "baseline_local_median_ms": 168.0747,
+      "candidate_local_median_ms": 191.6703,
+      "identical_normalized_responses": true
+    },
+    {
+      "scenario": "small-custom",
+      "synthetic_padding_bytes": 0,
+      "baseline_modeled_wu": 341,
+      "candidate_modeled_wu": 154,
+      "modeled_wu_reduction_percent": 54.84,
+      "baseline_modeled_ru": 54,
+      "candidate_modeled_ru": 63,
+      "modeled_ru_change_percent": 16.67,
+      "baseline_storage_calls": 64,
+      "candidate_storage_calls": 82,
+      "baseline_local_median_ms": 137.3218,
+      "candidate_local_median_ms": 172.5345,
+      "identical_normalized_responses": true
+    },
+    {
+      "scenario": "maximum-cardinality",
+      "synthetic_padding_bytes": 0,
+      "baseline_modeled_wu": 1592,
+      "candidate_modeled_wu": 416,
+      "modeled_wu_reduction_percent": 73.87,
+      "baseline_modeled_ru": 218,
+      "candidate_modeled_ru": 207,
+      "modeled_ru_change_percent": -5.05,
+      "baseline_storage_calls": 64,
+      "candidate_storage_calls": 82,
+      "baseline_local_median_ms": 175.6087,
+      "candidate_local_median_ms": 213.3749,
+      "identical_normalized_responses": true
+    },
+    {
+      "scenario": "disrupted",
+      "synthetic_padding_bytes": 0,
+      "baseline_modeled_wu": 825,
+      "candidate_modeled_wu": 238,
+      "modeled_wu_reduction_percent": 71.15,
+      "baseline_modeled_ru": 112,
+      "candidate_modeled_ru": 109,
+      "modeled_ru_change_percent": -2.68,
+      "baseline_storage_calls": 64,
+      "candidate_storage_calls": 82,
+      "baseline_local_median_ms": 152.2056,
+      "candidate_local_median_ms": 199.6739,
+      "identical_normalized_responses": true
+    },
+    {
+      "scenario": "sample",
+      "synthetic_padding_bytes": 65536,
+      "baseline_modeled_wu": 3667,
+      "candidate_modeled_wu": 496,
+      "modeled_wu_reduction_percent": 86.47,
+      "baseline_modeled_ru": 484,
+      "candidate_modeled_ru": 411,
+      "modeled_ru_change_percent": -15.08,
+      "baseline_storage_calls": 64,
+      "candidate_storage_calls": 82,
+      "baseline_local_median_ms": 199.01659999999998,
+      "candidate_local_median_ms": 233.80960000000002,
+      "identical_normalized_responses": true
+    },
+    {
+      "scenario": "sample",
+      "synthetic_padding_bytes": 131072,
+      "baseline_modeled_wu": 6483,
+      "candidate_modeled_wu": 752,
+      "modeled_wu_reduction_percent": 88.4,
+      "baseline_modeled_ru": 852,
+      "candidate_modeled_ru": 699,
+      "modeled_ru_change_percent": -17.96,
+      "baseline_storage_calls": 64,
+      "candidate_storage_calls": 82,
+      "baseline_local_median_ms": 252.7498,
+      "candidate_local_median_ms": 290.0399,
+      "identical_normalized_responses": true
+    }
+  ],
+  "latency_samples": [
+    {
+      "scenario": "sample",
+      "synthetic_padding_bytes": 0,
+      "version": "baseline",
+      "uninstrumented_latency_samples_ms": [
+        [
+          {
+            "label": "create",
+            "ms": 6.3858
+          },
+          {
+            "label": "scenario",
+            "ms": 9.2559
+          },
+          {
+            "label": "initial:state",
+            "ms": 4.1924
+          },
+          {
+            "label": "initial:history",
+            "ms": 5.7853
+          },
+          {
+            "label": "generate",
+            "ms": 17.5051
+          },
+          {
+            "label": "generated:state",
+            "ms": 4.4946
+          },
+          {
+            "label": "generated:history",
+            "ms": 6.2798
+          },
+          {
+            "label": "approve",
+            "ms": 16.3305
+          },
+          {
+            "label": "approved:state",
+            "ms": 4.5009
+          },
+          {
+            "label": "approved:history",
+            "ms": 5.9107
+          },
+          {
+            "label": "complete",
+            "ms": 8.9254
+          },
+          {
+            "label": "completed:state",
+            "ms": 5.1156
+          },
+          {
+            "label": "completed:history",
+            "ms": 6.605
+          },
+          {
+            "label": "disrupt",
+            "ms": 10.334
+          },
+          {
+            "label": "disrupted:state",
+            "ms": 5.1279
+          },
+          {
+            "label": "disrupted:history",
+            "ms": 7.1294
+          },
+          {
+            "label": "regenerate",
+            "ms": 19.3389
+          },
+          {
+            "label": "regenerated:state",
+            "ms": 4.5234
+          },
+          {
+            "label": "regenerated:history",
+            "ms": 7.3332
+          },
+          {
+            "label": "reset",
+            "ms": 10.4245
+          },
+          {
+            "label": "reset:state",
+            "ms": 4.4738
+          },
+          {
+            "label": "reset:history",
+            "ms": 7.1715
+          }
+        ],
+        [
+          {
+            "label": "create",
+            "ms": 6.6295
+          },
+          {
+            "label": "scenario",
+            "ms": 8.4874
+          },
+          {
+            "label": "initial:state",
+            "ms": 3.6643
+          },
+          {
+            "label": "initial:history",
+            "ms": 5.1474
+          },
+          {
+            "label": "generate",
+            "ms": 16.3925
+          },
+          {
+            "label": "generated:state",
+            "ms": 4.2958
+          },
+          {
+            "label": "generated:history",
+            "ms": 6.0223
+          },
+          {
+            "label": "approve",
+            "ms": 8.4942
+          },
+          {
+            "label": "approved:state",
+            "ms": 4.1135
+          },
+          {
+            "label": "approved:history",
+            "ms": 5.8627
+          },
+          {
+            "label": "complete",
+            "ms": 8.6708
+          },
+          {
+            "label": "completed:state",
+            "ms": 4.4985
+          },
+          {
+            "label": "completed:history",
+            "ms": 5.9194
+          },
+          {
+            "label": "disrupt",
+            "ms": 16.2554
+          },
+          {
+            "label": "disrupted:state",
+            "ms": 4.5523
+          },
+          {
+            "label": "disrupted:history",
+            "ms": 5.7594
+          },
+          {
+            "label": "regenerate",
+            "ms": 16.3204
+          },
+          {
+            "label": "regenerated:state",
+            "ms": 4.2705
+          },
+          {
+            "label": "regenerated:history",
+            "ms": 6.7057
+          },
+          {
+            "label": "reset",
+            "ms": 8.9529
+          },
+          {
+            "label": "reset:state",
+            "ms": 3.7932
+          },
+          {
+            "label": "reset:history",
+            "ms": 6.3772
+          }
+        ],
+        [
+          {
+            "label": "create",
+            "ms": 6.3832
+          },
+          {
+            "label": "scenario",
+            "ms": 8.078
+          },
+          {
+            "label": "initial:state",
+            "ms": 3.6191
+          },
+          {
+            "label": "initial:history",
+            "ms": 5.0095
+          },
+          {
+            "label": "generate",
+            "ms": 16.5275
+          },
+          {
+            "label": "generated:state",
+            "ms": 4.2176
+          },
+          {
+            "label": "generated:history",
+            "ms": 5.8523
+          },
+          {
+            "label": "approve",
+            "ms": 8.4236
+          },
+          {
+            "label": "approved:state",
+            "ms": 4.2237
+          },
+          {
+            "label": "approved:history",
+            "ms": 5.9513
+          },
+          {
+            "label": "complete",
+            "ms": 9.2958
+          },
+          {
+            "label": "completed:state",
+            "ms": 4.33
+          },
+          {
+            "label": "completed:history",
+            "ms": 6.2194
+          },
+          {
+            "label": "disrupt",
+            "ms": 8.9603
+          },
+          {
+            "label": "disrupted:state",
+            "ms": 4.2662
+          },
+          {
+            "label": "disrupted:history",
+            "ms": 5.9999
+          },
+          {
+            "label": "regenerate",
+            "ms": 23.0798
+          },
+          {
+            "label": "regenerated:state",
+            "ms": 4.1666
+          },
+          {
+            "label": "regenerated:history",
+            "ms": 6.4211
+          },
+          {
+            "label": "reset",
+            "ms": 9.1532
+          },
+          {
+            "label": "reset:state",
+            "ms": 3.7943
+          },
+          {
+            "label": "reset:history",
+            "ms": 6.358
+          }
+        ],
+        [
+          {
+            "label": "create",
+            "ms": 6.4636
+          },
+          {
+            "label": "scenario",
+            "ms": 8.5413
+          },
+          {
+            "label": "initial:state",
+            "ms": 3.778
+          },
+          {
+            "label": "initial:history",
+            "ms": 5.2274
+          },
+          {
+            "label": "generate",
+            "ms": 16.1757
+          },
+          {
+            "label": "generated:state",
+            "ms": 4.5726
+          },
+          {
+            "label": "generated:history",
+            "ms": 5.9842
+          },
+          {
+            "label": "approve",
+            "ms": 9.5582
+          },
+          {
+            "label": "approved:state",
+            "ms": 4.7606
+          },
+          {
+            "label": "approved:history",
+            "ms": 6.4752
+          },
+          {
+            "label": "complete",
+            "ms": 9.6268
+          },
+          {
+            "label": "completed:state",
+            "ms": 4.9782
+          },
+          {
+            "label": "completed:history",
+            "ms": 6.125
+          },
+          {
+            "label": "disrupt",
+            "ms": 10.3368
+          },
+          {
+            "label": "disrupted:state",
+            "ms": 5.0673
+          },
+          {
+            "label": "disrupted:history",
+            "ms": 7.2166
+          },
+          {
+            "label": "regenerate",
+            "ms": 19.0856
+          },
+          {
+            "label": "regenerated:state",
+            "ms": 4.6705
+          },
+          {
+            "label": "regenerated:history",
+            "ms": 7.3293
+          },
+          {
+            "label": "reset",
+            "ms": 10.6253
+          },
+          {
+            "label": "reset:state",
+            "ms": 4.4011
+          },
+          {
+            "label": "reset:history",
+            "ms": 7.0754
+          }
+        ],
+        [
+          {
+            "label": "create",
+            "ms": 6.5495
+          },
+          {
+            "label": "scenario",
+            "ms": 9.0556
+          },
+          {
+            "label": "initial:state",
+            "ms": 4.2284
+          },
+          {
+            "label": "initial:history",
+            "ms": 5.5999
+          },
+          {
+            "label": "generate",
+            "ms": 17.114
+          },
+          {
+            "label": "generated:state",
+            "ms": 4.8554
+          },
+          {
+            "label": "generated:history",
+            "ms": 6.5629
+          },
+          {
+            "label": "approve",
+            "ms": 9.1511
+          },
+          {
+            "label": "approved:state",
+            "ms": 4.7986
+          },
+          {
+            "label": "approved:history",
+            "ms": 6.6672
+          },
+          {
+            "label": "complete",
+            "ms": 9.7686
+          },
+          {
+            "label": "completed:state",
+            "ms": 4.698
+          },
+          {
+            "label": "completed:history",
+            "ms": 8.4356
+          },
+          {
+            "label": "disrupt",
+            "ms": 10.3689
+          },
+          {
+            "label": "disrupted:state",
+            "ms": 4.8078
+          },
+          {
+            "label": "disrupted:history",
+            "ms": 6.8417
+          },
+          {
+            "label": "regenerate",
+            "ms": 18.7984
+          },
+          {
+            "label": "regenerated:state",
+            "ms": 5.0822
+          },
+          {
+            "label": "regenerated:history",
+            "ms": 7.9515
+          },
+          {
+            "label": "reset",
+            "ms": 10.8566
+          },
+          {
+            "label": "reset:state",
+            "ms": 4.8641
+          },
+          {
+            "label": "reset:history",
+            "ms": 7.4571
+          }
+        ]
+      ],
+      "metered_successful_workflows": 1,
+      "latency_successful_workflows": 5,
+      "local_request_count": 132,
+      "independently_validated_results_per_workflow": 2,
+      "unexpected_errors": 0
+    },
+    {
+      "scenario": "sample",
+      "synthetic_padding_bytes": 0,
+      "version": "candidate",
+      "uninstrumented_latency_samples_ms": [
+        [
+          {
+            "label": "create",
+            "ms": 7.2685
+          },
+          {
+            "label": "scenario",
+            "ms": 9.4853
+          },
+          {
+            "label": "initial:state",
+            "ms": 3.7247
+          },
+          {
+            "label": "initial:history",
+            "ms": 5.2601
+          },
+          {
+            "label": "generate",
+            "ms": 19.0725
+          },
+          {
+            "label": "generated:state",
+            "ms": 5.4536
+          },
+          {
+            "label": "generated:history",
+            "ms": 7.2845
+          },
+          {
+            "label": "approve",
+            "ms": 11.6608
+          },
+          {
+            "label": "approved:state",
+            "ms": 6.4634
+          },
+          {
+            "label": "approved:history",
+            "ms": 7.2106
+          },
+          {
+            "label": "complete",
+            "ms": 12.0556
+          },
+          {
+            "label": "completed:state",
+            "ms": 5.7009
+          },
+          {
+            "label": "completed:history",
+            "ms": 6.9744
+          },
+          {
+            "label": "disrupt",
+            "ms": 11.5511
+          },
+          {
+            "label": "disrupted:state",
+            "ms": 5.6912
+          },
+          {
+            "label": "disrupted:history",
+            "ms": 7.1814
+          },
+          {
+            "label": "regenerate",
+            "ms": 22.3489
+          },
+          {
+            "label": "regenerated:state",
+            "ms": 7.0514
+          },
+          {
+            "label": "regenerated:history",
+            "ms": 9.4964
+          },
+          {
+            "label": "reset",
+            "ms": 12.5037
+          },
+          {
+            "label": "reset:state",
+            "ms": 3.98
+          },
+          {
+            "label": "reset:history",
+            "ms": 9.0901
+          }
+        ],
+        [
+          {
+            "label": "create",
+            "ms": 6.818
+          },
+          {
+            "label": "scenario",
+            "ms": 9.4578
+          },
+          {
+            "label": "initial:state",
+            "ms": 3.7473
+          },
+          {
+            "label": "initial:history",
+            "ms": 5.3339
+          },
+          {
+            "label": "generate",
+            "ms": 19.5462
+          },
+          {
+            "label": "generated:state",
+            "ms": 5.8999
+          },
+          {
+            "label": "generated:history",
+            "ms": 6.9073
+          },
+          {
+            "label": "approve",
+            "ms": 11.9128
+          },
+          {
+            "label": "approved:state",
+            "ms": 6.1104
+          },
+          {
+            "label": "approved:history",
+            "ms": 7.0359
+          },
+          {
+            "label": "complete",
+            "ms": 11.6491
+          },
+          {
+            "label": "completed:state",
+            "ms": 5.4057
+          },
+          {
+            "label": "completed:history",
+            "ms": 6.6736
+          },
+          {
+            "label": "disrupt",
+            "ms": 11.3989
+          },
+          {
+            "label": "disrupted:state",
+            "ms": 5.2733
+          },
+          {
+            "label": "disrupted:history",
+            "ms": 6.6933
+          },
+          {
+            "label": "regenerate",
+            "ms": 20.0825
+          },
+          {
+            "label": "regenerated:state",
+            "ms": 5.4179
+          },
+          {
+            "label": "regenerated:history",
+            "ms": 8.7908
+          },
+          {
+            "label": "reset",
+            "ms": 11.7285
+          },
+          {
+            "label": "reset:state",
+            "ms": 3.6264
+          },
+          {
+            "label": "reset:history",
+            "ms": 9.1519
+          }
+        ],
+        [
+          {
+            "label": "create",
+            "ms": 7.7939
+          },
+          {
+            "label": "scenario",
+            "ms": 10.1621
+          },
+          {
+            "label": "initial:state",
+            "ms": 3.9554
+          },
+          {
+            "label": "initial:history",
+            "ms": 5.3558
+          },
+          {
+            "label": "generate",
+            "ms": 18.2854
+          },
+          {
+            "label": "generated:state",
+            "ms": 5.4311
+          },
+          {
+            "label": "generated:history",
+            "ms": 7.1977
+          },
+          {
+            "label": "approve",
+            "ms": 13.4652
+          },
+          {
+            "label": "approved:state",
+            "ms": 6.3458
+          },
+          {
+            "label": "approved:history",
+            "ms": 7.465
+          },
+          {
+            "label": "complete",
+            "ms": 12.0267
+          },
+          {
+            "label": "completed:state",
+            "ms": 5.9733
+          },
+          {
+            "label": "completed:history",
+            "ms": 6.6273
+          },
+          {
+            "label": "disrupt",
+            "ms": 11.121
+          },
+          {
+            "label": "disrupted:state",
+            "ms": 5.559
+          },
+          {
+            "label": "disrupted:history",
+            "ms": 6.8229
+          },
+          {
+            "label": "regenerate",
+            "ms": 20.1169
+          },
+          {
+            "label": "regenerated:state",
+            "ms": 5.3103
+          },
+          {
+            "label": "regenerated:history",
+            "ms": 8.7382
+          },
+          {
+            "label": "reset",
+            "ms": 11.8859
+          },
+          {
+            "label": "reset:state",
+            "ms": 3.5663
+          },
+          {
+            "label": "reset:history",
+            "ms": 8.4651
+          }
+        ],
+        [
+          {
+            "label": "create",
+            "ms": 7.192
+          },
+          {
+            "label": "scenario",
+            "ms": 9.3956
+          },
+          {
+            "label": "initial:state",
+            "ms": 3.7852
+          },
+          {
+            "label": "initial:history",
+            "ms": 5.5644
+          },
+          {
+            "label": "generate",
+            "ms": 19.5044
+          },
+          {
+            "label": "generated:state",
+            "ms": 5.5633
+          },
+          {
+            "label": "generated:history",
+            "ms": 6.9008
+          },
+          {
+            "label": "approve",
+            "ms": 11.3037
+          },
+          {
+            "label": "approved:state",
+            "ms": 5.362
+          },
+          {
+            "label": "approved:history",
+            "ms": 6.9548
+          },
+          {
+            "label": "complete",
+            "ms": 11.8935
+          },
+          {
+            "label": "completed:state",
+            "ms": 5.6845
+          },
+          {
+            "label": "completed:history",
+            "ms": 7.2452
+          },
+          {
+            "label": "disrupt",
+            "ms": 11.5619
+          },
+          {
+            "label": "disrupted:state",
+            "ms": 5.3818
+          },
+          {
+            "label": "disrupted:history",
+            "ms": 7.0976
+          },
+          {
+            "label": "regenerate",
+            "ms": 20.5564
+          },
+          {
+            "label": "regenerated:state",
+            "ms": 5.3067
+          },
+          {
+            "label": "regenerated:history",
+            "ms": 9.4838
+          },
+          {
+            "label": "reset",
+            "ms": 13.0804
+          },
+          {
+            "label": "reset:state",
+            "ms": 4.0062
+          },
+          {
+            "label": "reset:history",
+            "ms": 9.6507
+          }
+        ],
+        [
+          {
+            "label": "create",
+            "ms": 6.7467
+          },
+          {
+            "label": "scenario",
+            "ms": 8.9538
+          },
+          {
+            "label": "initial:state",
+            "ms": 3.5863
+          },
+          {
+            "label": "initial:history",
+            "ms": 5.1275
+          },
+          {
+            "label": "generate",
+            "ms": 18.1083
+          },
+          {
+            "label": "generated:state",
+            "ms": 5.2011
+          },
+          {
+            "label": "generated:history",
+            "ms": 6.6174
+          },
+          {
+            "label": "approve",
+            "ms": 11.1317
+          },
+          {
+            "label": "approved:state",
+            "ms": 5.3671
+          },
+          {
+            "label": "approved:history",
+            "ms": 6.9094
+          },
+          {
+            "label": "complete",
+            "ms": 11.9262
+          },
+          {
+            "label": "completed:state",
+            "ms": 5.665
+          },
+          {
+            "label": "completed:history",
+            "ms": 7.0012
+          },
+          {
+            "label": "disrupt",
+            "ms": 11.4089
+          },
+          {
+            "label": "disrupted:state",
+            "ms": 5.5769
+          },
+          {
+            "label": "disrupted:history",
+            "ms": 7.0333
+          },
+          {
+            "label": "regenerate",
+            "ms": 21.4752
+          },
+          {
+            "label": "regenerated:state",
+            "ms": 5.8664
+          },
+          {
+            "label": "regenerated:history",
+            "ms": 9.3735
+          },
+          {
+            "label": "reset",
+            "ms": 12.288
+          },
+          {
+            "label": "reset:state",
+            "ms": 3.8017
+          },
+          {
+            "label": "reset:history",
+            "ms": 9.3537
+          }
+        ]
+      ],
+      "metered_successful_workflows": 1,
+      "latency_successful_workflows": 5,
+      "local_request_count": 132,
+      "independently_validated_results_per_workflow": 2,
+      "unexpected_errors": 0
+    },
+    {
+      "scenario": "small-custom",
+      "synthetic_padding_bytes": 0,
+      "version": "baseline",
+      "uninstrumented_latency_samples_ms": [
+        [
+          {
+            "label": "create",
+            "ms": 6.5722
+          },
+          {
+            "label": "scenario",
+            "ms": 9.18
+          },
+          {
+            "label": "initial:state",
+            "ms": 3.7451
+          },
+          {
+            "label": "initial:history",
+            "ms": 5.3668
+          },
+          {
+            "label": "generate",
+            "ms": 14.8341
+          },
+          {
+            "label": "generated:state",
+            "ms": 3.6476
+          },
+          {
+            "label": "generated:history",
+            "ms": 5.1212
+          },
+          {
+            "label": "approve",
+            "ms": 6.9131
+          },
+          {
+            "label": "approved:state",
+            "ms": 3.6125
+          },
+          {
+            "label": "approved:history",
+            "ms": 4.9876
+          },
+          {
+            "label": "complete",
+            "ms": 7.0499
+          },
+          {
+            "label": "completed:state",
+            "ms": 3.6499
+          },
+          {
+            "label": "completed:history",
+            "ms": 5.1224
+          },
+          {
+            "label": "disrupt",
+            "ms": 7.449
+          },
+          {
+            "label": "disrupted:state",
+            "ms": 3.609
+          },
+          {
+            "label": "disrupted:history",
+            "ms": 5.1647
+          },
+          {
+            "label": "regenerate",
+            "ms": 14.1074
+          },
+          {
+            "label": "regenerated:state",
+            "ms": 3.6244
+          },
+          {
+            "label": "regenerated:history",
+            "ms": 5.5057
+          },
+          {
+            "label": "reset",
+            "ms": 8.5402
+          },
+          {
+            "label": "reset:state",
+            "ms": 3.832
+          },
+          {
+            "label": "reset:history",
+            "ms": 5.687
+          }
+        ],
+        [
+          {
+            "label": "create",
+            "ms": 6.7298
+          },
+          {
+            "label": "scenario",
+            "ms": 8.7818
+          },
+          {
+            "label": "initial:state",
+            "ms": 3.5793
+          },
+          {
+            "label": "initial:history",
+            "ms": 5.0243
+          },
+          {
+            "label": "generate",
+            "ms": 14.6624
+          },
+          {
+            "label": "generated:state",
+            "ms": 4.09
+          },
+          {
+            "label": "generated:history",
+            "ms": 5.2446
+          },
+          {
+            "label": "approve",
+            "ms": 7.0503
+          },
+          {
+            "label": "approved:state",
+            "ms": 3.6863
+          },
+          {
+            "label": "approved:history",
+            "ms": 5.0243
+          },
+          {
+            "label": "complete",
+            "ms": 7.0363
+          },
+          {
+            "label": "completed:state",
+            "ms": 3.6878
+          },
+          {
+            "label": "completed:history",
+            "ms": 5.0194
+          },
+          {
+            "label": "disrupt",
+            "ms": 7.5244
+          },
+          {
+            "label": "disrupted:state",
+            "ms": 3.6667
+          },
+          {
+            "label": "disrupted:history",
+            "ms": 5.0302
+          },
+          {
+            "label": "regenerate",
+            "ms": 14.0517
+          },
+          {
+            "label": "regenerated:state",
+            "ms": 3.5952
+          },
+          {
+            "label": "regenerated:history",
+            "ms": 5.5722
+          },
+          {
+            "label": "reset",
+            "ms": 8.6484
+          },
+          {
+            "label": "reset:state",
+            "ms": 3.7196
+          },
+          {
+            "label": "reset:history",
+            "ms": 5.8891
+          }
+        ],
+        [
+          {
+            "label": "create",
+            "ms": 13.0432
+          },
+          {
+            "label": "scenario",
+            "ms": 8.1324
+          },
+          {
+            "label": "initial:state",
+            "ms": 3.4188
+          },
+          {
+            "label": "initial:history",
+            "ms": 4.8276
+          },
+          {
+            "label": "generate",
+            "ms": 14.4166
+          },
+          {
+            "label": "generated:state",
+            "ms": 3.5733
+          },
+          {
+            "label": "generated:history",
+            "ms": 5.1112
+          },
+          {
+            "label": "approve",
+            "ms": 7.0685
+          },
+          {
+            "label": "approved:state",
+            "ms": 3.6527
+          },
+          {
+            "label": "approved:history",
+            "ms": 5.4124
+          },
+          {
+            "label": "complete",
+            "ms": 7.2846
+          },
+          {
+            "label": "completed:state",
+            "ms": 3.5932
+          },
+          {
+            "label": "completed:history",
+            "ms": 5.5584
+          },
+          {
+            "label": "disrupt",
+            "ms": 7.0653
+          },
+          {
+            "label": "disrupted:state",
+            "ms": 3.6277
+          },
+          {
+            "label": "disrupted:history",
+            "ms": 5.2018
+          },
+          {
+            "label": "regenerate",
+            "ms": 14.4114
+          },
+          {
+            "label": "regenerated:state",
+            "ms": 3.6115
+          },
+          {
+            "label": "regenerated:history",
+            "ms": 5.5194
+          },
+          {
+            "label": "reset",
+            "ms": 7.8573
+          },
+          {
+            "label": "reset:state",
+            "ms": 3.6845
+          },
+          {
+            "label": "reset:history",
+            "ms": 5.8048
+          }
+        ],
+        [
+          {
+            "label": "create",
+            "ms": 5.9785
+          },
+          {
+            "label": "scenario",
+            "ms": 7.9262
+          },
+          {
+            "label": "initial:state",
+            "ms": 3.3783
+          },
+          {
+            "label": "initial:history",
+            "ms": 4.8279
+          },
+          {
+            "label": "generate",
+            "ms": 14.0073
+          },
+          {
+            "label": "generated:state",
+            "ms": 3.6031
+          },
+          {
+            "label": "generated:history",
+            "ms": 5.0396
+          },
+          {
+            "label": "approve",
+            "ms": 7.0746
+          },
+          {
+            "label": "approved:state",
+            "ms": 3.5741
+          },
+          {
+            "label": "approved:history",
+            "ms": 5.2471
+          },
+          {
+            "label": "complete",
+            "ms": 7.2244
+          },
+          {
+            "label": "completed:state",
+            "ms": 3.6639
+          },
+          {
+            "label": "completed:history",
+            "ms": 5.1829
+          },
+          {
+            "label": "disrupt",
+            "ms": 13.9362
+          },
+          {
+            "label": "disrupted:state",
+            "ms": 3.7953
+          },
+          {
+            "label": "disrupted:history",
+            "ms": 5.0894
+          },
+          {
+            "label": "regenerate",
+            "ms": 13.9335
+          },
+          {
+            "label": "regenerated:state",
+            "ms": 3.5664
+          },
+          {
+            "label": "regenerated:history",
+            "ms": 5.5729
+          },
+          {
+            "label": "reset",
+            "ms": 8.1893
+          },
+          {
+            "label": "reset:state",
+            "ms": 3.6598
+          },
+          {
+            "label": "reset:history",
+            "ms": 5.7952
+          }
+        ],
+        [
+          {
+            "label": "create",
+            "ms": 6.1944
+          },
+          {
+            "label": "scenario",
+            "ms": 7.7795
+          },
+          {
+            "label": "initial:state",
+            "ms": 3.339
+          },
+          {
+            "label": "initial:history",
+            "ms": 4.7834
+          },
+          {
+            "label": "generate",
+            "ms": 14.4711
+          },
+          {
+            "label": "generated:state",
+            "ms": 4.0709
+          },
+          {
+            "label": "generated:history",
+            "ms": 5.2846
+          },
+          {
+            "label": "approve",
+            "ms": 7.2536
+          },
+          {
+            "label": "approved:state",
+            "ms": 3.7771
+          },
+          {
+            "label": "approved:history",
+            "ms": 5.2883
+          },
+          {
+            "label": "complete",
+            "ms": 7.2924
+          },
+          {
+            "label": "completed:state",
+            "ms": 4.1057
+          },
+          {
+            "label": "completed:history",
+            "ms": 5.7044
+          },
+          {
+            "label": "disrupt",
+            "ms": 7.1592
+          },
+          {
+            "label": "disrupted:state",
+            "ms": 3.6057
+          },
+          {
+            "label": "disrupted:history",
+            "ms": 5.0347
+          },
+          {
+            "label": "regenerate",
+            "ms": 14.0257
+          },
+          {
+            "label": "regenerated:state",
+            "ms": 3.5724
+          },
+          {
+            "label": "regenerated:history",
+            "ms": 5.6326
+          },
+          {
+            "label": "reset",
+            "ms": 7.8701
+          },
+          {
+            "label": "reset:state",
+            "ms": 3.7859
+          },
+          {
+            "label": "reset:history",
+            "ms": 5.6882
+          }
+        ]
+      ],
+      "metered_successful_workflows": 1,
+      "latency_successful_workflows": 5,
+      "local_request_count": 132,
+      "independently_validated_results_per_workflow": 2,
+      "unexpected_errors": 0
+    },
+    {
+      "scenario": "small-custom",
+      "synthetic_padding_bytes": 0,
+      "version": "candidate",
+      "uninstrumented_latency_samples_ms": [
+        [
+          {
+            "label": "create",
+            "ms": 8.4391
+          },
+          {
+            "label": "scenario",
+            "ms": 8.9388
+          },
+          {
+            "label": "initial:state",
+            "ms": 3.4673
+          },
+          {
+            "label": "initial:history",
+            "ms": 4.823
+          },
+          {
+            "label": "generate",
+            "ms": 16.5184
+          },
+          {
+            "label": "generated:state",
+            "ms": 4.738
+          },
+          {
+            "label": "generated:history",
+            "ms": 6.4508
+          },
+          {
+            "label": "approve",
+            "ms": 9.9027
+          },
+          {
+            "label": "approved:state",
+            "ms": 4.9681
+          },
+          {
+            "label": "approved:history",
+            "ms": 6.739
+          },
+          {
+            "label": "complete",
+            "ms": 9.9018
+          },
+          {
+            "label": "completed:state",
+            "ms": 4.9201
+          },
+          {
+            "label": "completed:history",
+            "ms": 6.5443
+          },
+          {
+            "label": "disrupt",
+            "ms": 11.2366
+          },
+          {
+            "label": "disrupted:state",
+            "ms": 5.629
+          },
+          {
+            "label": "disrupted:history",
+            "ms": 6.6675
+          },
+          {
+            "label": "regenerate",
+            "ms": 18.7227
+          },
+          {
+            "label": "regenerated:state",
+            "ms": 4.9693
+          },
+          {
+            "label": "regenerated:history",
+            "ms": 8.2784
+          },
+          {
+            "label": "reset",
+            "ms": 11.0001
+          },
+          {
+            "label": "reset:state",
+            "ms": 3.753
+          },
+          {
+            "label": "reset:history",
+            "ms": 8.4088
+          }
+        ],
+        [
+          {
+            "label": "create",
+            "ms": 6.7559
+          },
+          {
+            "label": "scenario",
+            "ms": 8.5362
+          },
+          {
+            "label": "initial:state",
+            "ms": 3.4258
+          },
+          {
+            "label": "initial:history",
+            "ms": 4.8446
+          },
+          {
+            "label": "generate",
+            "ms": 16.6941
+          },
+          {
+            "label": "generated:state",
+            "ms": 5.1341
+          },
+          {
+            "label": "generated:history",
+            "ms": 6.4087
+          },
+          {
+            "label": "approve",
+            "ms": 10.1658
+          },
+          {
+            "label": "approved:state",
+            "ms": 5.0238
+          },
+          {
+            "label": "approved:history",
+            "ms": 6.8599
+          },
+          {
+            "label": "complete",
+            "ms": 9.9131
+          },
+          {
+            "label": "completed:state",
+            "ms": 4.8723
+          },
+          {
+            "label": "completed:history",
+            "ms": 6.3605
+          },
+          {
+            "label": "disrupt",
+            "ms": 10.455
+          },
+          {
+            "label": "disrupted:state",
+            "ms": 5.2058
+          },
+          {
+            "label": "disrupted:history",
+            "ms": 6.4964
+          },
+          {
+            "label": "regenerate",
+            "ms": 18.2885
+          },
+          {
+            "label": "regenerated:state",
+            "ms": 4.9545
+          },
+          {
+            "label": "regenerated:history",
+            "ms": 7.9303
+          },
+          {
+            "label": "reset",
+            "ms": 10.5238
+          },
+          {
+            "label": "reset:state",
+            "ms": 3.6272
+          },
+          {
+            "label": "reset:history",
+            "ms": 8.2333
+          }
+        ],
+        [
+          {
+            "label": "create",
+            "ms": 6.7093
+          },
+          {
+            "label": "scenario",
+            "ms": 8.3977
+          },
+          {
+            "label": "initial:state",
+            "ms": 3.3484
+          },
+          {
+            "label": "initial:history",
+            "ms": 4.9376
+          },
+          {
+            "label": "generate",
+            "ms": 16.635
+          },
+          {
+            "label": "generated:state",
+            "ms": 4.7666
+          },
+          {
+            "label": "generated:history",
+            "ms": 6.3428
+          },
+          {
+            "label": "approve",
+            "ms": 9.7251
+          },
+          {
+            "label": "approved:state",
+            "ms": 5.1259
+          },
+          {
+            "label": "approved:history",
+            "ms": 7.3049
+          },
+          {
+            "label": "complete",
+            "ms": 10.2901
+          },
+          {
+            "label": "completed:state",
+            "ms": 4.9618
+          },
+          {
+            "label": "completed:history",
+            "ms": 6.5139
+          },
+          {
+            "label": "disrupt",
+            "ms": 10.5109
+          },
+          {
+            "label": "disrupted:state",
+            "ms": 4.8891
+          },
+          {
+            "label": "disrupted:history",
+            "ms": 6.5112
+          },
+          {
+            "label": "regenerate",
+            "ms": 18.4174
+          },
+          {
+            "label": "regenerated:state",
+            "ms": 5.0801
+          },
+          {
+            "label": "regenerated:history",
+            "ms": 8.3414
+          },
+          {
+            "label": "reset",
+            "ms": 10.8152
+          },
+          {
+            "label": "reset:state",
+            "ms": 3.7247
+          },
+          {
+            "label": "reset:history",
+            "ms": 8.2093
+          }
+        ],
+        [
+          {
+            "label": "create",
+            "ms": 6.7835
+          },
+          {
+            "label": "scenario",
+            "ms": 8.5097
+          },
+          {
+            "label": "initial:state",
+            "ms": 3.3271
+          },
+          {
+            "label": "initial:history",
+            "ms": 4.8326
+          },
+          {
+            "label": "generate",
+            "ms": 17.1222
+          },
+          {
+            "label": "generated:state",
+            "ms": 4.9334
+          },
+          {
+            "label": "generated:history",
+            "ms": 6.4281
+          },
+          {
+            "label": "approve",
+            "ms": 9.9539
+          },
+          {
+            "label": "approved:state",
+            "ms": 4.8305
+          },
+          {
+            "label": "approved:history",
+            "ms": 6.8732
+          },
+          {
+            "label": "complete",
+            "ms": 9.9823
+          },
+          {
+            "label": "completed:state",
+            "ms": 4.9714
+          },
+          {
+            "label": "completed:history",
+            "ms": 6.7365
+          },
+          {
+            "label": "disrupt",
+            "ms": 10.1959
+          },
+          {
+            "label": "disrupted:state",
+            "ms": 5.0912
+          },
+          {
+            "label": "disrupted:history",
+            "ms": 6.3982
+          },
+          {
+            "label": "regenerate",
+            "ms": 18.6031
+          },
+          {
+            "label": "regenerated:state",
+            "ms": 5.0882
+          },
+          {
+            "label": "regenerated:history",
+            "ms": 8.2743
+          },
+          {
+            "label": "reset",
+            "ms": 11.0282
+          },
+          {
+            "label": "reset:state",
+            "ms": 3.9063
+          },
+          {
+            "label": "reset:history",
+            "ms": 8.6647
+          }
+        ],
+        [
+          {
+            "label": "create",
+            "ms": 7.1634
+          },
+          {
+            "label": "scenario",
+            "ms": 9.4256
+          },
+          {
+            "label": "initial:state",
+            "ms": 3.4398
+          },
+          {
+            "label": "initial:history",
+            "ms": 4.9273
+          },
+          {
+            "label": "generate",
+            "ms": 16.9586
+          },
+          {
+            "label": "generated:state",
+            "ms": 4.925
+          },
+          {
+            "label": "generated:history",
+            "ms": 6.3472
+          },
+          {
+            "label": "approve",
+            "ms": 11.2347
+          },
+          {
+            "label": "approved:state",
+            "ms": 5.1571
+          },
+          {
+            "label": "approved:history",
+            "ms": 6.4639
+          },
+          {
+            "label": "complete",
+            "ms": 10.2913
+          },
+          {
+            "label": "completed:state",
+            "ms": 5.1386
+          },
+          {
+            "label": "completed:history",
+            "ms": 6.4567
+          },
+          {
+            "label": "disrupt",
+            "ms": 10.2567
+          },
+          {
+            "label": "disrupted:state",
+            "ms": 5.033
+          },
+          {
+            "label": "disrupted:history",
+            "ms": 6.44
+          },
+          {
+            "label": "regenerate",
+            "ms": 18.6663
+          },
+          {
+            "label": "regenerated:state",
+            "ms": 5.0869
+          },
+          {
+            "label": "regenerated:history",
+            "ms": 8.5226
+          },
+          {
+            "label": "reset",
+            "ms": 11.7147
+          },
+          {
+            "label": "reset:state",
+            "ms": 3.9914
+          },
+          {
+            "label": "reset:history",
+            "ms": 8.5684
+          }
+        ]
+      ],
+      "metered_successful_workflows": 1,
+      "latency_successful_workflows": 5,
+      "local_request_count": 132,
+      "independently_validated_results_per_workflow": 2,
+      "unexpected_errors": 0
+    },
+    {
+      "scenario": "maximum-cardinality",
+      "synthetic_padding_bytes": 0,
+      "version": "baseline",
+      "uninstrumented_latency_samples_ms": [
+        [
+          {
+            "label": "create",
+            "ms": 6.0831
+          },
+          {
+            "label": "scenario",
+            "ms": 9.0791
+          },
+          {
+            "label": "initial:state",
+            "ms": 3.9656
+          },
+          {
+            "label": "initial:history",
+            "ms": 5.3204
+          },
+          {
+            "label": "generate",
+            "ms": 16.8883
+          },
+          {
+            "label": "generated:state",
+            "ms": 4.6677
+          },
+          {
+            "label": "generated:history",
+            "ms": 7.1391
+          },
+          {
+            "label": "approve",
+            "ms": 9.8014
+          },
+          {
+            "label": "approved:state",
+            "ms": 4.6772
+          },
+          {
+            "label": "approved:history",
+            "ms": 6.4763
+          },
+          {
+            "label": "complete",
+            "ms": 10.8647
+          },
+          {
+            "label": "completed:state",
+            "ms": 5.0218
+          },
+          {
+            "label": "completed:history",
+            "ms": 6.439
+          },
+          {
+            "label": "disrupt",
+            "ms": 10.9517
+          },
+          {
+            "label": "disrupted:state",
+            "ms": 4.8578
+          },
+          {
+            "label": "disrupted:history",
+            "ms": 6.6786
+          },
+          {
+            "label": "regenerate",
+            "ms": 20.4221
+          },
+          {
+            "label": "regenerated:state",
+            "ms": 4.9434
+          },
+          {
+            "label": "regenerated:history",
+            "ms": 7.4913
+          },
+          {
+            "label": "reset",
+            "ms": 9.9022
+          },
+          {
+            "label": "reset:state",
+            "ms": 3.6438
+          },
+          {
+            "label": "reset:history",
+            "ms": 6.6492
+          }
+        ],
+        [
+          {
+            "label": "create",
+            "ms": 6.8041
+          },
+          {
+            "label": "scenario",
+            "ms": 9.6501
+          },
+          {
+            "label": "initial:state",
+            "ms": 4.1011
+          },
+          {
+            "label": "initial:history",
+            "ms": 5.5073
+          },
+          {
+            "label": "generate",
+            "ms": 18.5442
+          },
+          {
+            "label": "generated:state",
+            "ms": 5.5624
+          },
+          {
+            "label": "generated:history",
+            "ms": 8.0549
+          },
+          {
+            "label": "approve",
+            "ms": 10.2525
+          },
+          {
+            "label": "approved:state",
+            "ms": 5.3631
+          },
+          {
+            "label": "approved:history",
+            "ms": 6.7639
+          },
+          {
+            "label": "complete",
+            "ms": 11.3177
+          },
+          {
+            "label": "completed:state",
+            "ms": 5.3084
+          },
+          {
+            "label": "completed:history",
+            "ms": 7.0022
+          },
+          {
+            "label": "disrupt",
+            "ms": 11.7818
+          },
+          {
+            "label": "disrupted:state",
+            "ms": 5.3801
+          },
+          {
+            "label": "disrupted:history",
+            "ms": 7.3602
+          },
+          {
+            "label": "regenerate",
+            "ms": 20.3624
+          },
+          {
+            "label": "regenerated:state",
+            "ms": 5.4663
+          },
+          {
+            "label": "regenerated:history",
+            "ms": 8.4022
+          },
+          {
+            "label": "reset",
+            "ms": 11.0909
+          },
+          {
+            "label": "reset:state",
+            "ms": 4.2867
+          },
+          {
+            "label": "reset:history",
+            "ms": 7.3309
+          }
+        ],
+        [
+          {
+            "label": "create",
+            "ms": 6.5055
+          },
+          {
+            "label": "scenario",
+            "ms": 9.9676
+          },
+          {
+            "label": "initial:state",
+            "ms": 4.5792
+          },
+          {
+            "label": "initial:history",
+            "ms": 5.6069
+          },
+          {
+            "label": "generate",
+            "ms": 17.2294
+          },
+          {
+            "label": "generated:state",
+            "ms": 5.1013
+          },
+          {
+            "label": "generated:history",
+            "ms": 6.6352
+          },
+          {
+            "label": "approve",
+            "ms": 10.1401
+          },
+          {
+            "label": "approved:state",
+            "ms": 5.3282
+          },
+          {
+            "label": "approved:history",
+            "ms": 7.1214
+          },
+          {
+            "label": "complete",
+            "ms": 11.3721
+          },
+          {
+            "label": "completed:state",
+            "ms": 5.6413
+          },
+          {
+            "label": "completed:history",
+            "ms": 7.1979
+          },
+          {
+            "label": "disrupt",
+            "ms": 11.9783
+          },
+          {
+            "label": "disrupted:state",
+            "ms": 5.2668
+          },
+          {
+            "label": "disrupted:history",
+            "ms": 7.0147
+          },
+          {
+            "label": "regenerate",
+            "ms": 19.8527
+          },
+          {
+            "label": "regenerated:state",
+            "ms": 5.1965
+          },
+          {
+            "label": "regenerated:history",
+            "ms": 8.5208
+          },
+          {
+            "label": "reset",
+            "ms": 10.3485
+          },
+          {
+            "label": "reset:state",
+            "ms": 3.7942
+          },
+          {
+            "label": "reset:history",
+            "ms": 7.0316
+          }
+        ],
+        [
+          {
+            "label": "create",
+            "ms": 6.2323
+          },
+          {
+            "label": "scenario",
+            "ms": 9.5309
+          },
+          {
+            "label": "initial:state",
+            "ms": 4.1335
+          },
+          {
+            "label": "initial:history",
+            "ms": 5.4184
+          },
+          {
+            "label": "generate",
+            "ms": 17.2856
+          },
+          {
+            "label": "generated:state",
+            "ms": 4.7089
+          },
+          {
+            "label": "generated:history",
+            "ms": 6.7875
+          },
+          {
+            "label": "approve",
+            "ms": 9.9108
+          },
+          {
+            "label": "approved:state",
+            "ms": 5.1309
+          },
+          {
+            "label": "approved:history",
+            "ms": 6.7513
+          },
+          {
+            "label": "complete",
+            "ms": 11.2975
+          },
+          {
+            "label": "completed:state",
+            "ms": 5.0914
+          },
+          {
+            "label": "completed:history",
+            "ms": 6.6733
+          },
+          {
+            "label": "disrupt",
+            "ms": 11.0658
+          },
+          {
+            "label": "disrupted:state",
+            "ms": 4.8097
+          },
+          {
+            "label": "disrupted:history",
+            "ms": 6.5309
+          },
+          {
+            "label": "regenerate",
+            "ms": 18.7157
+          },
+          {
+            "label": "regenerated:state",
+            "ms": 4.763
+          },
+          {
+            "label": "regenerated:history",
+            "ms": 7.5834
+          },
+          {
+            "label": "reset",
+            "ms": 10.8348
+          },
+          {
+            "label": "reset:state",
+            "ms": 4.2689
+          },
+          {
+            "label": "reset:history",
+            "ms": 8.0842
+          }
+        ],
+        [
+          {
+            "label": "create",
+            "ms": 6.5003
+          },
+          {
+            "label": "scenario",
+            "ms": 9.6646
+          },
+          {
+            "label": "initial:state",
+            "ms": 4.1679
+          },
+          {
+            "label": "initial:history",
+            "ms": 5.4397
+          },
+          {
+            "label": "generate",
+            "ms": 17.3569
+          },
+          {
+            "label": "generated:state",
+            "ms": 4.8161
+          },
+          {
+            "label": "generated:history",
+            "ms": 6.918
+          },
+          {
+            "label": "approve",
+            "ms": 10.4495
+          },
+          {
+            "label": "approved:state",
+            "ms": 5.267
+          },
+          {
+            "label": "approved:history",
+            "ms": 6.8914
+          },
+          {
+            "label": "complete",
+            "ms": 10.9958
+          },
+          {
+            "label": "completed:state",
+            "ms": 5.0986
+          },
+          {
+            "label": "completed:history",
+            "ms": 6.6618
+          },
+          {
+            "label": "disrupt",
+            "ms": 10.7541
+          },
+          {
+            "label": "disrupted:state",
+            "ms": 4.9819
+          },
+          {
+            "label": "disrupted:history",
+            "ms": 6.8265
+          },
+          {
+            "label": "regenerate",
+            "ms": 18.7778
+          },
+          {
+            "label": "regenerated:state",
+            "ms": 4.7669
+          },
+          {
+            "label": "regenerated:history",
+            "ms": 7.5299
+          },
+          {
+            "label": "reset",
+            "ms": 10.2924
+          },
+          {
+            "label": "reset:state",
+            "ms": 3.8168
+          },
+          {
+            "label": "reset:history",
+            "ms": 6.7706
+          }
+        ]
+      ],
+      "metered_successful_workflows": 1,
+      "latency_successful_workflows": 5,
+      "local_request_count": 132,
+      "independently_validated_results_per_workflow": 2,
+      "unexpected_errors": 0
+    },
+    {
+      "scenario": "maximum-cardinality",
+      "synthetic_padding_bytes": 0,
+      "version": "candidate",
+      "uninstrumented_latency_samples_ms": [
+        [
+          {
+            "label": "create",
+            "ms": 7.153
+          },
+          {
+            "label": "scenario",
+            "ms": 10.2446
+          },
+          {
+            "label": "initial:state",
+            "ms": 4.3949
+          },
+          {
+            "label": "initial:history",
+            "ms": 5.6398
+          },
+          {
+            "label": "generate",
+            "ms": 19.6699
+          },
+          {
+            "label": "generated:state",
+            "ms": 6.0215
+          },
+          {
+            "label": "generated:history",
+            "ms": 7.1994
+          },
+          {
+            "label": "approve",
+            "ms": 13.0251
+          },
+          {
+            "label": "approved:state",
+            "ms": 5.9599
+          },
+          {
+            "label": "approved:history",
+            "ms": 7.1148
+          },
+          {
+            "label": "complete",
+            "ms": 13.6944
+          },
+          {
+            "label": "completed:state",
+            "ms": 6.1591
+          },
+          {
+            "label": "completed:history",
+            "ms": 7.2975
+          },
+          {
+            "label": "disrupt",
+            "ms": 13.8919
+          },
+          {
+            "label": "disrupted:state",
+            "ms": 6.1612
+          },
+          {
+            "label": "disrupted:history",
+            "ms": 7.2079
+          },
+          {
+            "label": "regenerate",
+            "ms": 29.3178
+          },
+          {
+            "label": "regenerated:state",
+            "ms": 6.0249
+          },
+          {
+            "label": "regenerated:history",
+            "ms": 9.6085
+          },
+          {
+            "label": "reset",
+            "ms": 13.1375
+          },
+          {
+            "label": "reset:state",
+            "ms": 3.6054
+          },
+          {
+            "label": "reset:history",
+            "ms": 10.2847
+          }
+        ],
+        [
+          {
+            "label": "create",
+            "ms": 7.0728
+          },
+          {
+            "label": "scenario",
+            "ms": 10.6154
+          },
+          {
+            "label": "initial:state",
+            "ms": 3.917
+          },
+          {
+            "label": "initial:history",
+            "ms": 5.2709
+          },
+          {
+            "label": "generate",
+            "ms": 20.0803
+          },
+          {
+            "label": "generated:state",
+            "ms": 6.4025
+          },
+          {
+            "label": "generated:history",
+            "ms": 7.539
+          },
+          {
+            "label": "approve",
+            "ms": 20.6834
+          },
+          {
+            "label": "approved:state",
+            "ms": 6.1007
+          },
+          {
+            "label": "approved:history",
+            "ms": 7.2675
+          },
+          {
+            "label": "complete",
+            "ms": 13.8391
+          },
+          {
+            "label": "completed:state",
+            "ms": 6.087
+          },
+          {
+            "label": "completed:history",
+            "ms": 7.4483
+          },
+          {
+            "label": "disrupt",
+            "ms": 13.4819
+          },
+          {
+            "label": "disrupted:state",
+            "ms": 6.0597
+          },
+          {
+            "label": "disrupted:history",
+            "ms": 7.6842
+          },
+          {
+            "label": "regenerate",
+            "ms": 22.5444
+          },
+          {
+            "label": "regenerated:state",
+            "ms": 5.9565
+          },
+          {
+            "label": "regenerated:history",
+            "ms": 9.5195
+          },
+          {
+            "label": "reset",
+            "ms": 12.8574
+          },
+          {
+            "label": "reset:state",
+            "ms": 3.5895
+          },
+          {
+            "label": "reset:history",
+            "ms": 9.3579
+          }
+        ],
+        [
+          {
+            "label": "create",
+            "ms": 13.1528
+          },
+          {
+            "label": "scenario",
+            "ms": 10.5707
+          },
+          {
+            "label": "initial:state",
+            "ms": 3.8987
+          },
+          {
+            "label": "initial:history",
+            "ms": 5.2356
+          },
+          {
+            "label": "generate",
+            "ms": 19.6363
+          },
+          {
+            "label": "generated:state",
+            "ms": 5.9491
+          },
+          {
+            "label": "generated:history",
+            "ms": 7.4631
+          },
+          {
+            "label": "approve",
+            "ms": 13.1331
+          },
+          {
+            "label": "approved:state",
+            "ms": 5.9697
+          },
+          {
+            "label": "approved:history",
+            "ms": 7.3659
+          },
+          {
+            "label": "complete",
+            "ms": 13.837
+          },
+          {
+            "label": "completed:state",
+            "ms": 6.2415
+          },
+          {
+            "label": "completed:history",
+            "ms": 7.398
+          },
+          {
+            "label": "disrupt",
+            "ms": 13.5449
+          },
+          {
+            "label": "disrupted:state",
+            "ms": 6.0871
+          },
+          {
+            "label": "disrupted:history",
+            "ms": 7.3068
+          },
+          {
+            "label": "regenerate",
+            "ms": 23.098
+          },
+          {
+            "label": "regenerated:state",
+            "ms": 6.4861
+          },
+          {
+            "label": "regenerated:history",
+            "ms": 9.6921
+          },
+          {
+            "label": "reset",
+            "ms": 12.969
+          },
+          {
+            "label": "reset:state",
+            "ms": 3.7071
+          },
+          {
+            "label": "reset:history",
+            "ms": 9.3915
+          }
+        ],
+        [
+          {
+            "label": "create",
+            "ms": 7.5264
+          },
+          {
+            "label": "scenario",
+            "ms": 11.3553
+          },
+          {
+            "label": "initial:state",
+            "ms": 4.4796
+          },
+          {
+            "label": "initial:history",
+            "ms": 5.9886
+          },
+          {
+            "label": "generate",
+            "ms": 22.5694
+          },
+          {
+            "label": "generated:state",
+            "ms": 6.7945
+          },
+          {
+            "label": "generated:history",
+            "ms": 8.2994
+          },
+          {
+            "label": "approve",
+            "ms": 17.5064
+          },
+          {
+            "label": "approved:state",
+            "ms": 10.2837
+          },
+          {
+            "label": "approved:history",
+            "ms": 7.9346
+          },
+          {
+            "label": "complete",
+            "ms": 14.7103
+          },
+          {
+            "label": "completed:state",
+            "ms": 6.3719
+          },
+          {
+            "label": "completed:history",
+            "ms": 7.9871
+          },
+          {
+            "label": "disrupt",
+            "ms": 14.18
+          },
+          {
+            "label": "disrupted:state",
+            "ms": 6.3049
+          },
+          {
+            "label": "disrupted:history",
+            "ms": 7.9953
+          },
+          {
+            "label": "regenerate",
+            "ms": 22.3939
+          },
+          {
+            "label": "regenerated:state",
+            "ms": 6.0069
+          },
+          {
+            "label": "regenerated:history",
+            "ms": 9.6431
+          },
+          {
+            "label": "reset",
+            "ms": 12.737
+          },
+          {
+            "label": "reset:state",
+            "ms": 3.7551
+          },
+          {
+            "label": "reset:history",
+            "ms": 9.5656
+          }
+        ],
+        [
+          {
+            "label": "create",
+            "ms": 7.3044
+          },
+          {
+            "label": "scenario",
+            "ms": 10.2416
+          },
+          {
+            "label": "initial:state",
+            "ms": 4.0311
+          },
+          {
+            "label": "initial:history",
+            "ms": 5.3783
+          },
+          {
+            "label": "generate",
+            "ms": 20.5783
+          },
+          {
+            "label": "generated:state",
+            "ms": 5.9949
+          },
+          {
+            "label": "generated:history",
+            "ms": 7.4039
+          },
+          {
+            "label": "approve",
+            "ms": 13.3523
+          },
+          {
+            "label": "approved:state",
+            "ms": 6.2436
+          },
+          {
+            "label": "approved:history",
+            "ms": 7.2632
+          },
+          {
+            "label": "complete",
+            "ms": 13.7233
+          },
+          {
+            "label": "completed:state",
+            "ms": 6.0377
+          },
+          {
+            "label": "completed:history",
+            "ms": 7.5645
+          },
+          {
+            "label": "disrupt",
+            "ms": 14.2242
+          },
+          {
+            "label": "disrupted:state",
+            "ms": 8.7878
+          },
+          {
+            "label": "disrupted:history",
+            "ms": 7.426
+          },
+          {
+            "label": "regenerate",
+            "ms": 32.7729
+          },
+          {
+            "label": "regenerated:state",
+            "ms": 6.2341
+          },
+          {
+            "label": "regenerated:history",
+            "ms": 10.132
+          },
+          {
+            "label": "reset",
+            "ms": 13.0395
+          },
+          {
+            "label": "reset:state",
+            "ms": 3.9525
+          },
+          {
+            "label": "reset:history",
+            "ms": 9.7262
+          }
+        ]
+      ],
+      "metered_successful_workflows": 1,
+      "latency_successful_workflows": 5,
+      "local_request_count": 132,
+      "independently_validated_results_per_workflow": 2,
+      "unexpected_errors": 0
+    },
+    {
+      "scenario": "disrupted",
+      "synthetic_padding_bytes": 0,
+      "version": "baseline",
+      "uninstrumented_latency_samples_ms": [
+        [
+          {
+            "label": "create",
+            "ms": 6.2755
+          },
+          {
+            "label": "scenario",
+            "ms": 8.1228
+          },
+          {
+            "label": "initial:state",
+            "ms": 3.5157
+          },
+          {
+            "label": "initial:history",
+            "ms": 5.0002
+          },
+          {
+            "label": "generate",
+            "ms": 15.3065
+          },
+          {
+            "label": "generated:state",
+            "ms": 4.0909
+          },
+          {
+            "label": "generated:history",
+            "ms": 5.6886
+          },
+          {
+            "label": "approve",
+            "ms": 8.1478
+          },
+          {
+            "label": "approved:state",
+            "ms": 4.068
+          },
+          {
+            "label": "approved:history",
+            "ms": 6.0384
+          },
+          {
+            "label": "complete",
+            "ms": 8.389
+          },
+          {
+            "label": "completed:state",
+            "ms": 4.3027
+          },
+          {
+            "label": "completed:history",
+            "ms": 5.7512
+          },
+          {
+            "label": "disrupt",
+            "ms": 8.3575
+          },
+          {
+            "label": "disrupted:state",
+            "ms": 4.0913
+          },
+          {
+            "label": "disrupted:history",
+            "ms": 5.6672
+          },
+          {
+            "label": "regenerate",
+            "ms": 16.1527
+          },
+          {
+            "label": "regenerated:state",
+            "ms": 4.2405
+          },
+          {
+            "label": "regenerated:history",
+            "ms": 6.6506
+          },
+          {
+            "label": "reset",
+            "ms": 9.922
+          },
+          {
+            "label": "reset:state",
+            "ms": 3.6589
+          },
+          {
+            "label": "reset:history",
+            "ms": 5.8418
+          }
+        ],
+        [
+          {
+            "label": "create",
+            "ms": 6.3294
+          },
+          {
+            "label": "scenario",
+            "ms": 8.5445
+          },
+          {
+            "label": "initial:state",
+            "ms": 3.6159
+          },
+          {
+            "label": "initial:history",
+            "ms": 4.9948
+          },
+          {
+            "label": "generate",
+            "ms": 15.2493
+          },
+          {
+            "label": "generated:state",
+            "ms": 4.067
+          },
+          {
+            "label": "generated:history",
+            "ms": 5.8052
+          },
+          {
+            "label": "approve",
+            "ms": 8.1476
+          },
+          {
+            "label": "approved:state",
+            "ms": 4.087
+          },
+          {
+            "label": "approved:history",
+            "ms": 5.7895
+          },
+          {
+            "label": "complete",
+            "ms": 9.1257
+          },
+          {
+            "label": "completed:state",
+            "ms": 4.5454
+          },
+          {
+            "label": "completed:history",
+            "ms": 5.7313
+          },
+          {
+            "label": "disrupt",
+            "ms": 8.6865
+          },
+          {
+            "label": "disrupted:state",
+            "ms": 4.0411
+          },
+          {
+            "label": "disrupted:history",
+            "ms": 5.8125
+          },
+          {
+            "label": "regenerate",
+            "ms": 16.3243
+          },
+          {
+            "label": "regenerated:state",
+            "ms": 4.1622
+          },
+          {
+            "label": "regenerated:history",
+            "ms": 6.5159
+          },
+          {
+            "label": "reset",
+            "ms": 9.4274
+          },
+          {
+            "label": "reset:state",
+            "ms": 3.783
+          },
+          {
+            "label": "reset:history",
+            "ms": 7.4201
+          }
+        ],
+        [
+          {
+            "label": "create",
+            "ms": 6.1842
+          },
+          {
+            "label": "scenario",
+            "ms": 8.4255
+          },
+          {
+            "label": "initial:state",
+            "ms": 3.6242
+          },
+          {
+            "label": "initial:history",
+            "ms": 5.1268
+          },
+          {
+            "label": "generate",
+            "ms": 15.4881
+          },
+          {
+            "label": "generated:state",
+            "ms": 4.1369
+          },
+          {
+            "label": "generated:history",
+            "ms": 5.7841
+          },
+          {
+            "label": "approve",
+            "ms": 8.2995
+          },
+          {
+            "label": "approved:state",
+            "ms": 4.0351
+          },
+          {
+            "label": "approved:history",
+            "ms": 5.8127
+          },
+          {
+            "label": "complete",
+            "ms": 9.0325
+          },
+          {
+            "label": "completed:state",
+            "ms": 4.2513
+          },
+          {
+            "label": "completed:history",
+            "ms": 5.8535
+          },
+          {
+            "label": "disrupt",
+            "ms": 8.5867
+          },
+          {
+            "label": "disrupted:state",
+            "ms": 4.1454
+          },
+          {
+            "label": "disrupted:history",
+            "ms": 5.703
+          },
+          {
+            "label": "regenerate",
+            "ms": 16.8701
+          },
+          {
+            "label": "regenerated:state",
+            "ms": 4.2553
+          },
+          {
+            "label": "regenerated:history",
+            "ms": 6.565
+          },
+          {
+            "label": "reset",
+            "ms": 9.0478
+          },
+          {
+            "label": "reset:state",
+            "ms": 3.8018
+          },
+          {
+            "label": "reset:history",
+            "ms": 6.2019
+          }
+        ],
+        [
+          {
+            "label": "create",
+            "ms": 6.3875
+          },
+          {
+            "label": "scenario",
+            "ms": 8.9847
+          },
+          {
+            "label": "initial:state",
+            "ms": 3.7925
+          },
+          {
+            "label": "initial:history",
+            "ms": 5.149
+          },
+          {
+            "label": "generate",
+            "ms": 15.7077
+          },
+          {
+            "label": "generated:state",
+            "ms": 4.3044
+          },
+          {
+            "label": "generated:history",
+            "ms": 5.887
+          },
+          {
+            "label": "approve",
+            "ms": 8.9426
+          },
+          {
+            "label": "approved:state",
+            "ms": 4.6107
+          },
+          {
+            "label": "approved:history",
+            "ms": 6.2034
+          },
+          {
+            "label": "complete",
+            "ms": 9.1546
+          },
+          {
+            "label": "completed:state",
+            "ms": 4.1398
+          },
+          {
+            "label": "completed:history",
+            "ms": 5.6312
+          },
+          {
+            "label": "disrupt",
+            "ms": 8.2583
+          },
+          {
+            "label": "disrupted:state",
+            "ms": 4.0471
+          },
+          {
+            "label": "disrupted:history",
+            "ms": 5.8768
+          },
+          {
+            "label": "regenerate",
+            "ms": 16.7289
+          },
+          {
+            "label": "regenerated:state",
+            "ms": 4.2701
+          },
+          {
+            "label": "regenerated:history",
+            "ms": 6.5863
+          },
+          {
+            "label": "reset",
+            "ms": 8.8201
+          },
+          {
+            "label": "reset:state",
+            "ms": 3.7648
+          },
+          {
+            "label": "reset:history",
+            "ms": 6.2366
+          }
+        ],
+        [
+          {
+            "label": "create",
+            "ms": 5.998
+          },
+          {
+            "label": "scenario",
+            "ms": 8.3778
+          },
+          {
+            "label": "initial:state",
+            "ms": 3.632
+          },
+          {
+            "label": "initial:history",
+            "ms": 4.9697
+          },
+          {
+            "label": "generate",
+            "ms": 23.5081
+          },
+          {
+            "label": "generated:state",
+            "ms": 4.1869
+          },
+          {
+            "label": "generated:history",
+            "ms": 5.7101
+          },
+          {
+            "label": "approve",
+            "ms": 8.6209
+          },
+          {
+            "label": "approved:state",
+            "ms": 4.2798
+          },
+          {
+            "label": "approved:history",
+            "ms": 5.7455
+          },
+          {
+            "label": "complete",
+            "ms": 9.0558
+          },
+          {
+            "label": "completed:state",
+            "ms": 4.142
+          },
+          {
+            "label": "completed:history",
+            "ms": 5.643
+          },
+          {
+            "label": "disrupt",
+            "ms": 8.525
+          },
+          {
+            "label": "disrupted:state",
+            "ms": 4.2684
+          },
+          {
+            "label": "disrupted:history",
+            "ms": 5.7346
+          },
+          {
+            "label": "regenerate",
+            "ms": 16.7939
+          },
+          {
+            "label": "regenerated:state",
+            "ms": 4.1337
+          },
+          {
+            "label": "regenerated:history",
+            "ms": 6.294
+          },
+          {
+            "label": "reset",
+            "ms": 8.653
+          },
+          {
+            "label": "reset:state",
+            "ms": 3.6996
+          },
+          {
+            "label": "reset:history",
+            "ms": 6.1327
+          }
+        ]
+      ],
+      "metered_successful_workflows": 1,
+      "latency_successful_workflows": 5,
+      "local_request_count": 132,
+      "independently_validated_results_per_workflow": 2,
+      "unexpected_errors": 0
+    },
+    {
+      "scenario": "disrupted",
+      "synthetic_padding_bytes": 0,
+      "version": "candidate",
+      "uninstrumented_latency_samples_ms": [
+        [
+          {
+            "label": "create",
+            "ms": 6.9349
+          },
+          {
+            "label": "scenario",
+            "ms": 9.1923
+          },
+          {
+            "label": "initial:state",
+            "ms": 3.5612
+          },
+          {
+            "label": "initial:history",
+            "ms": 5.2052
+          },
+          {
+            "label": "generate",
+            "ms": 26.3807
+          },
+          {
+            "label": "generated:state",
+            "ms": 5.3815
+          },
+          {
+            "label": "generated:history",
+            "ms": 7.1544
+          },
+          {
+            "label": "approve",
+            "ms": 12.053
+          },
+          {
+            "label": "approved:state",
+            "ms": 5.5791
+          },
+          {
+            "label": "approved:history",
+            "ms": 6.9726
+          },
+          {
+            "label": "complete",
+            "ms": 11.696
+          },
+          {
+            "label": "completed:state",
+            "ms": 5.4081
+          },
+          {
+            "label": "completed:history",
+            "ms": 7.1574
+          },
+          {
+            "label": "disrupt",
+            "ms": 10.8184
+          },
+          {
+            "label": "disrupted:state",
+            "ms": 5.3969
+          },
+          {
+            "label": "disrupted:history",
+            "ms": 6.6261
+          },
+          {
+            "label": "regenerate",
+            "ms": 19.8156
+          },
+          {
+            "label": "regenerated:state",
+            "ms": 5.2732
+          },
+          {
+            "label": "regenerated:history",
+            "ms": 8.8424
+          },
+          {
+            "label": "reset",
+            "ms": 12.162
+          },
+          {
+            "label": "reset:state",
+            "ms": 3.9787
+          },
+          {
+            "label": "reset:history",
+            "ms": 8.7195
+          }
+        ],
+        [
+          {
+            "label": "create",
+            "ms": 7.2687
+          },
+          {
+            "label": "scenario",
+            "ms": 9.498
+          },
+          {
+            "label": "initial:state",
+            "ms": 3.6531
+          },
+          {
+            "label": "initial:history",
+            "ms": 5.092
+          },
+          {
+            "label": "generate",
+            "ms": 29.3243
+          },
+          {
+            "label": "generated:state",
+            "ms": 5.6822
+          },
+          {
+            "label": "generated:history",
+            "ms": 7.0141
+          },
+          {
+            "label": "approve",
+            "ms": 12.2198
+          },
+          {
+            "label": "approved:state",
+            "ms": 5.6112
+          },
+          {
+            "label": "approved:history",
+            "ms": 6.8775
+          },
+          {
+            "label": "complete",
+            "ms": 12.2169
+          },
+          {
+            "label": "completed:state",
+            "ms": 5.6433
+          },
+          {
+            "label": "completed:history",
+            "ms": 7.2172
+          },
+          {
+            "label": "disrupt",
+            "ms": 11.7232
+          },
+          {
+            "label": "disrupted:state",
+            "ms": 5.3739
+          },
+          {
+            "label": "disrupted:history",
+            "ms": 6.8329
+          },
+          {
+            "label": "regenerate",
+            "ms": 20.6165
+          },
+          {
+            "label": "regenerated:state",
+            "ms": 5.613
+          },
+          {
+            "label": "regenerated:history",
+            "ms": 9.0501
+          },
+          {
+            "label": "reset",
+            "ms": 12.0714
+          },
+          {
+            "label": "reset:state",
+            "ms": 3.7059
+          },
+          {
+            "label": "reset:history",
+            "ms": 9.0771
+          }
+        ],
+        [
+          {
+            "label": "create",
+            "ms": 7.0272
+          },
+          {
+            "label": "scenario",
+            "ms": 9.0897
+          },
+          {
+            "label": "initial:state",
+            "ms": 3.5871
+          },
+          {
+            "label": "initial:history",
+            "ms": 4.9204
+          },
+          {
+            "label": "generate",
+            "ms": 24.9064
+          },
+          {
+            "label": "generated:state",
+            "ms": 5.4051
+          },
+          {
+            "label": "generated:history",
+            "ms": 6.7293
+          },
+          {
+            "label": "approve",
+            "ms": 356.1724
+          },
+          {
+            "label": "approved:state",
+            "ms": 5.9286
+          },
+          {
+            "label": "approved:history",
+            "ms": 7.2295
+          },
+          {
+            "label": "complete",
+            "ms": 11.8631
+          },
+          {
+            "label": "completed:state",
+            "ms": 5.6609
+          },
+          {
+            "label": "completed:history",
+            "ms": 7.2277
+          },
+          {
+            "label": "disrupt",
+            "ms": 11.5995
+          },
+          {
+            "label": "disrupted:state",
+            "ms": 6.8656
+          },
+          {
+            "label": "disrupted:history",
+            "ms": 7.6588
+          },
+          {
+            "label": "regenerate",
+            "ms": 21.211
+          },
+          {
+            "label": "regenerated:state",
+            "ms": 5.478
+          },
+          {
+            "label": "regenerated:history",
+            "ms": 8.9255
+          },
+          {
+            "label": "reset",
+            "ms": 11.8969
+          },
+          {
+            "label": "reset:state",
+            "ms": 3.9135
+          },
+          {
+            "label": "reset:history",
+            "ms": 8.9293
+          }
+        ],
+        [
+          {
+            "label": "create",
+            "ms": 7.3377
+          },
+          {
+            "label": "scenario",
+            "ms": 9.2823
+          },
+          {
+            "label": "initial:state",
+            "ms": 3.666
+          },
+          {
+            "label": "initial:history",
+            "ms": 5.1733
+          },
+          {
+            "label": "generate",
+            "ms": 19.0321
+          },
+          {
+            "label": "generated:state",
+            "ms": 5.1958
+          },
+          {
+            "label": "generated:history",
+            "ms": 6.8073
+          },
+          {
+            "label": "approve",
+            "ms": 22.1957
+          },
+          {
+            "label": "approved:state",
+            "ms": 5.5673
+          },
+          {
+            "label": "approved:history",
+            "ms": 6.7256
+          },
+          {
+            "label": "complete",
+            "ms": 11.7122
+          },
+          {
+            "label": "completed:state",
+            "ms": 5.4507
+          },
+          {
+            "label": "completed:history",
+            "ms": 6.9326
+          },
+          {
+            "label": "disrupt",
+            "ms": 11.1479
+          },
+          {
+            "label": "disrupted:state",
+            "ms": 5.2818
+          },
+          {
+            "label": "disrupted:history",
+            "ms": 6.6333
+          },
+          {
+            "label": "regenerate",
+            "ms": 20.2196
+          },
+          {
+            "label": "regenerated:state",
+            "ms": 5.262
+          },
+          {
+            "label": "regenerated:history",
+            "ms": 8.7504
+          },
+          {
+            "label": "reset",
+            "ms": 11.5612
+          },
+          {
+            "label": "reset:state",
+            "ms": 3.5799
+          },
+          {
+            "label": "reset:history",
+            "ms": 8.797
+          }
+        ],
+        [
+          {
+            "label": "create",
+            "ms": 6.8583
+          },
+          {
+            "label": "scenario",
+            "ms": 9.3163
+          },
+          {
+            "label": "initial:state",
+            "ms": 3.5682
+          },
+          {
+            "label": "initial:history",
+            "ms": 5.1018
+          },
+          {
+            "label": "generate",
+            "ms": 18.6123
+          },
+          {
+            "label": "generated:state",
+            "ms": 5.495
+          },
+          {
+            "label": "generated:history",
+            "ms": 7.0302
+          },
+          {
+            "label": "approve",
+            "ms": 20.2663
+          },
+          {
+            "label": "approved:state",
+            "ms": 5.4999
+          },
+          {
+            "label": "approved:history",
+            "ms": 7.2143
+          },
+          {
+            "label": "complete",
+            "ms": 12.5509
+          },
+          {
+            "label": "completed:state",
+            "ms": 5.572
+          },
+          {
+            "label": "completed:history",
+            "ms": 7.297
+          },
+          {
+            "label": "disrupt",
+            "ms": 11.5727
+          },
+          {
+            "label": "disrupted:state",
+            "ms": 5.536
+          },
+          {
+            "label": "disrupted:history",
+            "ms": 7.0568
+          },
+          {
+            "label": "regenerate",
+            "ms": 20.9843
+          },
+          {
+            "label": "regenerated:state",
+            "ms": 5.5131
+          },
+          {
+            "label": "regenerated:history",
+            "ms": 9.1308
+          },
+          {
+            "label": "reset",
+            "ms": 12.1872
+          },
+          {
+            "label": "reset:state",
+            "ms": 3.7494
+          },
+          {
+            "label": "reset:history",
+            "ms": 9.5611
+          }
+        ]
+      ],
+      "metered_successful_workflows": 1,
+      "latency_successful_workflows": 5,
+      "local_request_count": 132,
+      "independently_validated_results_per_workflow": 2,
+      "unexpected_errors": 0
+    },
+    {
+      "scenario": "sample",
+      "synthetic_padding_bytes": 65536,
+      "version": "baseline",
+      "uninstrumented_latency_samples_ms": [
+        [
+          {
+            "label": "create",
+            "ms": 6.4668
+          },
+          {
+            "label": "scenario",
+            "ms": 8.6587
+          },
+          {
+            "label": "initial:state",
+            "ms": 3.7043
+          },
+          {
+            "label": "initial:history",
+            "ms": 5.1147
+          },
+          {
+            "label": "generate",
+            "ms": 17.2128
+          },
+          {
+            "label": "generated:state",
+            "ms": 5.4447
+          },
+          {
+            "label": "generated:history",
+            "ms": 7.6748
+          },
+          {
+            "label": "approve",
+            "ms": 10.7296
+          },
+          {
+            "label": "approved:state",
+            "ms": 4.969
+          },
+          {
+            "label": "approved:history",
+            "ms": 7.3154
+          },
+          {
+            "label": "complete",
+            "ms": 11.3293
+          },
+          {
+            "label": "completed:state",
+            "ms": 5.3724
+          },
+          {
+            "label": "completed:history",
+            "ms": 8.7581
+          },
+          {
+            "label": "disrupt",
+            "ms": 24.1059
+          },
+          {
+            "label": "disrupted:state",
+            "ms": 5.5324
+          },
+          {
+            "label": "disrupted:history",
+            "ms": 7.8196
+          },
+          {
+            "label": "regenerate",
+            "ms": 21.2731
+          },
+          {
+            "label": "regenerated:state",
+            "ms": 5.2728
+          },
+          {
+            "label": "regenerated:history",
+            "ms": 9.0767
+          },
+          {
+            "label": "reset",
+            "ms": 11.0715
+          },
+          {
+            "label": "reset:state",
+            "ms": 3.9732
+          },
+          {
+            "label": "reset:history",
+            "ms": 8.3959
+          }
+        ],
+        [
+          {
+            "label": "create",
+            "ms": 6.2383
+          },
+          {
+            "label": "scenario",
+            "ms": 8.2068
+          },
+          {
+            "label": "initial:state",
+            "ms": 3.6953
+          },
+          {
+            "label": "initial:history",
+            "ms": 5.063
+          },
+          {
+            "label": "generate",
+            "ms": 17.8265
+          },
+          {
+            "label": "generated:state",
+            "ms": 4.9179
+          },
+          {
+            "label": "generated:history",
+            "ms": 7.3816
+          },
+          {
+            "label": "approve",
+            "ms": 10.5814
+          },
+          {
+            "label": "approved:state",
+            "ms": 4.8203
+          },
+          {
+            "label": "approved:history",
+            "ms": 7.4636
+          },
+          {
+            "label": "complete",
+            "ms": 10.5172
+          },
+          {
+            "label": "completed:state",
+            "ms": 5.0013
+          },
+          {
+            "label": "completed:history",
+            "ms": 7.2438
+          },
+          {
+            "label": "disrupt",
+            "ms": 10.6213
+          },
+          {
+            "label": "disrupted:state",
+            "ms": 5.1051
+          },
+          {
+            "label": "disrupted:history",
+            "ms": 7.3344
+          },
+          {
+            "label": "regenerate",
+            "ms": 27.816
+          },
+          {
+            "label": "regenerated:state",
+            "ms": 5.0354
+          },
+          {
+            "label": "regenerated:history",
+            "ms": 9.3936
+          },
+          {
+            "label": "reset",
+            "ms": 10.2379
+          },
+          {
+            "label": "reset:state",
+            "ms": 3.8296
+          },
+          {
+            "label": "reset:history",
+            "ms": 7.8922
+          }
+        ],
+        [
+          {
+            "label": "create",
+            "ms": 6.11
+          },
+          {
+            "label": "scenario",
+            "ms": 8.7225
+          },
+          {
+            "label": "initial:state",
+            "ms": 4.1985
+          },
+          {
+            "label": "initial:history",
+            "ms": 5.6455
+          },
+          {
+            "label": "generate",
+            "ms": 18.8883
+          },
+          {
+            "label": "generated:state",
+            "ms": 5.63
+          },
+          {
+            "label": "generated:history",
+            "ms": 8.6122
+          },
+          {
+            "label": "approve",
+            "ms": 11.985
+          },
+          {
+            "label": "approved:state",
+            "ms": 5.6422
+          },
+          {
+            "label": "approved:history",
+            "ms": 7.6684
+          },
+          {
+            "label": "complete",
+            "ms": 12.1082
+          },
+          {
+            "label": "completed:state",
+            "ms": 6.0136
+          },
+          {
+            "label": "completed:history",
+            "ms": 7.6629
+          },
+          {
+            "label": "disrupt",
+            "ms": 13.4044
+          },
+          {
+            "label": "disrupted:state",
+            "ms": 6.9428
+          },
+          {
+            "label": "disrupted:history",
+            "ms": 8.9866
+          },
+          {
+            "label": "regenerate",
+            "ms": 20.9352
+          },
+          {
+            "label": "regenerated:state",
+            "ms": 5.7671
+          },
+          {
+            "label": "regenerated:history",
+            "ms": 9.2161
+          },
+          {
+            "label": "reset",
+            "ms": 10.5994
+          },
+          {
+            "label": "reset:state",
+            "ms": 4.8407
+          },
+          {
+            "label": "reset:history",
+            "ms": 8.7081
+          }
+        ],
+        [
+          {
+            "label": "create",
+            "ms": 8.936
+          },
+          {
+            "label": "scenario",
+            "ms": 11.6389
+          },
+          {
+            "label": "initial:state",
+            "ms": 4.4885
+          },
+          {
+            "label": "initial:history",
+            "ms": 6.4907
+          },
+          {
+            "label": "generate",
+            "ms": 22.773
+          },
+          {
+            "label": "generated:state",
+            "ms": 6.1875
+          },
+          {
+            "label": "generated:history",
+            "ms": 7.892
+          },
+          {
+            "label": "approve",
+            "ms": 12.8134
+          },
+          {
+            "label": "approved:state",
+            "ms": 5.3586
+          },
+          {
+            "label": "approved:history",
+            "ms": 8.2063
+          },
+          {
+            "label": "complete",
+            "ms": 11.622
+          },
+          {
+            "label": "completed:state",
+            "ms": 6.2901
+          },
+          {
+            "label": "completed:history",
+            "ms": 8.1348
+          },
+          {
+            "label": "disrupt",
+            "ms": 13.5077
+          },
+          {
+            "label": "disrupted:state",
+            "ms": 5.5777
+          },
+          {
+            "label": "disrupted:history",
+            "ms": 8.2287
+          },
+          {
+            "label": "regenerate",
+            "ms": 21.2841
+          },
+          {
+            "label": "regenerated:state",
+            "ms": 5.6163
+          },
+          {
+            "label": "regenerated:history",
+            "ms": 10.7026
+          },
+          {
+            "label": "reset",
+            "ms": 11.5603
+          },
+          {
+            "label": "reset:state",
+            "ms": 3.8694
+          },
+          {
+            "label": "reset:history",
+            "ms": 8.3078
+          }
+        ],
+        [
+          {
+            "label": "create",
+            "ms": 6.4783
+          },
+          {
+            "label": "scenario",
+            "ms": 8.9647
+          },
+          {
+            "label": "initial:state",
+            "ms": 3.9423
+          },
+          {
+            "label": "initial:history",
+            "ms": 5.0482
+          },
+          {
+            "label": "generate",
+            "ms": 17.006
+          },
+          {
+            "label": "generated:state",
+            "ms": 5.6455
+          },
+          {
+            "label": "generated:history",
+            "ms": 8.5841
+          },
+          {
+            "label": "approve",
+            "ms": 12.1473
+          },
+          {
+            "label": "approved:state",
+            "ms": 6.5752
+          },
+          {
+            "label": "approved:history",
+            "ms": 9.0925
+          },
+          {
+            "label": "complete",
+            "ms": 11.5048
+          },
+          {
+            "label": "completed:state",
+            "ms": 5.223
+          },
+          {
+            "label": "completed:history",
+            "ms": 7.8913
+          },
+          {
+            "label": "disrupt",
+            "ms": 12.2195
+          },
+          {
+            "label": "disrupted:state",
+            "ms": 5.9445
+          },
+          {
+            "label": "disrupted:history",
+            "ms": 8.7189
+          },
+          {
+            "label": "regenerate",
+            "ms": 22.0217
+          },
+          {
+            "label": "regenerated:state",
+            "ms": 5.7241
+          },
+          {
+            "label": "regenerated:history",
+            "ms": 10.7436
+          },
+          {
+            "label": "reset",
+            "ms": 12.2416
+          },
+          {
+            "label": "reset:state",
+            "ms": 4.431
+          },
+          {
+            "label": "reset:history",
+            "ms": 8.8685
+          }
+        ]
+      ],
+      "metered_successful_workflows": 1,
+      "latency_successful_workflows": 5,
+      "local_request_count": 132,
+      "independently_validated_results_per_workflow": 2,
+      "unexpected_errors": 0
+    },
+    {
+      "scenario": "sample",
+      "synthetic_padding_bytes": 65536,
+      "version": "candidate",
+      "uninstrumented_latency_samples_ms": [
+        [
+          {
+            "label": "create",
+            "ms": 8.2328
+          },
+          {
+            "label": "scenario",
+            "ms": 9.9546
+          },
+          {
+            "label": "initial:state",
+            "ms": 3.9709
+          },
+          {
+            "label": "initial:history",
+            "ms": 5.6492
+          },
+          {
+            "label": "generate",
+            "ms": 22.8586
+          },
+          {
+            "label": "generated:state",
+            "ms": 7.0323
+          },
+          {
+            "label": "generated:history",
+            "ms": 10.4817
+          },
+          {
+            "label": "approve",
+            "ms": 14.8305
+          },
+          {
+            "label": "approved:state",
+            "ms": 8.1671
+          },
+          {
+            "label": "approved:history",
+            "ms": 11.5624
+          },
+          {
+            "label": "complete",
+            "ms": 16.611
+          },
+          {
+            "label": "completed:state",
+            "ms": 8.2634
+          },
+          {
+            "label": "completed:history",
+            "ms": 10.5669
+          },
+          {
+            "label": "disrupt",
+            "ms": 15.6108
+          },
+          {
+            "label": "disrupted:state",
+            "ms": 7.9959
+          },
+          {
+            "label": "disrupted:history",
+            "ms": 11.366
+          },
+          {
+            "label": "regenerate",
+            "ms": 27.243
+          },
+          {
+            "label": "regenerated:state",
+            "ms": 7.2803
+          },
+          {
+            "label": "regenerated:history",
+            "ms": 13.0102
+          },
+          {
+            "label": "reset",
+            "ms": 13.6946
+          },
+          {
+            "label": "reset:state",
+            "ms": 4.3575
+          },
+          {
+            "label": "reset:history",
+            "ms": 13.2516
+          }
+        ],
+        [
+          {
+            "label": "create",
+            "ms": 7.5671
+          },
+          {
+            "label": "scenario",
+            "ms": 9.8098
+          },
+          {
+            "label": "initial:state",
+            "ms": 3.8634
+          },
+          {
+            "label": "initial:history",
+            "ms": 5.3392
+          },
+          {
+            "label": "generate",
+            "ms": 20.9153
+          },
+          {
+            "label": "generated:state",
+            "ms": 6.6245
+          },
+          {
+            "label": "generated:history",
+            "ms": 7.9134
+          },
+          {
+            "label": "approve",
+            "ms": 13.7063
+          },
+          {
+            "label": "approved:state",
+            "ms": 7.2269
+          },
+          {
+            "label": "approved:history",
+            "ms": 8.1096
+          },
+          {
+            "label": "complete",
+            "ms": 14.6209
+          },
+          {
+            "label": "completed:state",
+            "ms": 6.6694
+          },
+          {
+            "label": "completed:history",
+            "ms": 8.6224
+          },
+          {
+            "label": "disrupt",
+            "ms": 13.5503
+          },
+          {
+            "label": "disrupted:state",
+            "ms": 7.2224
+          },
+          {
+            "label": "disrupted:history",
+            "ms": 8.4808
+          },
+          {
+            "label": "regenerate",
+            "ms": 25.1517
+          },
+          {
+            "label": "regenerated:state",
+            "ms": 7.7439
+          },
+          {
+            "label": "regenerated:history",
+            "ms": 11.779
+          },
+          {
+            "label": "reset",
+            "ms": 15.4081
+          },
+          {
+            "label": "reset:state",
+            "ms": 4.6166
+          },
+          {
+            "label": "reset:history",
+            "ms": 12.4954
+          }
+        ],
+        [
+          {
+            "label": "create",
+            "ms": 8.4533
+          },
+          {
+            "label": "scenario",
+            "ms": 11.5362
+          },
+          {
+            "label": "initial:state",
+            "ms": 4.8353
+          },
+          {
+            "label": "initial:history",
+            "ms": 6.0557
+          },
+          {
+            "label": "generate",
+            "ms": 23.5948
+          },
+          {
+            "label": "generated:state",
+            "ms": 8.0079
+          },
+          {
+            "label": "generated:history",
+            "ms": 10.1556
+          },
+          {
+            "label": "approve",
+            "ms": 16.3416
+          },
+          {
+            "label": "approved:state",
+            "ms": 7.9053
+          },
+          {
+            "label": "approved:history",
+            "ms": 9.517
+          },
+          {
+            "label": "complete",
+            "ms": 14.1285
+          },
+          {
+            "label": "completed:state",
+            "ms": 6.6368
+          },
+          {
+            "label": "completed:history",
+            "ms": 9.3612
+          },
+          {
+            "label": "disrupt",
+            "ms": 15.8818
+          },
+          {
+            "label": "disrupted:state",
+            "ms": 7.3892
+          },
+          {
+            "label": "disrupted:history",
+            "ms": 9.9687
+          },
+          {
+            "label": "regenerate",
+            "ms": 25.465
+          },
+          {
+            "label": "regenerated:state",
+            "ms": 8.0247
+          },
+          {
+            "label": "regenerated:history",
+            "ms": 13.0705
+          },
+          {
+            "label": "reset",
+            "ms": 13.918
+          },
+          {
+            "label": "reset:state",
+            "ms": 4.7445
+          },
+          {
+            "label": "reset:history",
+            "ms": 12.3438
+          }
+        ],
+        [
+          {
+            "label": "create",
+            "ms": 8.2963
+          },
+          {
+            "label": "scenario",
+            "ms": 10.4358
+          },
+          {
+            "label": "initial:state",
+            "ms": 4.5631
+          },
+          {
+            "label": "initial:history",
+            "ms": 5.1058
+          },
+          {
+            "label": "generate",
+            "ms": 21.6825
+          },
+          {
+            "label": "generated:state",
+            "ms": 7.0813
+          },
+          {
+            "label": "generated:history",
+            "ms": 10.4558
+          },
+          {
+            "label": "approve",
+            "ms": 14.1023
+          },
+          {
+            "label": "approved:state",
+            "ms": 7.8167
+          },
+          {
+            "label": "approved:history",
+            "ms": 8.6511
+          },
+          {
+            "label": "complete",
+            "ms": 14.0303
+          },
+          {
+            "label": "completed:state",
+            "ms": 7.6388
+          },
+          {
+            "label": "completed:history",
+            "ms": 9.2432
+          },
+          {
+            "label": "disrupt",
+            "ms": 14.1619
+          },
+          {
+            "label": "disrupted:state",
+            "ms": 8.0637
+          },
+          {
+            "label": "disrupted:history",
+            "ms": 10.0671
+          },
+          {
+            "label": "regenerate",
+            "ms": 26.219
+          },
+          {
+            "label": "regenerated:state",
+            "ms": 6.7302
+          },
+          {
+            "label": "regenerated:history",
+            "ms": 10.9464
+          },
+          {
+            "label": "reset",
+            "ms": 13.317
+          },
+          {
+            "label": "reset:state",
+            "ms": 4.0795
+          },
+          {
+            "label": "reset:history",
+            "ms": 11.1218
+          }
+        ],
+        [
+          {
+            "label": "create",
+            "ms": 7.9728
+          },
+          {
+            "label": "scenario",
+            "ms": 9.7852
+          },
+          {
+            "label": "initial:state",
+            "ms": 3.6584
+          },
+          {
+            "label": "initial:history",
+            "ms": 5.3176
+          },
+          {
+            "label": "generate",
+            "ms": 20.2846
+          },
+          {
+            "label": "generated:state",
+            "ms": 6.697
+          },
+          {
+            "label": "generated:history",
+            "ms": 8.4562
+          },
+          {
+            "label": "approve",
+            "ms": 12.9376
+          },
+          {
+            "label": "approved:state",
+            "ms": 6.7138
+          },
+          {
+            "label": "approved:history",
+            "ms": 8.7327
+          },
+          {
+            "label": "complete",
+            "ms": 13.9581
+          },
+          {
+            "label": "completed:state",
+            "ms": 6.7337
+          },
+          {
+            "label": "completed:history",
+            "ms": 8.4164
+          },
+          {
+            "label": "disrupt",
+            "ms": 13.1844
+          },
+          {
+            "label": "disrupted:state",
+            "ms": 7.0319
+          },
+          {
+            "label": "disrupted:history",
+            "ms": 8.2436
+          },
+          {
+            "label": "regenerate",
+            "ms": 23.744
+          },
+          {
+            "label": "regenerated:state",
+            "ms": 6.8516
+          },
+          {
+            "label": "regenerated:history",
+            "ms": 11.8665
+          },
+          {
+            "label": "reset",
+            "ms": 14.216
+          },
+          {
+            "label": "reset:state",
+            "ms": 3.9336
+          },
+          {
+            "label": "reset:history",
+            "ms": 11.0032
+          }
+        ]
+      ],
+      "metered_successful_workflows": 1,
+      "latency_successful_workflows": 5,
+      "local_request_count": 132,
+      "independently_validated_results_per_workflow": 2,
+      "unexpected_errors": 0
+    },
+    {
+      "scenario": "sample",
+      "synthetic_padding_bytes": 131072,
+      "version": "baseline",
+      "uninstrumented_latency_samples_ms": [
+        [
+          {
+            "label": "create",
+            "ms": 7.0482
+          },
+          {
+            "label": "scenario",
+            "ms": 10.0877
+          },
+          {
+            "label": "initial:state",
+            "ms": 3.7152
+          },
+          {
+            "label": "initial:history",
+            "ms": 5.8912
+          },
+          {
+            "label": "generate",
+            "ms": 20.5818
+          },
+          {
+            "label": "generated:state",
+            "ms": 7.1152
+          },
+          {
+            "label": "generated:history",
+            "ms": 10.9271
+          },
+          {
+            "label": "approve",
+            "ms": 14.8142
+          },
+          {
+            "label": "approved:state",
+            "ms": 7.0767
+          },
+          {
+            "label": "approved:history",
+            "ms": 10.6507
+          },
+          {
+            "label": "complete",
+            "ms": 16.4542
+          },
+          {
+            "label": "completed:state",
+            "ms": 7.2817
+          },
+          {
+            "label": "completed:history",
+            "ms": 11.0909
+          },
+          {
+            "label": "disrupt",
+            "ms": 15.2994
+          },
+          {
+            "label": "disrupted:state",
+            "ms": 6.9494
+          },
+          {
+            "label": "disrupted:history",
+            "ms": 10.2783
+          },
+          {
+            "label": "regenerate",
+            "ms": 26.8228
+          },
+          {
+            "label": "regenerated:state",
+            "ms": 7.0235
+          },
+          {
+            "label": "regenerated:history",
+            "ms": 13.1465
+          },
+          {
+            "label": "reset",
+            "ms": 13.2229
+          },
+          {
+            "label": "reset:state",
+            "ms": 4.2436
+          },
+          {
+            "label": "reset:history",
+            "ms": 10.2393
+          }
+        ],
+        [
+          {
+            "label": "create",
+            "ms": 22.5874
+          },
+          {
+            "label": "scenario",
+            "ms": 9.5855
+          },
+          {
+            "label": "initial:state",
+            "ms": 4.3352
+          },
+          {
+            "label": "initial:history",
+            "ms": 5.5866
+          },
+          {
+            "label": "generate",
+            "ms": 20.1517
+          },
+          {
+            "label": "generated:state",
+            "ms": 6.559
+          },
+          {
+            "label": "generated:history",
+            "ms": 9.5198
+          },
+          {
+            "label": "approve",
+            "ms": 13.9808
+          },
+          {
+            "label": "approved:state",
+            "ms": 6.6522
+          },
+          {
+            "label": "approved:history",
+            "ms": 10.556
+          },
+          {
+            "label": "complete",
+            "ms": 14.0484
+          },
+          {
+            "label": "completed:state",
+            "ms": 8.2962
+          },
+          {
+            "label": "completed:history",
+            "ms": 11.3882
+          },
+          {
+            "label": "disrupt",
+            "ms": 14.8259
+          },
+          {
+            "label": "disrupted:state",
+            "ms": 7.3218
+          },
+          {
+            "label": "disrupted:history",
+            "ms": 10.8638
+          },
+          {
+            "label": "regenerate",
+            "ms": 24.3762
+          },
+          {
+            "label": "regenerated:state",
+            "ms": 6.3036
+          },
+          {
+            "label": "regenerated:history",
+            "ms": 12.1294
+          },
+          {
+            "label": "reset",
+            "ms": 13.1628
+          },
+          {
+            "label": "reset:state",
+            "ms": 4.2214
+          },
+          {
+            "label": "reset:history",
+            "ms": 10.4779
+          }
+        ],
+        [
+          {
+            "label": "create",
+            "ms": 6.646
+          },
+          {
+            "label": "scenario",
+            "ms": 9.1869
+          },
+          {
+            "label": "initial:state",
+            "ms": 3.8895
+          },
+          {
+            "label": "initial:history",
+            "ms": 5.7003
+          },
+          {
+            "label": "generate",
+            "ms": 24.574
+          },
+          {
+            "label": "generated:state",
+            "ms": 7.4388
+          },
+          {
+            "label": "generated:history",
+            "ms": 11.7673
+          },
+          {
+            "label": "approve",
+            "ms": 15.5769
+          },
+          {
+            "label": "approved:state",
+            "ms": 7.8096
+          },
+          {
+            "label": "approved:history",
+            "ms": 11.3917
+          },
+          {
+            "label": "complete",
+            "ms": 29.7759
+          },
+          {
+            "label": "completed:state",
+            "ms": 6.6273
+          },
+          {
+            "label": "completed:history",
+            "ms": 11.175
+          },
+          {
+            "label": "disrupt",
+            "ms": 15.6478
+          },
+          {
+            "label": "disrupted:state",
+            "ms": 7.7968
+          },
+          {
+            "label": "disrupted:history",
+            "ms": 11.7472
+          },
+          {
+            "label": "regenerate",
+            "ms": 26.4589
+          },
+          {
+            "label": "regenerated:state",
+            "ms": 7.1166
+          },
+          {
+            "label": "regenerated:history",
+            "ms": 15.9245
+          },
+          {
+            "label": "reset",
+            "ms": 13.3606
+          },
+          {
+            "label": "reset:state",
+            "ms": 4.5091
+          },
+          {
+            "label": "reset:history",
+            "ms": 12.0829
+          }
+        ],
+        [
+          {
+            "label": "create",
+            "ms": 8.1198
+          },
+          {
+            "label": "scenario",
+            "ms": 9.9348
+          },
+          {
+            "label": "initial:state",
+            "ms": 4.4691
+          },
+          {
+            "label": "initial:history",
+            "ms": 6.0792
+          },
+          {
+            "label": "generate",
+            "ms": 20.3767
+          },
+          {
+            "label": "generated:state",
+            "ms": 6.8433
+          },
+          {
+            "label": "generated:history",
+            "ms": 10.8343
+          },
+          {
+            "label": "approve",
+            "ms": 15.0629
+          },
+          {
+            "label": "approved:state",
+            "ms": 7.9009
+          },
+          {
+            "label": "approved:history",
+            "ms": 11.3095
+          },
+          {
+            "label": "complete",
+            "ms": 16.376
+          },
+          {
+            "label": "completed:state",
+            "ms": 6.6347
+          },
+          {
+            "label": "completed:history",
+            "ms": 11.3903
+          },
+          {
+            "label": "disrupt",
+            "ms": 16.1751
+          },
+          {
+            "label": "disrupted:state",
+            "ms": 8.7154
+          },
+          {
+            "label": "disrupted:history",
+            "ms": 12.5825
+          },
+          {
+            "label": "regenerate",
+            "ms": 41.9697
+          },
+          {
+            "label": "regenerated:state",
+            "ms": 7.4581
+          },
+          {
+            "label": "regenerated:history",
+            "ms": 14.5485
+          },
+          {
+            "label": "reset",
+            "ms": 13.7071
+          },
+          {
+            "label": "reset:state",
+            "ms": 4.6867
+          },
+          {
+            "label": "reset:history",
+            "ms": 11.2488
+          }
+        ],
+        [
+          {
+            "label": "create",
+            "ms": 6.996
+          },
+          {
+            "label": "scenario",
+            "ms": 10.466
+          },
+          {
+            "label": "initial:state",
+            "ms": 4.1198
+          },
+          {
+            "label": "initial:history",
+            "ms": 6.8126
+          },
+          {
+            "label": "generate",
+            "ms": 21.5917
+          },
+          {
+            "label": "generated:state",
+            "ms": 7.2099
+          },
+          {
+            "label": "generated:history",
+            "ms": 10.3067
+          },
+          {
+            "label": "approve",
+            "ms": 15.158
+          },
+          {
+            "label": "approved:state",
+            "ms": 7.2278
+          },
+          {
+            "label": "approved:history",
+            "ms": 11.1275
+          },
+          {
+            "label": "complete",
+            "ms": 15.5566
+          },
+          {
+            "label": "completed:state",
+            "ms": 7.0747
+          },
+          {
+            "label": "completed:history",
+            "ms": 12.0931
+          },
+          {
+            "label": "disrupt",
+            "ms": 17.0599
+          },
+          {
+            "label": "disrupted:state",
+            "ms": 6.8052
+          },
+          {
+            "label": "disrupted:history",
+            "ms": 11.022
+          },
+          {
+            "label": "regenerate",
+            "ms": 23.8224
+          },
+          {
+            "label": "regenerated:state",
+            "ms": 8.8802
+          },
+          {
+            "label": "regenerated:history",
+            "ms": 15.1538
+          },
+          {
+            "label": "reset",
+            "ms": 16.3045
+          },
+          {
+            "label": "reset:state",
+            "ms": 4.9484
+          },
+          {
+            "label": "reset:history",
+            "ms": 13.013
+          }
+        ]
+      ],
+      "metered_successful_workflows": 1,
+      "latency_successful_workflows": 5,
+      "local_request_count": 132,
+      "independently_validated_results_per_workflow": 2,
+      "unexpected_errors": 0
+    },
+    {
+      "scenario": "sample",
+      "synthetic_padding_bytes": 131072,
+      "version": "candidate",
+      "uninstrumented_latency_samples_ms": [
+        [
+          {
+            "label": "create",
+            "ms": 7.9622
+          },
+          {
+            "label": "scenario",
+            "ms": 11.0688
+          },
+          {
+            "label": "initial:state",
+            "ms": 4.4069
+          },
+          {
+            "label": "initial:history",
+            "ms": 5.6705
+          },
+          {
+            "label": "generate",
+            "ms": 24.6287
+          },
+          {
+            "label": "generated:state",
+            "ms": 8.5563
+          },
+          {
+            "label": "generated:history",
+            "ms": 10.5605
+          },
+          {
+            "label": "approve",
+            "ms": 15.6234
+          },
+          {
+            "label": "approved:state",
+            "ms": 7.626
+          },
+          {
+            "label": "approved:history",
+            "ms": 10.1484
+          },
+          {
+            "label": "complete",
+            "ms": 20.0413
+          },
+          {
+            "label": "completed:state",
+            "ms": 8.0597
+          },
+          {
+            "label": "completed:history",
+            "ms": 10.6743
+          },
+          {
+            "label": "disrupt",
+            "ms": 16.0034
+          },
+          {
+            "label": "disrupted:state",
+            "ms": 8.4715
+          },
+          {
+            "label": "disrupted:history",
+            "ms": 11.5574
+          },
+          {
+            "label": "regenerate",
+            "ms": 44.1039
+          },
+          {
+            "label": "regenerated:state",
+            "ms": 8.6144
+          },
+          {
+            "label": "regenerated:history",
+            "ms": 15.7905
+          },
+          {
+            "label": "reset",
+            "ms": 18.8998
+          },
+          {
+            "label": "reset:state",
+            "ms": 5.4345
+          },
+          {
+            "label": "reset:history",
+            "ms": 15.1155
+          }
+        ],
+        [
+          {
+            "label": "create",
+            "ms": 7.4595
+          },
+          {
+            "label": "scenario",
+            "ms": 13.331
+          },
+          {
+            "label": "initial:state",
+            "ms": 5.1917
+          },
+          {
+            "label": "initial:history",
+            "ms": 6.6253
+          },
+          {
+            "label": "generate",
+            "ms": 23.7157
+          },
+          {
+            "label": "generated:state",
+            "ms": 8.3776
+          },
+          {
+            "label": "generated:history",
+            "ms": 10.3121
+          },
+          {
+            "label": "approve",
+            "ms": 17.5074
+          },
+          {
+            "label": "approved:state",
+            "ms": 8.8764
+          },
+          {
+            "label": "approved:history",
+            "ms": 10.8188
+          },
+          {
+            "label": "complete",
+            "ms": 17.12
+          },
+          {
+            "label": "completed:state",
+            "ms": 8.9899
+          },
+          {
+            "label": "completed:history",
+            "ms": 11.4304
+          },
+          {
+            "label": "disrupt",
+            "ms": 17.2509
+          },
+          {
+            "label": "disrupted:state",
+            "ms": 9.5388
+          },
+          {
+            "label": "disrupted:history",
+            "ms": 10.8223
+          },
+          {
+            "label": "regenerate",
+            "ms": 41.7475
+          },
+          {
+            "label": "regenerated:state",
+            "ms": 8.7588
+          },
+          {
+            "label": "regenerated:history",
+            "ms": 16.7769
+          },
+          {
+            "label": "reset",
+            "ms": 431.2076
+          },
+          {
+            "label": "reset:state",
+            "ms": 4.3061
+          },
+          {
+            "label": "reset:history",
+            "ms": 14.997
+          }
+        ],
+        [
+          {
+            "label": "create",
+            "ms": 7.9941
+          },
+          {
+            "label": "scenario",
+            "ms": 11.2698
+          },
+          {
+            "label": "initial:state",
+            "ms": 4.4087
+          },
+          {
+            "label": "initial:history",
+            "ms": 5.808
+          },
+          {
+            "label": "generate",
+            "ms": 22.8458
+          },
+          {
+            "label": "generated:state",
+            "ms": 8.3707
+          },
+          {
+            "label": "generated:history",
+            "ms": 12.148
+          },
+          {
+            "label": "approve",
+            "ms": 15.5862
+          },
+          {
+            "label": "approved:state",
+            "ms": 8.3827
+          },
+          {
+            "label": "approved:history",
+            "ms": 10.5186
+          },
+          {
+            "label": "complete",
+            "ms": 17.3825
+          },
+          {
+            "label": "completed:state",
+            "ms": 8.5953
+          },
+          {
+            "label": "completed:history",
+            "ms": 11.599
+          },
+          {
+            "label": "disrupt",
+            "ms": 18.3092
+          },
+          {
+            "label": "disrupted:state",
+            "ms": 8.7402
+          },
+          {
+            "label": "disrupted:history",
+            "ms": 9.8207
+          },
+          {
+            "label": "regenerate",
+            "ms": 30.3386
+          },
+          {
+            "label": "regenerated:state",
+            "ms": 9.1902
+          },
+          {
+            "label": "regenerated:history",
+            "ms": 15.3591
+          },
+          {
+            "label": "reset",
+            "ms": 34.1719
+          },
+          {
+            "label": "reset:state",
+            "ms": 4.8362
+          },
+          {
+            "label": "reset:history",
+            "ms": 14.3644
+          }
+        ],
+        [
+          {
+            "label": "create",
+            "ms": 7.9095
+          },
+          {
+            "label": "scenario",
+            "ms": 11.3291
+          },
+          {
+            "label": "initial:state",
+            "ms": 4.5724
+          },
+          {
+            "label": "initial:history",
+            "ms": 5.8352
+          },
+          {
+            "label": "generate",
+            "ms": 22.4425
+          },
+          {
+            "label": "generated:state",
+            "ms": 8.0898
+          },
+          {
+            "label": "generated:history",
+            "ms": 10.2229
+          },
+          {
+            "label": "approve",
+            "ms": 17.0386
+          },
+          {
+            "label": "approved:state",
+            "ms": 9.6349
+          },
+          {
+            "label": "approved:history",
+            "ms": 11.103
+          },
+          {
+            "label": "complete",
+            "ms": 16.7439
+          },
+          {
+            "label": "completed:state",
+            "ms": 9.0066
+          },
+          {
+            "label": "completed:history",
+            "ms": 9.5405
+          },
+          {
+            "label": "disrupt",
+            "ms": 15.4174
+          },
+          {
+            "label": "disrupted:state",
+            "ms": 9.0246
+          },
+          {
+            "label": "disrupted:history",
+            "ms": 11.334
+          },
+          {
+            "label": "regenerate",
+            "ms": 26.9884
+          },
+          {
+            "label": "regenerated:state",
+            "ms": 8.9236
+          },
+          {
+            "label": "regenerated:history",
+            "ms": 14.7308
+          },
+          {
+            "label": "reset",
+            "ms": 40.4427
+          },
+          {
+            "label": "reset:state",
+            "ms": 5.1423
+          },
+          {
+            "label": "reset:history",
+            "ms": 14.9786
+          }
+        ],
+        [
+          {
+            "label": "create",
+            "ms": 8.286
+          },
+          {
+            "label": "scenario",
+            "ms": 10.9028
+          },
+          {
+            "label": "initial:state",
+            "ms": 4.7216
+          },
+          {
+            "label": "initial:history",
+            "ms": 5.6951
+          },
+          {
+            "label": "generate",
+            "ms": 25.6295
+          },
+          {
+            "label": "generated:state",
+            "ms": 9.3998
+          },
+          {
+            "label": "generated:history",
+            "ms": 12.0093
+          },
+          {
+            "label": "approve",
+            "ms": 17.9655
+          },
+          {
+            "label": "approved:state",
+            "ms": 8.4191
+          },
+          {
+            "label": "approved:history",
+            "ms": 10.821
+          },
+          {
+            "label": "complete",
+            "ms": 16.8297
+          },
+          {
+            "label": "completed:state",
+            "ms": 8.5211
+          },
+          {
+            "label": "completed:history",
+            "ms": 10.1583
+          },
+          {
+            "label": "disrupt",
+            "ms": 14.5649
+          },
+          {
+            "label": "disrupted:state",
+            "ms": 8.0674
+          },
+          {
+            "label": "disrupted:history",
+            "ms": 10.5706
+          },
+          {
+            "label": "regenerate",
+            "ms": 28.2734
+          },
+          {
+            "label": "regenerated:state",
+            "ms": 8.7566
+          },
+          {
+            "label": "regenerated:history",
+            "ms": 14.499
+          },
+          {
+            "label": "reset",
+            "ms": 35.3266
+          },
+          {
+            "label": "reset:state",
+            "ms": 4.8375
+          },
+          {
+            "label": "reset:history",
+            "ms": 13.1665
+          }
+        ]
+      ],
+      "metered_successful_workflows": 1,
+      "latency_successful_workflows": 5,
+      "local_request_count": 132,
+      "independently_validated_results_per_workflow": 2,
+      "unexpected_errors": 0
+    }
+  ],
+  "timing_scope": "Uninstrumented Python handler + Moto + validation/hydration, precomputed real solver outputs; no Lambda/network/cold-start/solver timing. No p95 claim.",
+  "capacity_scope": "Successful calls only. 1KiB writes, 2x transactional writes, 4KiB strong reads, 2x transactional condition reads; numeric bytes approximate; excludes instrumentation probes. No indexes.",
+  "limits": [
+    "Modeled capacity is not AWS ReturnConsumedCapacity",
+    "Warm local persistence replay uses saved solver outputs",
+    "Network, Lambda cold starts, SDK retry/conflict capacity and real DynamoDB latency are excluded",
+    "Synthetic padding and maximum-cardinality inputs are not observed production load distributions"
+  ]
+}

@@ -1,0 +1,188 @@
+[
+  {
+    "start": 0.25,
+    "end": 6.331,
+    "text": "DryStock plans which material lots to protect before rain, using limited crews, forklifts,",
+    "scene": 0
+  },
+  {
+    "start": 6.331,
+    "end": 10.54,
+    "text": "tarps and covered storage. The yard data is fictional.",
+    "scene": 0
+  },
+  {
+    "start": 10.54,
+    "end": 14.75,
+    "text": "The scheduling, approval and replanning application runs on AWS.",
+    "scene": 0
+  },
+  {
+    "start": 15.25,
+    "end": 19.75,
+    "text": "We used AWS Agent Toolkit's official Well-Architected Review skill:",
+    "scene": 1
+  },
+  {
+    "start": 19.75,
+    "end": 25.25,
+    "text": "261 best practices reviewed, 14 consolidated findings. We selected write amplification:",
+    "scene": 1
+  },
+  {
+    "start": 25.25,
+    "end": 30.25,
+    "text": "counters, leases and lifecycle transitions repeatedly touched large planning payloads.",
+    "scene": 1
+  },
+  {
+    "start": 30.25,
+    "end": 34.75,
+    "text": "The challenge was reducing that work while preserving correctness.",
+    "scene": 1
+  },
+  {
+    "start": 35.25,
+    "end": 41.537,
+    "text": "The same DynamoDB table now separates small META control records from immutable RESULT",
+    "scene": 2
+  },
+  {
+    "start": 41.537,
+    "end": 47.824,
+    "text": "payloads. STATE and PLAN keep mutable workflow metadata and hydrate the existing API",
+    "scene": 2
+  },
+  {
+    "start": 47.824,
+    "end": 54.111,
+    "text": "shape. Transactions, revision compare-and-swap, owned leases, quotas, expiry, isolation and independent validation remain.",
+    "scene": 2
+  },
+  {
+    "start": 54.111,
+    "end": 58.463,
+    "text": "Compatible binaries support legacy v1 and new v2 sessions.",
+    "scene": 2
+  },
+  {
+    "start": 58.463,
+    "end": 64.75,
+    "text": "We kept the safety guarantees rather than removing transactions to improve a number.",
+    "scene": 2
+  },
+  {
+    "start": 65.25,
+    "end": 71.57,
+    "text": "Identical local sample workflows modeled 851 write units before and 238 after:",
+    "scene": 3
+  },
+  {
+    "start": 71.57,
+    "end": 78.417,
+    "text": "72.03% fewer. Generated-state GET quota writes fell from 20 to one, or 95%,",
+    "scene": 3
+  },
+  {
+    "start": 78.417,
+    "end": 85.263,
+    "text": "while read units stayed at five. Across the matrix, 72 workflows and 1,584",
+    "scene": 3
+  },
+  {
+    "start": 85.263,
+    "end": 91.057,
+    "text": "local requests succeeded. These are modeled units, not measured AWS capacity.",
+    "scene": 3
+  },
+  {
+    "start": 91.057,
+    "end": 97.903,
+    "text": "Hydration adds calls from 64 to 82, the sample local median is 14%",
+    "scene": 3
+  },
+  {
+    "start": 97.903,
+    "end": 104.75,
+    "text": "slower, and some scenarios read more. We show the trade-offs alongside the benefit.",
+    "scene": 3
+  },
+  {
+    "start": 105.25,
+    "end": 109.962,
+    "text": "Earlier deployment evidence showed initialization problems before our persistence change.",
+    "scene": 4
+  },
+  {
+    "start": 109.962,
+    "end": 114.202,
+    "text": "We stopped, used an approved compatible rollback and investigated.",
+    "scene": 4
+  },
+  {
+    "start": 114.202,
+    "end": 120.327,
+    "text": "Lazy solver imports reduced local module startup by about 67.5%, moving work into",
+    "scene": 4
+  },
+  {
+    "start": 120.327,
+    "end": 124.096,
+    "text": "first computation. Corrected images passed 188 backend tests;",
+    "scene": 4
+  },
+  {
+    "start": 124.096,
+    "end": 129.75,
+    "text": "the saved frontend run passed 50. Repeated AWS cold-start reliability remains unproven.",
+    "scene": 4
+  },
+  {
+    "start": 130.25,
+    "end": 136.657,
+    "text": "We deployed compatibility first, verified image-only changes and preserved all nine resource identities.",
+    "scene": 5
+  },
+  {
+    "start": 136.657,
+    "end": 143.064,
+    "text": "The final candidate's health check passed. One live optimization request completed in 3.64",
+    "scene": 5
+  },
+  {
+    "start": 143.064,
+    "end": 149.471,
+    "text": "seconds end to end and returned an independently validated plan and three baselines.",
+    "scene": 5
+  },
+  {
+    "start": 149.471,
+    "end": 155.879,
+    "text": "Approval, task completion, legacy continuation, session isolation and authoritative state/history checks all passed.",
+    "scene": 5
+  },
+  {
+    "start": 155.879,
+    "end": 162.286,
+    "text": "The final phase used 15 requests, one session and one computation, with no",
+    "scene": 5
+  },
+  {
+    "start": 162.286,
+    "end": 164.75,
+    "text": "observed HTTP errors or throttles.",
+    "scene": 5
+  },
+  {
+    "start": 165.25,
+    "end": 171.131,
+    "text": "DryStock is deployed, validated and frozen. Code, evidence and trade-offs are linked in",
+    "scene": 6
+  },
+  {
+    "start": 171.131,
+    "end": 174.75,
+    "text": "the entry. Actual AWS capacity savings remain unmeasured.",
+    "scene": 6
+  }
+]

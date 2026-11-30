@@ -1,0 +1,26 @@
+{
+  "name": "drystock-hackathon-film",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "prepare:evidence": "python scripts/prepare.py",
+    "typecheck": "tsc --noEmit",
+    "preview:render": "node scripts/render.mjs preview",
+    "render": "node scripts/render.mjs final",
+    "stills": "node scripts/render.mjs stills",
+    "verify": "node scripts/verify.mjs"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.547",
+    "@remotion/cli": "4.0.547",
+    "@remotion/renderer": "4.0.547",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "remotion": "4.0.547"
+  },
+  "devDependencies": {
+    "@types/node": "22.15.30",
+    "@types/react": "19.1.0",
+    "typescript": "5.9.3"
+  }
+}

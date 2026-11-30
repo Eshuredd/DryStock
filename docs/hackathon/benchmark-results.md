@@ -4,6 +4,10 @@ November 29, 2026. **Local Moto execution; all capacity numbers are modeled. Act
 
 The original store was frozen before application edits at commit `fbdaa3825426b9a8ce4b941c8a0ea4e66dff1adc`. The original capacity audit and regression results were captured before edits. This matched matrix replays that frozen original and the candidate locally after implementation. Both use the same saved scenarios, validated solver outputs, fixed clock, workflow and API contracts.
 
+## November 30 live validation status
+
+Phase B performed one successful live legacy workflow. Phase C deployed the candidate, then stopped at its first health request (HTTP 503). No candidate v2 workflow or actual ReturnConsumedCapacity measurement occurred. Combined usage is 12 API requests, one session and one computation. The 72.03% reduction below remains local modeled evidence; it is not a measured AWS result. Same-window Lambda initialization-timeout evidence does not supply a controlled before/after latency comparison. [Deployment outcome and sanitized raw evidence](release-phase-c.md).
+
 ## Modeled units per successful 22-request workflow
 
 | Scenario | Synthetic added bytes/result | Baseline WU | Candidate WU | WU reduction | Baseline RU | Candidate RU | RU change |

@@ -1,0 +1,61 @@
+{
+  "phase": "C",
+  "outcome": "candidate_deployed_functional_gate_failed_stopped",
+  "change_set": "drystock-candidate-20261129t192620z",
+  "deployment": {
+    "stack_status": "UPDATE_COMPLETE",
+    "change_set_execution": "EXECUTE_COMPLETE",
+    "lambda_state": "Active",
+    "lambda_update": "Successful",
+    "candidate_digest": "sha256:841e73ea3325b0dde292590d7cf6b3510c58a6d6436c543c14c83ab66fdeedaf",
+    "compatibility_rollback_digest": "sha256:db2936899d8aabfb9666d9fd4ad54ceb47f9fac7733793698c6139d5dc1be4c1",
+    "resource_count": 9,
+    "resource_identities_unchanged": true,
+    "rollback_image_present": true,
+    "confirmed_utc": "2026-11-30T06:22:42.575829+00:00"
+  },
+  "health": {
+    "http_status": 503,
+    "attempt_utc": "2026-11-30T06:23:31.268742+00:00",
+    "retried": false
+  },
+  "phase_c_api_requests": 1,
+  "phase_c_fresh_sessions": 0,
+  "phase_c_computations": 0,
+  "combined_smoke": {
+    "api_requests": 12,
+    "fresh_sessions": 1,
+    "computations": 1
+  },
+  "remaining_ceiling_not_authorization_to_resume": {
+    "api_requests": 18,
+    "fresh_sessions": 1,
+    "computations": 1
+  },
+  "legacy_continuation": "not_attempted_after_health_gate_failed",
+  "fresh_v2_workflow": "not_attempted_after_health_gate_failed",
+  "manual_rollback_executed": false,
+  "manual_rollback_authorized": false,
+  "rollback_image_retained": true,
+  "live_capacity_measured": false,
+  "local_modeled_sample_write_unit_reduction_percent": "72.03",
+  "incremental_budget_usd": "0.50",
+  "combined_projection_usd": "0.2171929652000000000",
+  "actual_incremental_bill_verified": false,
+  "root_cause": "UNVERIFIED; Lambda init timeout observed in same time window, no API Gateway access logs or exact request correlation",
+  "api_stage_access_logs_configured": false,
+  "private_evidence_sha256": {
+    "phase-c-revalidation.json": "d29ec5e76869b4e05041ca2ef589c9a5f62022c7d9eb8ce58daaba9d56384113",
+    "phase-c-verifier.json": "c8f308bfcb3880ecf0deb0f81bebced099f8e021154955bf09bba869153cff63",
+    "phase-c-before-private.json": "fc489fb489822cce6710beddfb0cbc0f00982dd42dde6f3249833c7b46ded9d6",
+    "phase-c-proposed-private.json": "025c9802cf1093e9d776b42b322984bbcf70dcceb54d3e8753c9297363609894",
+    "phase-c-changeset-private.json": "e18a7c745cfa8b0d6223894a3a1438324062bcd3927c377b6c7c886cd8c296d9",
+    "phase-c-executed.json": "cb4ab04c22378f4c7b5e6d592afc34f5b73802f61c35602fa5d884e7ae7a203b",
+    "phase-c-resources-private.json": "b476e008adca42961c2f744c73123b261d32a80480d3404642ca90b711f434f9",
+    "candidate-deployment-result.json": "9f285d56776ac8fcc767876763b4e1dde00819864911c12c77804e27b4deecb3",
+    "phase-c-failure-logs-private.json": "cb3f4b3e14ef85586dcf2032ab335ad51480dc5cd2be2ef324adce4ba9439016",
+    "phase_c.py": "4a84d3224e52dbc0856daf60a28dfd7e8806cb861aeb332e0d9e0c8973849171",
+    "phase_c_diagnose.py": "f90819323edb7e1f5ed66c7c89d755bb1376139cfeceff5fe1906527abd287d7"
+  },
+  "captured_utc": "2026-11-30T06:25:46.720746+00:00"
+}

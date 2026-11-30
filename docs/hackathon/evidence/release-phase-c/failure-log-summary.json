@@ -1,0 +1,27 @@
+{
+  "region": "ap-south-1",
+  "query_start_utc": "2026-11-30T06:23:16.268000+00:00",
+  "query_end_utc": "2026-11-30T06:24:59.420000+00:00",
+  "pagination_complete": true,
+  "platform_records": [
+    {
+      "timestamp_utc": "2026-11-30T06:23:41.182000+00:00",
+      "message": "INIT_REPORT Init Duration: 10000.04 ms\tPhase: init\tStatus: timeout"
+    },
+    {
+      "timestamp_utc": "2026-11-30T06:24:06.426000+00:00",
+      "message": "START RequestId: [redacted-request-id] Version: $LATEST"
+    },
+    {
+      "timestamp_utc": "2026-11-30T06:24:06.428000+00:00",
+      "message": "END RequestId: [redacted-request-id]"
+    },
+    {
+      "timestamp_utc": "2026-11-30T06:24:06.428000+00:00",
+      "message": "REPORT RequestId: [redacted-request-id]\tDuration: 24959.95 ms\tBilled Duration: 24960 ms\tMemory Size: 2048 MB\tMax Memory Used: 171 MB"
+    }
+  ],
+  "application_message_count": 0,
+  "api_gateway_request_id_not_captured": true,
+  "request_to_log_correlation": "time-window association only; exact gateway-to-Lambda request correlation unavailable"
+}

@@ -1,6 +1,12 @@
 # Deployment readiness
 
-November30,2026. **COMPATIBILITY RELEASE VERIFIED; CANDIDATE CHANGE SET AWAITS PHASE C APPROVAL.** Conservative submission deadline: **December 1, 2026, 02:30 IST**. Preserve at least four hours for the video, write-up, public links and submission.
+November 30, 2026. **CANDIDATE DEPLOYED; API HEALTH GATE FAILED; RELEASE VALIDATION STOPPED.** Conservative submission deadline: **December 1, 2026, 02:30 IST**.
+
+## Phase C current outcome — supersedes historical checkpoints below
+
+The approved candidate change set executed successfully: CloudFormation UPDATE_COMPLETE / EXECUTE_COMPLETE, Lambda Active/Successful at the verified candidate digest, all nine resource identities unchanged. The first candidate health request returned HTTP 503; smoke stopped without retry, legacy continuation or v2 creation. Read-only logs show an initialization timeout in the same window; exact cause/correlation remains unverified. No manual rollback occurred. The preserved compatibility image remains available.
+
+Combined smoke usage is 12/30 API requests, 1/2 fresh sessions and 1/2 computations. Remaining allowance is not authorization to resume after failure. The existing USD 0.217193 projection remains below USD 0.50; actual charges are unmeasured. No actual DynamoDB capacity savings were measured. Owner authorization is required before compatibility rollback or renewed diagnostic traffic. [Phase C evidence and approval requirements](release-phase-c.md).
 
 ## Current readiness checkpoint — supersedes the earlier snapshot below
 

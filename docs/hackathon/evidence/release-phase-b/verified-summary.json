@@ -1,0 +1,83 @@
+{
+  "phase": "B",
+  "compatibility_deployed": true,
+  "candidate_change_set": "drystock-candidate-20261129t192620z",
+  "candidate_status": "CREATE_COMPLETE",
+  "candidate_execution_status": "AVAILABLE",
+  "candidate_executed": false,
+  "compatibility_rollback_digest": "sha256:db2936899d8aabfb9666d9fd4ad54ceb47f9fac7733793698c6139d5dc1be4c1",
+  "candidate_digest": "sha256:841e73ea3325b0dde292590d7cf6b3510c58a6d6436c543c14c83ab66fdeedaf",
+  "image_only_diff_verified": true,
+  "resource_identities_unchanged": true,
+  "resource_count": 9,
+  "smoke": {
+    "passed": true,
+    "api_requests": 11,
+    "fresh_sessions": 1,
+    "computations": 1,
+    "independent_plan_and_baselines_valid": true,
+    "independent_completion_valid": true,
+    "authoritative_state_history_match": true,
+    "legacy_creation_mode": 1,
+    "storage_schema_evidence": "verified deployed image/configuration, not direct item read",
+    "live_capacity_measured": false
+  },
+  "combined_smoke_remaining": {
+    "sessions": 1,
+    "computations": 1,
+    "api_requests": 19
+  },
+  "live_capacity_measured": false,
+  "incremental_budget_usd": "0.50",
+  "legacy_session_expires_ist": "2026-11-30T15:39:39+05:30",
+  "recorded_utc": "2026-11-30T06:13:32.984961+00:00",
+  "candidate_changes": [
+    {
+      "logical_id": "Api",
+      "action": "Modify",
+      "replacement": "False",
+      "properties": [
+        "Body"
+      ]
+    },
+    {
+      "logical_id": "CloudFunction",
+      "action": "Modify",
+      "replacement": "False",
+      "properties": [
+        "Code"
+      ]
+    }
+  ],
+  "cost_projection": {
+    "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AWSLambda/20261125205755/ap-south-1/index.json",
+    "publication_date": "2026-11-25T20:57:55Z",
+    "calculated_utc": "2026-11-30T05:24:43.943672+00:00",
+    "duration_rate_usd_per_gb_second": "0.0000166667",
+    "request_rate_usd": "2.000E-7",
+    "scope": "Combined B/C maximum30requests, each conservatively budgeted60seconds including initialization,2GiB memory. No credits/discounts assumed.",
+    "smoke_gb_seconds_ceiling_proxy": "3600",
+    "storage_full_month_proxy_usd": "0.0571868452000000000",
+    "lambda_proxy_usd": "0.0600061200",
+    "api_logs_transfer_allowance_usd": "0.10",
+    "incremental_projection_usd": "0.2171929652000000000",
+    "approved_ceiling_usd": "0.50",
+    "within_approval": true,
+    "limitations": "Planning projection, not actual charges or an AWS-enforced cap. Existing recurring charges excluded; new ECR storage full-month proxy included."
+  },
+  "non_root_identity_verified": true,
+  "execution_client_issue": "Expected empty ExecuteChangeSet response caused a local JSON parse error; no execution retry. Independent readback confirmed EXECUTE_COMPLETE/UPDATE_COMPLETE and exact deployed digest.",
+  "root_credentials_used_for_service_calls": false,
+  "private_evidence_sha256": {
+    "phase-b-revalidation.json": "4d1037afaa7c183061414352ff0d3b652995039b48016ced33c97dfb377060d2",
+    "phase-b-revalidated-change-set.json": "df93578cddd01b1e67785118a249e4fb7aa5fd2bd741f6c579b45dcf0f732a24",
+    "compatibility-deployment-result.json": "f24c6882fc983354d016ced2b69905dd22387d5c31aa0fbb58b714a2085bb1e5",
+    "compatibility-live-template.json": "fc489fb489822cce6710beddfb0cbc0f00982dd42dde6f3249833c7b46ded9d6",
+    "candidate-change-set-input.json": "0eb530f6f2f9d5e62bc6782b03c993690aa833e883f99acc54d18641ee8ae400",
+    "candidate-change-set-details.json": "e18a7c745cfa8b0d6223894a3a1438324062bcd3927c377b6c7c886cd8c296d9",
+    "candidate-before.json": "fc489fb489822cce6710beddfb0cbc0f00982dd42dde6f3249833c7b46ded9d6",
+    "candidate-proposed.json": "025c9802cf1093e9d776b42b322984bbcf70dcceb54d3e8753c9297363609894",
+    "phase-b-smoke-summary.json": "da2b060e4b598644834fdc9b192dcf5f56611c3ab58a3faad56171f501576a03",
+    "phase-b-executed.json": "c786cf3357eff5ce73a5d2411710c6cf7f2c2d04b79ff45a7f0321d8642c7f88"
+  }
+}

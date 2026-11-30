@@ -1,8 +1,16 @@
 # Deployment readiness
 
-November 29, 2026. **LOCAL VALIDATION COMPLETE; CLOUD RELEASE BLOCKED AND NOT AUTHORIZED.** Conservative submission deadline: **December 1, 2026, 02:30 IST**. Preserve at least four hours for the video, write-up, public links and submission.
+November30,2026. **COMPATIBILITY RELEASE VERIFIED; CANDIDATE CHANGE SET AWAITS PHASE C APPROVAL.** Conservative submission deadline: **December 1, 2026, 02:30 IST**. Preserve at least four hours for the video, write-up, public links and submission.
 
 ## Current readiness checkpoint — supersedes the earlier snapshot below
+
+### Phase B completed — candidate execution remains gated
+
+The expected non-root operator/deployment chain was renewed and verified. The exact approved compatibility change set executed: CloudFormation UPDATE_COMPLETE / executionEXECUTE_COMPLETE, Lambda Active/Successful on the compatibility digest, all9resource identities unchanged. Fresh API health and one legacy generation/approval/completion workflow passed, with independent plan/3baseline/completion validation and matching authoritative state/history. No IAM/table configuration/frontend/lifecycle change or new image push occurred.
+
+Smoke usage:1fresh session/1computation/11API requests. Remaining combined allowance:1session/1computation/19requests. Legacy continuation session expires November30,15:39:39IST; do not create an extra session or extend TTL automatically after expiry. [Results and sanitized AWS evidence](release-phase-b.md).
+
+Candidate change set **drystock-candidate-20261129t192620z** is CREATE_COMPLETE/AVAILABLE and passed the existing strict image-only verifier; SAM API Body processed content is unchanged. **It has not executed.** Compatibility digest remains the safe post-v2 rollback target. Phase C execution and any manual rollback need explicit approval. Conservative combined cost projection isUSD0.217193withinUSD0.50; it is not an actual bill. No actual DynamoDB consumed-capacity result is claimed.
 
 ### Phase A verified — compatibility execution approval required
 

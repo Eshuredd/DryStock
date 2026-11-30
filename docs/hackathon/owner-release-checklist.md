@@ -1,5 +1,7 @@
 # Essential owner confirmations and minimal release sequence
 
+Latest checkpoint: **Phase B passed.** Compatibility is deployed/healthy and the legacy workflow independently validated; candidate change set `drystock-candidate-20261129t192620z` is verified/AVAILABLE, not executed. Remaining combined smoke:1session/1computation/19requests. [Phase B results](release-phase-b.md). No further owner configuration inspection is requested; the next decision is exact Phase C execution/smoke approval. Manual rollback still needs explicit authority.
+
 November30,2026 IST. Owner infrastructure confirmations accepted; application feature scope remains frozen. **Phase A publication/preparation was explicitly approved and is now complete; deployment execution remains unapproved.** Deadline: December1,2026 02:30IST.
 
 Current status supersedes the older prerequisite list below: owner confirms balanceINR0/payments due0, November estimatedUSD0.02Pending/no credits, no runtime boundary andUSD0.50incremental release/smoke approval. Exactly2images published, inventory5/all originals retained. Compatibility change set `drystock-compat-20261129t192620z` passed image-only review and is AVAILABLE, **not executed**. [Phase A evidence](release-phase-a.md). No further owner billing/role inspection is requested before the exact Phase B execution decision.

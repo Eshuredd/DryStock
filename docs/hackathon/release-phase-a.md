@@ -1,5 +1,7 @@
 # Phase A release evidence — awaiting execution approval
 
+Historical Phase A snapshot. The subsequent approved compatibility execution and real API legacy smoke are documented in [Phase B results](release-phase-b.md). Candidate execution remains separately gated.
+
 November30,2026 IST. **Phase A completed; compatibility deployment has not been executed.** Application features remain frozen. No frontend release, IAM/billing/capacity/TTL/encryption/lifecycle change, resource addition/replacement/deletion or live DynamoDB benchmark occurred.
 
 - Change set: `drystock-compat-20261129t192620z` on the existing application stack in ap-south-1.

@@ -1,0 +1,7 @@
+{
+  "public_evidence_check": "passed",
+  "documentation_only_changes": true,
+  "single_health_check_status": 200,
+  "health_request_retried": false,
+  "candidate_publication_or_execution_performed": false
+}

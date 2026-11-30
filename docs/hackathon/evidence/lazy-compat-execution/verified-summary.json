@@ -1,0 +1,82 @@
+{
+  "outcome": "corrected_compatibility_deployed_single_health_passed",
+  "deployment": {
+    "change_set": "drystock-lazy-compat-20261130t071143z",
+    "stack_status": "UPDATE_COMPLETE",
+    "execution_status": "EXECUTE_COMPLETE",
+    "lambda_state": "Active",
+    "lambda_update": "Successful",
+    "resolved_digest": "sha256:e51a6a7eec3ba19dac4643257bbe85d4b122d4fe5c51fb31c3756455a17c7204",
+    "resource_identities_unchanged": 9,
+    "runtime_settings_unchanged": true,
+    "parameters_unchanged": true,
+    "required_images_retained": true,
+    "image_count": 6,
+    "confirmed_utc": "2026-11-30T07:24:55.707023+00:00"
+  },
+  "health": {
+    "healthy": true,
+    "label": "lazy-compat-health",
+    "method": "GET",
+    "route": "/api/health",
+    "attempt_utc": "2026-11-30T07:25:48.464384+00:00",
+    "status": 200,
+    "elapsed_ms": 1477.8688999940641,
+    "retried": false,
+    "combined_api_requests": 14,
+    "remaining": {
+      "api_requests": 16,
+      "fresh_sessions": 1,
+      "computations": 1
+    },
+    "cold_start_reliability_established": false,
+    "aws_capacity_measured": false,
+    "actual_cost_measured": false
+  },
+  "old_compatibility_retained": true,
+  "old_candidate_retained": true,
+  "corrected_compatibility_is_preferred_next_rollback": true,
+  "manual_rollback_performed": false,
+  "iam_changes": false,
+  "infrastructure_configuration_changes": false,
+  "incremental_projection_usd": "0.2743806127000000000",
+  "ceiling_usd": "0.50",
+  "actual_bill_measured": false,
+  "candidate_readiness": {
+    "ready_to_request_publication_preparation_approval": true,
+    "tested_local_image_id": "sha256:c0d06c718dc886030d69778e6341ac1865903e24ae93e0e938d53a015b9a667c",
+    "source_hashes_unchanged": true,
+    "python312_backend_tests_passed_each_image": 188,
+    "existing_skips_each_image": 13,
+    "published": false,
+    "deployed": false,
+    "publication_approved": false,
+    "execution_approved": false,
+    "retention_basis": "Fresh six-image inventory at deployment verification plus owner-attested keep-five; exactly one candidate push may make second approved oldest original eligible; revalidate before publication",
+    "corrected_compatibility_rank_after_one_candidate_push": 2,
+    "old_compatibility_rank_after_one_candidate_push": 4,
+    "aws_first_compute_and_live_v2_workflow_verified": false
+  },
+  "limitations": [
+    "One post-update health observation; cold/warm classification not measured",
+    "No repeated cold environments, actual InitDuration comparison or causal AWS initialization improvement established",
+    "No new session or computation in this phase; actual DynamoDB consumed capacity unmeasured"
+  ],
+  "private_evidence_sha256": {
+    "execution-attempt.json": "9e99477d66ee744324e3ba9bc8b6398cb858777b959a00c7ab45c2c989a57371",
+    "execution-before-private.json": "fc489fb489822cce6710beddfb0cbc0f00982dd42dde6f3249833c7b46ded9d6",
+    "execution-proposed-private.json": "1c46e02e76ce13278f033ed082b6cff222e6e484d6a5540a58c8ca9d5bcbbfe5",
+    "execution-changeset-private.json": "631b32d971e9f8fa7790b051e258f940b978d238bd296246756558bf88d9f973",
+    "execution-resources-before-private.json": "9fa383db1706d6684ab620f36e9144c5442e150588c4f3cdce46a939ec385f1d",
+    "execution-resources-after-private.json": "50dbd6ce11f57fd523577a0350f282f4e678c6c78f06553aa1b010a5c64813d6",
+    "execution-function-private.json": "e1854ecf385c2f10e6e3e755d079c48fba0af262006e985aa8dabe384c95f097",
+    "execution-live-template-private.json": "1c46e02e76ce13278f033ed082b6cff222e6e484d6a5540a58c8ca9d5bcbbfe5",
+    "execution-inventory-private.json": "554edb0105dce0caa5ee94bed030a796eebdb9e74e98d686d82151abeb1c25ab",
+    "execution-revalidation.json": "c8259e788e210d7a2ff0777c9a362cc7fd9d9e96d6f949e769d80b27a2903849",
+    "execution-deployment.json": "cf9ebea68c020e84fab2f0295e17906139623ed5d574811142be76624a16be4a",
+    "execution-health-attempt.json": "501fbebd867f4de39684e29048999b1513481cef668665c1f0d2fca43fc57eee",
+    "execution-health-response-private.json": "d08817ec0e829771bc2491d08e6e0184db88c1a7fb6b4a1272c2c031d17fb6a2",
+    "release_execute.py": "b27cedca7571c3be14ac15b0d76e9bce0a80204fe1a2bf6f16a3602c3f978e97"
+  },
+  "source_commit_at_execution": "89095b2f6fdae37ade8d3b6aa7b32cbea2046939"
+}

@@ -1,6 +1,12 @@
 # Deployment readiness
 
-November 30, 2026. **COMPATIBILITY ROLLBACK DEPLOYED; SINGLE HEALTH CHECK FAILED; ALL API TRAFFIC STOPPED.** Conservative submission deadline: **December 1, 2026, 02:30 IST**.
+November 30, 2026. **CORRECTED COMPATIBILITY DEPLOYED; SINGLE HEALTH CHECK PASSED; CANDIDATE PUBLICATION REQUIRES APPROVAL.** Conservative submission deadline: **December 1, 2026, 02:30 IST**.
+
+## Current corrective release outcome — supersedes earlier checkpoints
+
+The exact approved corrected compatibility change set executed successfully: CloudFormation UPDATE_COMPLETE/EXECUTE_COMPLETE, Lambda Active/Successful at the published corrected digest, all nine resource identities and runtime settings unchanged. Exactly one health request returned HTTP 200 in 1,477.87 ms at November 30, 12:55:48 IST, without retry. This establishes one healthy API observation, not repeated cold-start reliability or first-computation safety. Required old/new compatibility images and the prior candidate remain retained.
+
+Combined smoke usage: 14/30 requests, 1/2 sessions, 1/2 computations. Remaining: 16 requests, one fresh session, one computation. Projection remains USD 0.274381 within USD 0.50; actual charges/capacity are unmeasured. The tested corrected candidate identity/source remain validated; publication, change-set preparation and later exact execution require separate approval. No candidate artifact was published or deployed in this phase. [Successful compatibility evidence and candidate readiness](lazy-compat-release-results.md).
 
 ## Final corrective compatibility preparation — execution approval required
 

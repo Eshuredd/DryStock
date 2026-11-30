@@ -1,0 +1,19 @@
+{
+  "healthy": true,
+  "label": "lazy-compat-health",
+  "method": "GET",
+  "route": "/api/health",
+  "attempt_utc": "2026-11-30T07:25:48.464384+00:00",
+  "status": 200,
+  "elapsed_ms": 1477.8688999940641,
+  "retried": false,
+  "combined_api_requests": 14,
+  "remaining": {
+    "api_requests": 16,
+    "fresh_sessions": 1,
+    "computations": 1
+  },
+  "cold_start_reliability_established": false,
+  "aws_capacity_measured": false,
+  "actual_cost_measured": false
+}

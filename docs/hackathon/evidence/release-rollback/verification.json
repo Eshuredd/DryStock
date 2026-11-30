@@ -1,0 +1,12 @@
+{
+  "new_public_evidence_check": "passed",
+  "persistence_source": "unchanged",
+  "probe_syntax": "passed",
+  "combined_counts": {
+    "api_requests": 13,
+    "fresh_sessions": 1,
+    "computations": 1
+  },
+  "reported_health": 503,
+  "no_corrective_application_change": true
+}

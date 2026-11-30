@@ -1,0 +1,313 @@
+{
+  "rollback_health": {
+    "healthy": false,
+    "label": "rollback-health",
+    "method": "GET",
+    "route": "/api/health",
+    "attempt_utc": "2026-11-30T06:35:53.912578+00:00",
+    "status": 503,
+    "error_type": "HTTPError",
+    "elapsed_ms": 30506.73769999412,
+    "combined_api_requests": 13,
+    "combined_sessions": 1,
+    "combined_computations": 1,
+    "retried": false,
+    "live_capacity_measured": false
+  },
+  "log_window": {
+    "start_utc": "2026-11-30T06:35:38.912578+00:00",
+    "end_utc": "2026-11-30T06:37:04.983664+00:00",
+    "pagination_complete": true,
+    "platform_records": [
+      {
+        "timestamp_utc": "2026-11-30T06:36:03.807000+00:00",
+        "message": "INIT_REPORT Init Duration: 10000.40 ms\tPhase: init\tStatus: timeout"
+      },
+      {
+        "timestamp_utc": "2026-11-30T06:36:27.688000+00:00",
+        "message": "START RequestId: [redacted-request-id] Version: $LATEST"
+      },
+      {
+        "timestamp_utc": "2026-11-30T06:36:27.690000+00:00",
+        "message": "END RequestId: [redacted-request-id]"
+      },
+      {
+        "timestamp_utc": "2026-11-30T06:36:27.690000+00:00",
+        "message": "REPORT RequestId: [redacted-request-id]\tDuration: 23822.10 ms\tBilled Duration: 23823 ms\tMemory Size: 2048 MB\tMax Memory Used: 170 MB"
+      }
+    ],
+    "application_message_count": 0
+  },
+  "historical_pre_release": {
+    "source": "docs/hackathon/evidence/readiness/approved-profile-reads.json",
+    "original_image_get_function_last_modified": "2026-10-11T16:02:55.000+0000",
+    "selected_records": [
+      {
+        "timestamp_utc": "2026-11-29T15:17:28.946000+00:00",
+        "message": "INIT_REPORT Init Duration: 10000.08 ms\tPhase: init\tStatus: timeout"
+      },
+      {
+        "timestamp_utc": "2026-11-29T15:17:44.315000+00:00",
+        "message": "REPORT RequestId: [redacted-request-id]\tDuration: 15221.37 ms\tBilled Duration: 15222 ms\tMemory Size: 2048 MB\tMax Memory Used: 169 MB"
+      }
+    ],
+    "coverage": "Historical bounded diagnostic tail, not a complete log census; collected before Phase A publication/deployments"
+  },
+  "import_attribution": [
+    {
+      "image": "candidate",
+      "selected_modules": {
+        "app.cloud_handler": {
+          "self_us": 8267,
+          "cumulative_us": 746686,
+          "module": "app.cloud_handler"
+        },
+        "app.dynamo": {
+          "self_us": 4937,
+          "cumulative_us": 521790,
+          "module": "app.dynamo"
+        },
+        "app.engine": {
+          "self_us": 2276,
+          "cumulative_us": 503773,
+          "module": "app.engine"
+        },
+        "app.optimizer": {
+          "self_us": 772,
+          "cumulative_us": 500580,
+          "module": "app.optimizer"
+        },
+        "ortools.sat.python.cp_model": {
+          "self_us": 1471,
+          "cumulative_us": 497881,
+          "module": "ortools.sat.python.cp_model"
+        },
+        "pandas": {
+          "self_us": 565,
+          "cumulative_us": 214418,
+          "module": "pandas"
+        },
+        "numpy": {
+          "self_us": 1265,
+          "cumulative_us": 220552,
+          "module": "numpy"
+        },
+        "boto3": {
+          "self_us": 247,
+          "cumulative_us": 154312,
+          "module": "boto3"
+        },
+        "pydantic": {
+          "self_us": 377,
+          "cumulative_us": 21498,
+          "module": "pydantic"
+        },
+        "app.models": {
+          "self_us": 10829,
+          "cumulative_us": 10999,
+          "module": "app.models"
+        },
+        "app.scenario_input": {
+          "self_us": 1472,
+          "cumulative_us": 1472,
+          "module": "app.scenario_input"
+        },
+        "ortools.sat.python.cp_model_helper": {
+          "self_us": 54866,
+          "cumulative_us": 61442,
+          "module": "ortools.sat.python.cp_model_helper"
+        }
+      },
+      "top_self_modules": [
+        {
+          "self_us": 88991,
+          "cumulative_us": 88991,
+          "module": "numpy._core.memmap"
+        },
+        {
+          "self_us": 82544,
+          "cumulative_us": 84360,
+          "module": "numpy._core._multiarray_umath"
+        },
+        {
+          "self_us": 54866,
+          "cumulative_us": 61442,
+          "module": "ortools.sat.python.cp_model_helper"
+        },
+        {
+          "self_us": 22740,
+          "cumulative_us": 25014,
+          "module": "pandas.core.dtypes.dtypes"
+        },
+        {
+          "self_us": 14260,
+          "cumulative_us": 15045,
+          "module": "pandas.core.dtypes.cast"
+        },
+        {
+          "self_us": 10829,
+          "cumulative_us": 10999,
+          "module": "app.models"
+        },
+        {
+          "self_us": 10015,
+          "cumulative_us": 11138,
+          "module": "pydantic_core.core_schema"
+        },
+        {
+          "self_us": 8267,
+          "cumulative_us": 746686,
+          "module": "app.cloud_handler"
+        },
+        {
+          "self_us": 6683,
+          "cumulative_us": 6683,
+          "module": "pydantic.types"
+        },
+        {
+          "self_us": 6484,
+          "cumulative_us": 6484,
+          "module": "annotated_types"
+        },
+        {
+          "self_us": 5985,
+          "cumulative_us": 5985,
+          "module": "numpy._core._add_newdocs"
+        },
+        {
+          "self_us": 5788,
+          "cumulative_us": 5788,
+          "module": "urllib3.util.url"
+        }
+      ]
+    },
+    {
+      "image": "compat",
+      "selected_modules": {
+        "app.cloud_handler": {
+          "self_us": 7735,
+          "cumulative_us": 722425,
+          "module": "app.cloud_handler"
+        },
+        "app.dynamo": {
+          "self_us": 4315,
+          "cumulative_us": 497621,
+          "module": "app.dynamo"
+        },
+        "app.engine": {
+          "self_us": 2524,
+          "cumulative_us": 480420,
+          "module": "app.engine"
+        },
+        "app.optimizer": {
+          "self_us": 796,
+          "cumulative_us": 476859,
+          "module": "app.optimizer"
+        },
+        "ortools.sat.python.cp_model": {
+          "self_us": 1376,
+          "cumulative_us": 473837,
+          "module": "ortools.sat.python.cp_model"
+        },
+        "pandas": {
+          "self_us": 529,
+          "cumulative_us": 230095,
+          "module": "pandas"
+        },
+        "numpy": {
+          "self_us": 1242,
+          "cumulative_us": 182277,
+          "module": "numpy"
+        },
+        "boto3": {
+          "self_us": 226,
+          "cumulative_us": 154850,
+          "module": "boto3"
+        },
+        "pydantic": {
+          "self_us": 370,
+          "cumulative_us": 20279,
+          "module": "pydantic"
+        },
+        "app.models": {
+          "self_us": 10552,
+          "cumulative_us": 10735,
+          "module": "app.models"
+        },
+        "app.scenario_input": {
+          "self_us": 1594,
+          "cumulative_us": 1594,
+          "module": "app.scenario_input"
+        },
+        "ortools.sat.python.cp_model_helper": {
+          "self_us": 54150,
+          "cumulative_us": 60091,
+          "module": "ortools.sat.python.cp_model_helper"
+        }
+      },
+      "top_self_modules": [
+        {
+          "self_us": 98527,
+          "cumulative_us": 98527,
+          "module": "numpy._core._add_newdocs"
+        },
+        {
+          "self_us": 54150,
+          "cumulative_us": 60091,
+          "module": "ortools.sat.python.cp_model_helper"
+        },
+        {
+          "self_us": 47239,
+          "cumulative_us": 47239,
+          "module": "pandas._libs.tslibs.strptime"
+        },
+        {
+          "self_us": 40286,
+          "cumulative_us": 50219,
+          "module": "numpy._core.multiarray"
+        },
+        {
+          "self_us": 11435,
+          "cumulative_us": 12195,
+          "module": "pandas.core.dtypes.cast"
+        },
+        {
+          "self_us": 10552,
+          "cumulative_us": 10735,
+          "module": "app.models"
+        },
+        {
+          "self_us": 9739,
+          "cumulative_us": 10869,
+          "module": "pydantic_core.core_schema"
+        },
+        {
+          "self_us": 8042,
+          "cumulative_us": 9349,
+          "module": "numpy._core._multiarray_umath"
+        },
+        {
+          "self_us": 7735,
+          "cumulative_us": 722425,
+          "module": "app.cloud_handler"
+        },
+        {
+          "self_us": 6783,
+          "cumulative_us": 6783,
+          "module": "pydantic.types"
+        },
+        {
+          "self_us": 6664,
+          "cumulative_us": 6664,
+          "module": "annotated_types"
+        },
+        {
+          "self_us": 5856,
+          "cumulative_us": 5856,
+          "module": "urllib3.util.url"
+        }
+      ]
+    }
+  ],
+  "root_cause_limit": "Same-window log association; no exact gateway-to-Lambda request correlation or in-AWS import profile; module costs measured only locally"
+}

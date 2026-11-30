@@ -1,6 +1,12 @@
 # Deployment readiness
 
-November 30, 2026. **CANDIDATE DEPLOYED; API HEALTH GATE FAILED; RELEASE VALIDATION STOPPED.** Conservative submission deadline: **December 1, 2026, 02:30 IST**.
+November 30, 2026. **COMPATIBILITY ROLLBACK DEPLOYED; SINGLE HEALTH CHECK FAILED; ALL API TRAFFIC STOPPED.** Conservative submission deadline: **December 1, 2026, 02:30 IST**.
+
+## Current recovery outcome — supersedes historical checkpoints below
+
+The owner-approved image-only compatibility rollback reached CloudFormation UPDATE_COMPLETE and Lambda Active/Successful, with all nine resource identities and other processed configuration unchanged. Both release images are retained. Its single health request returned HTTP 503 after 30.51 seconds; no retry occurred. Healthy service recovery is not demonstrated. Combined usage: 13/30 requests, 1/2 sessions, 1/2 computations. No candidate redeployment or new image publication is authorized.
+
+Historical original-image logs also show initialization timeouts. Both exact local images have identical filesystem layers and eager OR-Tools imports; local startup is about 0.70 seconds, so the AWS delay is not reproduced. The smallest proposed corrective experiment is deferring cp_model import until optimize(); it requires approval and is not implemented or a proven repair. No actual capacity savings were measured. Existing USD 0.217193 cost projection remains below USD 0.50; actual charges remain unmeasured. [Rollback, evidence and corrective recommendation](rollback-and-initialization-investigation.md).
 
 ## Phase C current outcome — supersedes historical checkpoints below
 

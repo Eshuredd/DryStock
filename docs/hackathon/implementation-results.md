@@ -2,6 +2,10 @@
 
 November 29, 2026. Local implementation and tests are complete. The owner subsequently committed and pushed the implementation/evidence as `618b3e2`; subsequent backend image deployments are recorded below; no further commit/push was performed. **No IAM, infrastructure, billing mode or capacity was changed.** Current image/runtime/health verification is in [deployment readiness](deployment-readiness.md), and public-evidence exposure is documented in [the artifact audit](public-artifact-review.md).
 
+## Latest recovery checkpoint
+
+Compatibility rollback deployed successfully with nine unchanged resource identities, but its single health request also returned 503. Traffic stopped; current healthy service and candidate v2 workflows remain unverified. Historical original-image logs establish a pre-existing initialization issue; identical release filesystem layers and unchanged solver imports argue against attributing it to persistence optimization. A small deferred-import corrective experiment is recommended pending approval; no application fix or extra image was made. [Recovery evidence](rollback-and-initialization-investigation.md).
+
 ## November 30 AWS release checkpoint
 
 The compatibility image passed its live legacy workflow in Phase B. Phase C deployed the candidate successfully with all nine resource identities preserved, but its first health request returned HTTP 503. Validation stopped: legacy continuation and fresh v2 behavior were not verified on the candidate. Same-window Lambda logs show an initialization timeout; exact root cause remains unverified. The compatibility rollback image is retained; no manual rollback was executed. [Phase C evidence](release-phase-c.md). Local tests and modeled capacity results below remain valid within their stated scope; they do not establish healthy candidate production behavior or actual AWS capacity savings.

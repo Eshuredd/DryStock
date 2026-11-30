@@ -1,0 +1,16 @@
+{
+  "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AWSLambda/20261125205755/ap-south-1/index.json",
+  "publication_date": "2026-11-25T20:57:55Z",
+  "calculated_utc": "2026-11-30T05:24:43.943672+00:00",
+  "duration_rate_usd_per_gb_second": "0.0000166667",
+  "request_rate_usd": "2.000E-7",
+  "scope": "Combined B/C maximum30requests, each conservatively budgeted60seconds including initialization,2GiB memory. No credits/discounts assumed.",
+  "smoke_gb_seconds_ceiling_proxy": "3600",
+  "storage_full_month_proxy_usd": "0.0571868452000000000",
+  "lambda_proxy_usd": "0.0600061200",
+  "api_logs_transfer_allowance_usd": "0.10",
+  "incremental_projection_usd": "0.2171929652000000000",
+  "approved_ceiling_usd": "0.50",
+  "within_approval": true,
+  "limitations": "Planning projection, not actual charges or an AWS-enforced cap. Existing recurring charges excluded; new ECR storage full-month proxy included."
+}

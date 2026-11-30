@@ -1,0 +1,70 @@
+{
+  "outcome": "compatibility_rollback_deployed_health_failed_stopped",
+  "change_set": "drystock-rollback-20261130t063341z",
+  "verification": {
+    "verified": true,
+    "verified_utc": "2026-11-30T06:34:03.746469+00:00",
+    "name": "drystock-rollback-20261130t063341z",
+    "processed_diff_only_image_uri": true,
+    "iam_template_and_role_unchanged": true,
+    "resource_identities_unchanged": 9,
+    "both_release_images_preserved": true,
+    "live_iam_policy_read_refreshed": false,
+    "iam_evidence": "No IAM resource/property change in processed template; unchanged runtime and stack roles; existing owner-confirmed grants, not a new policy audit"
+  },
+  "deployment": {
+    "stack_status": "UPDATE_COMPLETE",
+    "change_set_execution": "EXECUTE_COMPLETE",
+    "lambda_state": "Active",
+    "lambda_update": "Successful",
+    "resolved_digest": "sha256:db2936899d8aabfb9666d9fd4ad54ceb47f9fac7733793698c6139d5dc1be4c1",
+    "resource_identities_unchanged": 9,
+    "both_release_images_preserved": true,
+    "confirmed_utc": "2026-11-30T06:34:50.822301+00:00"
+  },
+  "health": {
+    "healthy": false,
+    "label": "rollback-health",
+    "method": "GET",
+    "route": "/api/health",
+    "attempt_utc": "2026-11-30T06:35:53.912578+00:00",
+    "status": 503,
+    "error_type": "HTTPError",
+    "elapsed_ms": 30506.73769999412,
+    "combined_api_requests": 13,
+    "combined_sessions": 1,
+    "combined_computations": 1,
+    "retried": false,
+    "live_capacity_measured": false
+  },
+  "candidate_digest_retained": "sha256:841e73ea3325b0dde292590d7cf6b3510c58a6d6436c543c14c83ab66fdeedaf",
+  "compatibility_digest_retained": "sha256:db2936899d8aabfb9666d9fd4ad54ceb47f9fac7733793698c6139d5dc1be4c1",
+  "remaining_ceiling_not_authorization_to_resume": {
+    "api_requests": 17,
+    "fresh_sessions": 1,
+    "computations": 1
+  },
+  "incremental_ceiling_usd": "0.50",
+  "projection_usd": "0.2171929652000000000",
+  "actual_cost_measured": false,
+  "live_capacity_measured": false,
+  "corrective_application_changes_made": false,
+  "additional_images_published": 0,
+  "candidate_redeployed": false,
+  "private_evidence_sha256": {
+    "rollback-created.json": "ea0bf813c681f0b9dadf0fd748201489f8d858ee73efbb72d26c268f79832d1d",
+    "rollback-before-private.json": "025c9802cf1093e9d776b42b322984bbcf70dcceb54d3e8753c9297363609894",
+    "rollback-proposed-private.json": "fc489fb489822cce6710beddfb0cbc0f00982dd42dde6f3249833c7b46ded9d6",
+    "rollback-changeset-private.json": "46d678209395a8207081820a9018f83a391d99fb252b9ecfbe702bca777f25bd",
+    "rollback-input-private.json": "d40d1cc24b3107d4eebf19ada7467a26c6598e69c60121600eead7a2421bd4ba",
+    "rollback-resources-private.json": "9fa383db1706d6684ab620f36e9144c5442e150588c4f3cdce46a939ec385f1d",
+    "rollback-function-private.json": "94d2d6b943cb43579633ee5cc739d6764e519609722de00e2d539b77bab610e5",
+    "rollback-executed.json": "2a47aaef656a8751a9ec19a2ab442c3d7c773829f694bc8cc2064127e3ef70fb",
+    "rollback-logs-private.json": "11deb363b89fa0b2d1fa56ece54a7697c39ccb64f6df84a69ffc9e54ce4d81d5",
+    "rollback-health-response-private.json": "f920d6c6199485135498bfe1fb1bd84a105281080c5a034ab0a7ff6fab417886",
+    "rollback_release.py": "7b075952f7006577871d12dbb476c57736fcfc70d4260fdcf55d14005170b53f",
+    "local_init_probe.py": "8a8592360755752c316a022141b6ea61584dd53b2433f3a5a73349575807ae16",
+    "rollback_diagnose.py": "fb8e6c8f99d189d921afbecd509b467d9cb04022ac90684b0c646fd42224b00d"
+  },
+  "captured_utc": "2026-11-30T06:38:17.608308+00:00"
+}

@@ -1,0 +1,77 @@
+{
+  "status": "VERIFIED_AWAITING_EXECUTION_APPROVAL",
+  "change_set": "drystock-lazy-compat-20261130t071143z",
+  "change_set_status": "CREATE_COMPLETE",
+  "execution_status": "AVAILABLE",
+  "executed": false,
+  "compatibility_image": {
+    "tag": "wa-lazy-compat-20261130t071143z",
+    "digest": "sha256:e51a6a7eec3ba19dac4643257bbe85d4b122d4fe5c51fb31c3756455a17c7204",
+    "size_bytes": 285935661,
+    "media_type": "application/vnd.docker.distribution.manifest.v2+json",
+    "tested_local_id": "sha256:e51a6a7eec3ba19dac4643257bbe85d4b122d4fe5c51fb31c3756455a17c7204",
+    "published_utc": "2026-11-30T07:12:03.478505+00:00"
+  },
+  "resource_identities_unchanged": 9,
+  "processed_template_difference": "Lambda image URI only; SAM API Body reevaluation has identical processed content",
+  "parameters_unchanged": true,
+  "runtime_configuration_unchanged": true,
+  "iam_template_and_roles_unchanged": true,
+  "effective_iam_policy_evidence": "Existing owner confirmation; no new effective-policy audit",
+  "existing_compatibility_rollback_digest": "sha256:db2936899d8aabfb9666d9fd4ad54ceb47f9fac7733793698c6139d5dc1be4c1",
+  "existing_candidate_retained": true,
+  "current_image_count": 6,
+  "corrected_candidate_published": false,
+  "images_manually_deleted": 0,
+  "lifecycle_changed": false,
+  "lifecycle_evidence": "Owner-attested unchanged keep-five/any-tag/expire; ordering revalidated with fresh inventory. No direct policy reread or lifecycle preview.",
+  "eligible_originals_required_for_active_or_rollback": false,
+  "approved_oldest_two_expiry_consequence": true,
+  "incremental_projection_usd": "0.2743806127000000000",
+  "ceiling_usd": "0.50",
+  "smoke_remaining": {
+    "api_requests": 17,
+    "fresh_sessions": 1,
+    "computations": 1
+  },
+  "api_requests_this_phase": 0,
+  "aws_initialization_improvement_verified": false,
+  "actual_capacity_measured": false,
+  "source_commit": "2231c3a4a2a977a34bcc41fef42e65d7c7749718",
+  "verified_utc": "2026-11-30T07:12:46.420496+00:00",
+  "changes": [
+    {
+      "logical_id": "Api",
+      "type": "AWS::ApiGatewayV2::Api",
+      "action": "Modify",
+      "replacement": "False",
+      "properties": [
+        "Body"
+      ]
+    },
+    {
+      "logical_id": "CloudFunction",
+      "type": "AWS::Lambda::Function",
+      "action": "Modify",
+      "replacement": "False",
+      "properties": [
+        "Code"
+      ]
+    }
+  ],
+  "private_evidence_sha256": {
+    "release-preflight.json": "af18bbc20b0d4a0421ff4172a26b7deb8f438a9c5e714b3f678075c276b28503",
+    "release-before-private.json": "fc489fb489822cce6710beddfb0cbc0f00982dd42dde6f3249833c7b46ded9d6",
+    "release-original-private.json": "89668b60c2830797897d6374944ed4b81be1c667dec17deb907df00afff5be3a",
+    "release-create-input-private.json": "323b551f18ca9eac71dd13cd4a5dcc3da69dd897f7f2bd8349ffb40d3d1d1f21",
+    "release-details-private.json": "631b32d971e9f8fa7790b051e258f940b978d238bd296246756558bf88d9f973",
+    "release-proposed-private.json": "1c46e02e76ce13278f033ed082b6cff222e6e484d6a5540a58c8ca9d5bcbbfe5",
+    "release-created-private.json": "2d231d485abedcf133be627ea07196bd53f79b0bd696c98f101c5ba05dead91d",
+    "release-publication-attempt.json": "67f3c313f3c700b76f3ba0bac26a1f37e3a5209a2d22950076f96522b24df399",
+    "release-creation-attempt.json": "0c924905d35196464e3a7bb41b7e26af7e3d10ac36333cb6fc3de85eb24535d8",
+    "release-published-private.json": "fd2f5b1c27d5cf1ac4e26b774729f8066bd1bd41f5e32bd4905a9c865cff738a",
+    "release-inventory-after-private.json": "554edb0105dce0caa5ee94bed030a796eebdb9e74e98d686d82151abeb1c25ab",
+    "release-verifier.json": "c8f308bfcb3880ecf0deb0f81bebced099f8e021154955bf09bba869153cff63",
+    "release_prepare.py": "b193f8915f63c778323817f27aab3d2abe3b6a4ad00a09c4d14e794aafca5fc8"
+  }
+}

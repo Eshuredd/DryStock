@@ -1,0 +1,61 @@
+{
+  "inventory": [
+    {
+      "digest": "sha256:db2936899d8aabfb9666d9fd4ad54ceb47f9fac7733793698c6139d5dc1be4c1",
+      "kind": "existing-compatibility",
+      "pushed_at": "2026-11-30T00:56:50.421000+05:30",
+      "size_bytes": 285932040
+    },
+    {
+      "digest": "sha256:e51a6a7eec3ba19dac4643257bbe85d4b122d4fe5c51fb31c3756455a17c7204",
+      "kind": "corrected-compatibility",
+      "pushed_at": "2026-11-30T12:42:00.491000+05:30",
+      "size_bytes": 285935661
+    },
+    {
+      "digest": "sha256:2d8c7cac7f23c2eef025a9fcbb629e44e2b5addc6dbc87fef4dce55bdd72eed9",
+      "kind": "original",
+      "pushed_at": "2026-10-10T19:00:31.444000+05:30",
+      "size_bytes": 284165317
+    },
+    {
+      "digest": "sha256:da5eafc605d095dee0c1c75604848a24e283370307b3d7dc968749d7d5ad5c9e",
+      "kind": "original",
+      "pushed_at": "2026-10-11T10:34:24.010000+05:30",
+      "size_bytes": 284165732
+    },
+    {
+      "digest": "sha256:90df6d2f32a6c8c90d7ebc7315fba1dd81991b39f0a05940fb99b7ba2afee41d",
+      "kind": "original",
+      "pushed_at": "2026-10-11T21:31:05.190000+05:30",
+      "size_bytes": 284176990
+    },
+    {
+      "digest": "sha256:841e73ea3325b0dde292590d7cf6b3510c58a6d6436c543c14c83ab66fdeedaf",
+      "kind": "existing-candidate",
+      "pushed_at": "2026-11-30T00:56:53.236000+05:30",
+      "size_bytes": 285931868
+    }
+  ],
+  "observed_image_count": 6,
+  "owner_accepted_oldest_two_expiry": true,
+  "one_publication_currently_makes_eligible": [
+    "sha256:2d8c7cac7f23c2eef025a9fcbb629e44e2b5addc6dbc87fef4dce55bdd72eed9"
+  ],
+  "conditional_second_corrected_publication_approved_expiry_digests": [
+    "sha256:2d8c7cac7f23c2eef025a9fcbb629e44e2b5addc6dbc87fef4dce55bdd72eed9",
+    "sha256:da5eafc605d095dee0c1c75604848a24e283370307b3d7dc968749d7d5ad5c9e"
+  ],
+  "required_active_and_rollback_digests": [
+    "sha256:841e73ea3325b0dde292590d7cf6b3510c58a6d6436c543c14c83ab66fdeedaf",
+    "sha256:db2936899d8aabfb9666d9fd4ad54ceb47f9fac7733793698c6139d5dc1be4c1"
+  ],
+  "all_required_images_retained": true,
+  "current_old_compatibility_newest_rank": 3,
+  "after_exactly_two_corrected_pushes_old_compatibility_rank": 4,
+  "eligible_originals_required_for_active_or_rollback": false,
+  "policy_source": "Owner-attested unchanged keep-five/any-tag/expire; ordering revalidated with fresh inventory. No direct policy reread or lifecycle preview.",
+  "manual_deletions": 0,
+  "policy_changes": 0,
+  "candidate_publication_authorized_now": false
+}

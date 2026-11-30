@@ -2,6 +2,10 @@
 
 November 29, 2026. Local implementation and tests are complete. The owner subsequently committed and pushed the implementation/evidence as `618b3e2`; subsequent backend image deployments are recorded below; no further commit/push was performed. **No IAM, infrastructure, billing mode or capacity was changed.** Current image/runtime/health verification is in [deployment readiness](deployment-readiness.md), and public-evidence exposure is documented in [the artifact audit](public-artifact-review.md).
 
+## Corrective compatibility artifact prepared
+
+The tested lazy-import compatibility image has been published under explicit owner approval; its strict image-only change set is verified but not executed. Corrected candidate remains local. All existing application/resource identities and runtime settings are unchanged, and no new live API or capacity result is claimed. [Prepared release and retained rollback](lazy-compat-release-preparation.md).
+
 ## Narrow local startup correction
 
 Approved lazy solver loading moves only two imports into computation functions. New corrected images passed complete backend suites (188 passed, 13 skipped each) and matched startup/first-computation validation, including v1/v2 persistence without solver imports. Persistence implementation is unchanged. No corrected artifact is published/deployed and no AWS initialization fix or consumed-capacity improvement is established. [Local corrective evidence and gated release plan](lazy-solver-validation.md).

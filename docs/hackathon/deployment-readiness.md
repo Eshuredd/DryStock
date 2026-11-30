@@ -2,6 +2,12 @@
 
 November 30, 2026. **COMPATIBILITY ROLLBACK DEPLOYED; SINGLE HEALTH CHECK FAILED; ALL API TRAFFIC STOPPED.** Conservative submission deadline: **December 1, 2026, 02:30 IST**.
 
+## Final corrective compatibility preparation — execution approval required
+
+Only the tested corrected compatibility image is now published to the existing immutable ECR repository. Change set drystock-lazy-compat-20261130t071143z is CREATE_COMPLETE/AVAILABLE and passed the existing strict image-only verifier. The sole processed-template change is the Lambda image URI; SAM API Body content is identical. Nine resource identities, parameters, roles and runtime settings remain unchanged. The change set has not executed; no new health request or AWS initialization improvement is claimed.
+
+Fresh inventory has six images, preserving both earlier release images. The owner accepted automatic-expiry eligibility for the identified oldest originals, neither active nor required for rollback. Only one corrected publication occurred; the corrected candidate remains local and gated. Existing compatibility digest remains the safe rollback target. No manual deletion or lifecycle/IAM/infrastructure/frontend change occurred. Projection remains USD 0.274381 within USD 0.50; remaining smoke is 17 requests / 1 session / 1 computation. [Exact change set and execution approval request](lazy-compat-release-preparation.md).
+
 ## Latest local correction checkpoint — deployment still gated
 
 Lazy OR-Tools loading is locally implemented and validated in two corrected Python 3.12 images. Only optimizer.py and engine.py import locations changed; persistence and handler hashes are unchanged. Both complete backend suites passed 188 tests with 13 existing skips. Matched local initialization fell from 653 to 212 ms (candidate) and 662 to 208 ms (compatibility), while the deferred work increased first-computation time. Real Moto handler computations passed within existing timeout/lease bounds; AWS first-computation safety and the initialization repair remain unverified.
